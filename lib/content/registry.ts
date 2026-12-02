@@ -38,7 +38,9 @@ import {
   type AssessmentPageContent,
   type AssessmentsOverviewContent,
 } from './assessments';
-import { assessmentHubSchema, assessmentPageSchema, assessmentsOverviewSchema, conditionPageSchema, faqPageSchema, rightToChooseSchema, supportSchema, supportServicePageSchema, professionalPageSchema, professionalsOverviewSchema } from './assessment-schemas';
+import { assessmentHubSchema, assessmentPageSchema, assessmentsOverviewSchema, conditionPageSchema, faqPageSchema, rightToChooseSchema, supportSchema, supportServicePageSchema, professionalPageSchema, professionalsOverviewSchema, storiesSchema, policiesSchema } from './assessment-schemas';
+import { DEFAULT_POLICIES, type PoliciesContent } from './policies';
+import { DEFAULT_STORIES, type StoriesContent } from './stories';
 import {
   DEFAULT_PROFESSIONALS_EMPLOYERS,
   DEFAULT_PROFESSIONALS_GP_REFERRALS,
@@ -114,6 +116,8 @@ export interface SingleTypes {
   'professionals-employers': ProfessionalPageContent;
   'professionals-local-authorities': ProfessionalPageContent;
   'professionals-gp-referrals': ProfessionalPageContent;
+  stories: StoriesContent;
+  policies: PoliciesContent;
 }
 
 /** The five pages that share the assessment template. */
@@ -192,6 +196,8 @@ export const SINGLES: { [K in SingleKey]: SingleDef<SingleTypes[K]> } = {
   'professionals-employers': { label: 'For Professionals › Employers', description: 'Every section of the page.', schema: professionalPageSchema, defaults: DEFAULT_PROFESSIONALS_EMPLOYERS, path: '/for-professionals/employers' },
   'professionals-local-authorities': { label: 'For Professionals › Local Authorities', description: 'Every section of the page.', schema: professionalPageSchema, defaults: DEFAULT_PROFESSIONALS_LOCAL_AUTHORITIES, path: '/for-professionals/local-authorities' },
   'professionals-gp-referrals': { label: 'For Professionals › GP Referrals', description: 'Every section of the page.', schema: professionalPageSchema, defaults: DEFAULT_PROFESSIONALS_GP_REFERRALS, path: '/for-professionals/gp-referrals' },
+  stories: { label: 'Resources › Stories & Impact', description: 'The hero, outcomes card, stories and the closing call to action.', schema: storiesSchema, defaults: DEFAULT_STORIES, path: '/resources/stories' },
+  policies: { label: 'Resources › Policies & Procedures', description: 'The categories, every policy and its document, and the closing call to action.', schema: policiesSchema, defaults: DEFAULT_POLICIES, path: '/resources/policies-and-procedures' },
 };
 
 /** Whether `key` names an editable document. Own-property check, so names like "constructor" aren't mistaken for content. */

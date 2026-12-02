@@ -2,7 +2,7 @@
 import { CALLOUT_TONES, FAQ_TONES, STEP_TONES, STROKE_TONES } from './assessments';
 import { CONDITION_CARD_TONES, CONDITION_HERO_TONES } from './conditions';
 import { PROFESSIONAL_CARD_TONES, PROFESSIONAL_HERO_TONES } from './professionals';
-import { list, object, optional, photo, select, text, textarea, type Field } from './fields';
+import { file, list, object, optional, photo, select, text, textarea, type Field } from './fields';
 
 const heading = (label = 'Heading') => textarea(label, { rows: 2, help: 'A line break starts a new line on larger screens.' });
 const body = (label = 'Text') => textarea(label, { rows: 4 });
@@ -338,4 +338,81 @@ export const professionalsOverviewSchema: Field = object({
     'Our professional services'
   ),
   closing: professionalClosing,
+});
+
+// ── Stories & Impact ───────────────────────────────────────────────────────
+
+export const storiesSchema: Field = object({
+  label: text('Label', { help: 'The coral label above the hero.' }),
+  hero: object(
+    {
+      title: heading(),
+      body: lines(),
+      image: optional('Photo', photo('Photo', 'A PNG or WebP with a transparent background, framed like the current one.'), 'A cut-out on the right; heads can rise above the card.'),
+      ...twoButtons('“Book an Assessment”', '“Speak to Our Team”'),
+    },
+    'Hero'
+  ),
+  outcomes: object({ title: text('Heading'), body: lines(), ...twoButtons('“Book an Assessment”', '“Contact Us”') }, 'Outcomes that matter (violet card)'),
+  stories: object(
+    {
+      cta: text('“Read More” link label'),
+      items: list(
+        'Stories',
+        object({
+          slug: text('Address', { help: 'The end of the story’s web address, e.g. “adult-adhd-assessment” for /resources/stories/adult-adhd-assessment. Keep it unique.' }),
+          title: heading('Title'),
+          body: body('Text on the card'),
+          author: text('Author'),
+          date: text('Date', { placeholder: '2026-12-01', help: 'Year-month-day; shown as “01 December 2026”.' }),
+          image: optional('Card photo', photo('Card photo'), 'Across the top of the story’s card.'),
+          banner: optional('Banner photo', photo('Banner photo'), 'The wide photo under the title on the story’s page.'),
+          article: textarea('Story', { rows: 12, help: 'Leave a blank line between paragraphs.' }),
+          gallery: list('Gallery', photo('Photo'), { help: 'Shown under the story, three at a time.' }),
+        }),
+        { itemTitle: 'title', min: 1, help: 'Three show at a time; the rest are reached with the dots or by swiping. Each story has its own page.' }
+      ),
+    },
+    'Stories'
+  ),
+  closing: object(
+    {
+      title: heading(),
+      body: lines(),
+      ...twoButtons('“Book an Assessment”', '“Contact Us”'),
+      strokeLeft: select('Left stroke colour', STROKE_TONES),
+      strokeRight: select('Right stroke colour', STROKE_TONES),
+    },
+    'Closing call to action'
+  ),
+});
+
+// ── Policies & Procedures ──────────────────────────────────────────────────
+
+export const policiesSchema: Field = object({
+  label: text('Label', { help: 'The coral label at the top.' }),
+  categories: list('Categories', text('Category'), { min: 1, help: 'The filter buttons, in order; the page opens on the first.' }),
+  viewLabel: text('“View” button label'),
+  emptyText: textarea('Text for a category with no policies', { rows: 2 }),
+  items: list(
+    'Policies',
+    object({
+      title: text('Title'),
+      summary: textarea('Summary', { rows: 3 }),
+      document: file('Document', 'The “View” button opens it in a new tab.'),
+      href: text('Or a page to open', { placeholder: '/privacy-policy', help: 'Used when there’s no document. With neither, the “View” button is hidden.' }),
+      categories: list('Categories', text('Category'), { help: 'Type category names exactly as they appear in the list above.' }),
+    }),
+    { itemTitle: 'title' }
+  ),
+  closing: object(
+    {
+      title: heading(),
+      body: lines(),
+      ...twoButtons('“Book an Assessment”', '“Contact Us”'),
+      strokeLeft: select('Left stroke colour', STROKE_TONES),
+      strokeRight: select('Right stroke colour', STROKE_TONES),
+    },
+    'Closing call to action'
+  ),
 });

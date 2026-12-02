@@ -46,6 +46,8 @@ export function GradientHero({
   cardClassName,
   titleClassName,
   bodyGap = 'xl:u-mt-21',
+  height = 762,
+  paddingBottom = 91,
   swirlClassName = 'xl:u-left-860 xl:u-top-0 xl:u-w-940',
 }: {
   /** The heading's id. */
@@ -69,6 +71,9 @@ export function GradientHero({
   titleClassName?: string;
   /** Space between the heading and the text from `xl` up. */
   bodyGap?: string;
+  /** The card's height and the space below the buttons from `xl` up, in design px. */
+  height?: number;
+  paddingBottom?: number;
   /** The swirl's box from `xl` up, measured from each design. */
   swirlClassName?: string;
 }) {
@@ -78,10 +83,11 @@ export function GradientHero({
       <Reveal onLoad from="zoom" delay={0.1} className="mt-5 xl:u-mt-39">
         <div
           className={cn(
-            'relative isolate flex flex-col overflow-hidden rounded-[2rem] text-white xl:u-h-762 xl:flex-row xl:u-rounded-50',
+            'relative isolate flex flex-col overflow-hidden rounded-[2rem] text-white xl:h-[calc(var(--u)*var(--card-h))] xl:flex-row xl:u-rounded-50',
             photoRises && 'xl:overflow-visible',
             cardClassName
           )}
+          style={{ '--card-h': height } as React.CSSProperties}
         >
           <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
             <div className={cn('absolute inset-0', TONES[tone])} />
@@ -92,7 +98,8 @@ export function GradientHero({
             onLoad
             delay={0.4}
             stagger={0.15}
-            className="relative z-10 flex flex-col px-7 pb-10 pt-12 sm:px-12 sm:pb-14 sm:pt-16 xl:u-pl-100 xl:u-pr-0 xl:u-pt-88 xl:u-pb-91"
+            className="relative z-10 flex flex-col px-7 pb-10 pt-12 sm:px-12 sm:pb-14 sm:pt-16 xl:u-pl-100 xl:u-pr-0 xl:u-pt-88 xl:pb-[calc(var(--u)*var(--card-pb))]"
+            style={{ '--card-pb': paddingBottom } as React.CSSProperties}
           >
             <StaggerItem>
               <h1 id={id} className={titleClassName ? cn(pageHeading.replace('xl:u-text-90', '').replace('xl:u-leading-115', ''), titleClassName) : pageHeading}>

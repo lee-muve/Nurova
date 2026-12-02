@@ -35,6 +35,7 @@ export const ROUTES = {
   gpReferrals: '/for-professionals/gp-referrals',
   resources: '/resources',
   faqs: '/resources/faqs',
+  stories: '/resources/stories',
   policies: '/resources/policies-and-procedures',
   contact: '/contact',
   book: '/book-an-assessment',
@@ -149,7 +150,7 @@ export const NAV_LINKS: NavLinkConfig[] = [
     dropdown: [
       { label: 'FAQs', href: ROUTES.faqs },
       { label: 'Policies & Procedures', href: ROUTES.policies },
-      { label: 'Case Studies & Impact', href: '/resources/case-studies' },
+      { label: 'Stories & Impact', href: ROUTES.stories },
       { label: 'Accessibility', href: ROUTES.accessibility },
     ],
   },

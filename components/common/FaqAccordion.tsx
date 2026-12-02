@@ -3,11 +3,14 @@
 import { useId, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Minus, Plus } from 'lucide-react';
+import { ButtonLink } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 export interface FaqItem {
   question: string;
   answer: string;
+  /** A button under the answer (e.g. “View” on the policies page); left out when there's no link. */
+  link?: { label: string; href: string; newTab?: boolean } | null;
 }
 
 /**
@@ -53,14 +56,26 @@ export function FaqAccordion({ items, bar, answer, className }: { items: FaqItem
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   className="-mt-14 overflow-hidden xl:-u-mt-73"
                 >
-                  <p
+                  <div
                     className={cn(
                       answer,
-                      'whitespace-pre-line rounded-[1.75rem] px-5 pb-5 pt-[4.5rem] text-sm leading-relaxed sm:text-base xl:u-rounded-36 xl:u-px-35 xl:u-pb-36 xl:u-pt-94 xl:u-text-24 xl:u-leading-35'
+                      'rounded-[1.75rem] px-5 pb-5 pt-[4.5rem] text-sm leading-relaxed sm:text-base xl:u-rounded-36 xl:u-px-35 xl:u-pt-94 xl:u-text-24 xl:u-leading-35',
+                      item.link?.href ? 'xl:u-pb-30' : 'xl:u-pb-36'
                     )}
                   >
-                    {item.answer}
-                  </p>
+                    <p className="whitespace-pre-line">{item.answer}</p>
+                    {item.link?.href && (
+                      <ButtonLink
+                        href={item.link.href}
+                        variant="violet"
+                        className="mt-4 xl:u-mt-26"
+                        {...(item.link.newTab ? { target: '_blank', rel: 'noreferrer' } : {})}
+                      >
+                        {item.link.label}
+                        {item.link.newTab && <span className="sr-only"> (opens in a new tab)</span>}
+                      </ButtonLink>
+                    )}
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>

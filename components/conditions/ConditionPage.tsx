@@ -1,11 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
-import { MultiLine } from '@/components/common/MultiLine';
-import { PageLabel } from '@/components/about/PageLabel';
-import { pageHeading, pageText } from '@/components/about/aboutStyles';
-import { ButtonLink } from '@/components/ui/button';
+import { SplitHero } from '@/components/common/SplitHero';
 import { ClosingCta } from '@/components/home/ClosingCta';
 import { container, sectionHeading } from '@/components/home/homeStyles';
 import { STROKE_COLOURS } from '@/components/assessments/AssessmentPage';
@@ -29,63 +25,20 @@ const CARD_TONES: Record<ConditionCardTone, string> = {
   coral: 'bg-brand-coral',
 };
 
-/** The design's card height, in design px; the photo fills it at its own shape. */
-const HERO_HEIGHT = 762;
-
-/**
- * The coloured card with the heading, text and buttons on the left and the
- * photo on the right. On smaller screens the photo sits under the text.
- */
+/** The coloured card with the heading, text and buttons on the left and the photo on the right. */
 function Hero({ label, hero }: { label: string; hero: ConditionPageContent['hero'] }) {
   const t = HERO_TONES[hero.tone];
-  const { image } = hero;
-  // Width of the photo at the card's height, in design px.
-  const photoWidth = image?.src ? Math.round((HERO_HEIGHT * (image.width || 1)) / (image.height || 1)) : 0;
-
   return (
-    <section aria-labelledby="condition-heading" className={cn(container, 'mt-4 xl:u-mt-124')}>
-      <PageLabel>{label}</PageLabel>
-      <Reveal onLoad from="zoom" delay={0.1} className="mt-5 xl:u-mt-37">
-        <div className={cn(t.card, 'relative flex flex-col overflow-hidden rounded-[2rem] xl:u-h-762 xl:flex-row xl:items-center xl:u-rounded-50')}>
-          <Stagger
-            onLoad
-            delay={0.4}
-            stagger={0.15}
-            className="relative px-7 pb-10 pt-12 sm:px-12 sm:pb-14 sm:pt-16 xl:w-[var(--text-w)] xl:u-pl-100 xl:u-pr-40 xl:py-0"
-            style={{ '--text-w': `calc(var(--u) * ${1720 - photoWidth})` } as React.CSSProperties}
-          >
-            <StaggerItem>
-              <h1 id="condition-heading" className={pageHeading}>
-                <MultiLine text={hero.title} />
-              </h1>
-            </StaggerItem>
-            <StaggerItem>
-              <p className={cn(pageText, 'mt-5 xl:u-mt-26 xl:u-max-w-820')}>{hero.body}</p>
-            </StaggerItem>
-            <StaggerItem className="mt-8 flex flex-wrap gap-3 xl:u-mt-55 xl:u-gap-24">
-              <ButtonLink href={ROUTES.book} variant={t.primary}>
-                {hero.primaryCta}
-              </ButtonLink>
-              <ButtonLink href={ROUTES.contact} variant={t.secondary}>
-                {hero.secondaryCta}
-              </ButtonLink>
-            </StaggerItem>
-          </Stagger>
-
-          {image?.src && (
-            <Reveal
-              onLoad
-              from="right"
-              delay={0.3}
-              className="relative h-80 w-full shrink-0 overflow-hidden rounded-[2rem] sm:h-[28rem] xl:ml-auto xl:h-full xl:w-[var(--photo-w)] xl:u-rounded-50"
-              style={{ '--photo-w': `calc(var(--u) * ${photoWidth})` } as React.CSSProperties}
-            >
-              <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1280px) 40vw, 100vw" className="object-cover" />
-            </Reveal>
-          )}
-        </div>
-      </Reveal>
-    </section>
+    <SplitHero
+      id="condition-heading"
+      label={label}
+      title={hero.title}
+      body={hero.body}
+      image={hero.image}
+      cardClassName={t.card}
+      primary={{ label: hero.primaryCta, href: ROUTES.book, variant: t.primary }}
+      secondary={{ label: hero.secondaryCta, href: ROUTES.contact, variant: t.secondary }}
+    />
   );
 }
 

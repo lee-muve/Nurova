@@ -29,8 +29,13 @@ export const ROUTES = {
   /** Where the Right to Choose "Check eligibility" buttons go until there's an eligibility form. */
   checkEligibility: '/contact',
   professionals: '/for-professionals',
+  professionalsSchools: '/for-professionals/schools',
+  professionalsEmployers: '/for-professionals/employers',
+  professionalsLocalAuthorities: '/for-professionals/local-authorities',
+  gpReferrals: '/for-professionals/gp-referrals',
   resources: '/resources',
   faqs: '/resources/faqs',
+  stories: '/resources/stories',
   policies: '/resources/policies-and-procedures',
   contact: '/contact',
   book: '/book-an-assessment',
@@ -132,9 +137,10 @@ export const NAV_LINKS: NavLinkConfig[] = [
     label: 'For Professionals',
     href: ROUTES.professionals,
     dropdown: [
-      { label: 'Schools', href: '/for-professionals/schools' },
-      { label: 'Employers', href: '/for-professionals/employers' },
-      { label: 'Local Authorities', href: '/for-professionals/local-authorities' },
+      { label: 'Schools', href: ROUTES.professionalsSchools },
+      { label: 'Employers', href: ROUTES.professionalsEmployers },
+      { label: 'Local Authorities', href: ROUTES.professionalsLocalAuthorities },
+      { label: 'GP Referrals', href: ROUTES.gpReferrals },
     ],
   },
   {
@@ -144,7 +150,7 @@ export const NAV_LINKS: NavLinkConfig[] = [
     dropdown: [
       { label: 'FAQs', href: ROUTES.faqs },
       { label: 'Policies & Procedures', href: ROUTES.policies },
-      { label: 'Case Studies & Impact', href: '/resources/case-studies' },
+      { label: 'Stories & Impact', href: ROUTES.stories },
       { label: 'Accessibility', href: ROUTES.accessibility },
     ],
   },

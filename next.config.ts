@@ -52,6 +52,8 @@ const nextConfig: NextConfig = {
       // Early home-page links, before the assessment pages were split into adults and children.
       { source: '/assessments/adhd', destination: '/assessments', permanent: true },
       { source: '/assessments/autism', destination: '/assessments', permanent: true },
+      // "Case Studies & Impact" was renamed "Stories & Impact".
+      { source: '/resources/case-studies', destination: '/resources/stories', permanent: true },
     ];
   },
 };

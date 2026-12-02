@@ -32,6 +32,9 @@ export function SwipeRow({
   className,
   xlWidth = 'xl:u-w-1520',
   desktopCarousel = false,
+  xlGap = 'xl:u-gap-53',
+  dots = 'visible',
+  dotsGap = 'xl:u-mt-46',
   children,
 }: {
   label: string;
@@ -40,6 +43,15 @@ export function SwipeRow({
   xlWidth?: string;
   /** Keep scrolling from `xl` up, three cards at a time, with the dots shown. */
   desktopCarousel?: boolean;
+  /** Space between the cards from `xl` up, with `desktopCarousel`. */
+  xlGap?: string;
+  /**
+   * `visible`: violet dots for every card on screen, coral for the rest.
+   * `first`: a coral dot for the first card on screen, violet for the rest.
+   */
+  dots?: 'visible' | 'first';
+  /** Space above the dots from `xl` up, with `desktopCarousel`. */
+  dotsGap?: string;
   children: React.ReactNode;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -81,6 +93,9 @@ export function SwipeRow({
       window.removeEventListener('resize', schedule);
     };
   }, [measure, count]);
+
+  const firstOnScreen = onScreen.indexOf(true);
+  const isCoral = (i: number) => (dots === 'first' ? i === firstOnScreen : !onScreen[i]);
 
   const scrollToCard = (i: number, behavior: ScrollBehavior = 'smooth') => {
     const track = trackRef.current;
@@ -147,7 +162,7 @@ export function SwipeRow({
           'no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 py-4 scroll-px-5 sm:gap-6 sm:px-8 sm:scroll-px-8',
           desktopCarousel
             ? // Room above and below for the cards' hover lift, which the scrolling row would otherwise clip.
-              'xl:mx-auto xl:u-gap-53 xl:px-0 xl:py-6 xl:-my-6 xl:scroll-px-0 xl:cursor-grab'
+              cn('xl:mx-auto xl:px-0 xl:py-6 xl:-my-6 xl:scroll-px-0 xl:cursor-grab', xlGap)
             : 'xl:mx-auto xl:justify-between xl:gap-0 xl:overflow-visible xl:p-0',
           xlWidth
         )}
@@ -160,7 +175,7 @@ export function SwipeRow({
           className={cn(
             'mt-4 flex items-center justify-center gap-3',
             // From `xl` up the box is shorter than the dots so the next section sits where the design has it.
-            desktopCarousel ? 'xl:u-mt-46 xl:u-h-12 xl:items-start xl:u-gap-17' : 'xl:hidden'
+            desktopCarousel ? cn('xl:u-h-12 xl:items-start xl:u-gap-17', dotsGap) : 'xl:hidden'
           )}
         >
           {labels.map((name, i) => (
@@ -172,7 +187,7 @@ export function SwipeRow({
               aria-current={onScreen[i] || undefined}
               className={cn(
                 'h-4 w-4 shrink-0 cursor-pointer rounded-full transition-all duration-300 hover:scale-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet focus-visible:ring-offset-2 xl:u-size-20',
-                onScreen[i] ? 'bg-brand-violet' : 'bg-brand-coral'
+                isCoral(i) ? 'bg-brand-coral' : 'bg-brand-violet'
               )}
             />
           ))}

@@ -29,6 +29,10 @@ export const ROUTES = {
   /** Where the Right to Choose "Check eligibility" buttons go until there's an eligibility form. */
   checkEligibility: '/contact',
   professionals: '/for-professionals',
+  professionalsSchools: '/for-professionals/schools',
+  professionalsEmployers: '/for-professionals/employers',
+  professionalsLocalAuthorities: '/for-professionals/local-authorities',
+  gpReferrals: '/for-professionals/gp-referrals',
   resources: '/resources',
   faqs: '/resources/faqs',
   policies: '/resources/policies-and-procedures',
@@ -132,9 +136,10 @@ export const NAV_LINKS: NavLinkConfig[] = [
     label: 'For Professionals',
     href: ROUTES.professionals,
     dropdown: [
-      { label: 'Schools', href: '/for-professionals/schools' },
-      { label: 'Employers', href: '/for-professionals/employers' },
-      { label: 'Local Authorities', href: '/for-professionals/local-authorities' },
+      { label: 'Schools', href: ROUTES.professionalsSchools },
+      { label: 'Employers', href: ROUTES.professionalsEmployers },
+      { label: 'Local Authorities', href: ROUTES.professionalsLocalAuthorities },
+      { label: 'GP Referrals', href: ROUTES.gpReferrals },
     ],
   },
   {

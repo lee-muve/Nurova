@@ -1,6 +1,7 @@
 /** Editor schemas for the assessment pages (lib/content/assessments.ts). */
 import { CALLOUT_TONES, FAQ_TONES, STEP_TONES, STROKE_TONES } from './assessments';
 import { CONDITION_CARD_TONES, CONDITION_HERO_TONES } from './conditions';
+import { PROFESSIONAL_CARD_TONES, PROFESSIONAL_HERO_TONES } from './professionals';
 import { list, object, optional, photo, select, text, textarea, type Field } from './fields';
 
 const heading = (label = 'Heading') => textarea(label, { rows: 2, help: 'A line break starts a new line on larger screens.' });
@@ -273,4 +274,68 @@ export const supportServicePageSchema: Field = object({
     },
     'Closing call to action'
   ),
+});
+
+// ── For Professionals ──────────────────────────────────────────────────────
+
+const professionalClosing = object(
+  {
+    title: heading(),
+    body: lines(),
+    ...twoButtons('“Make a professional enquiry”', '“Get in Touch”'),
+    strokeLeft: select('Left stroke colour', STROKE_TONES),
+    strokeRight: select('Right stroke colour', STROKE_TONES),
+  },
+  'Closing call to action'
+);
+
+export const professionalPageSchema: Field = object({
+  label: text('Label', { help: 'The coral label above the hero.' }),
+  hero: object(
+    {
+      tone: select('Card colour', PROFESSIONAL_HERO_TONES),
+      title: heading(),
+      body: body(),
+      image: optional('Photo', photo('Photo'), 'Fills the right of the card.'),
+      ...twoButtons('Main', 'Second'),
+    },
+    'Hero'
+  ),
+  links: object(
+    {
+      primary: text('Main button link', { placeholder: '/contact' }),
+      secondary: text('Second button link', { placeholder: '/contact' }),
+    },
+    'Button links',
+    'Used by the buttons in the hero and in the card under it.'
+  ),
+  card: object({ tone: select('Card colour', PROFESSIONAL_CARD_TONES), title: text('Heading'), body: lines() }, 'Card under the hero'),
+  closing: professionalClosing,
+});
+
+export const professionalsOverviewSchema: Field = object({
+  label: text('Label', { help: 'The coral label above the hero.' }),
+  hero: object(
+    {
+      title: heading(),
+      body: body(),
+      image: optional('Photo', photo('Photo', 'A PNG or WebP with a transparent background, framed like the current one.'), 'A cut-out on the right; the head can rise above the card.'),
+      ...twoButtons('Main', '“Contact Us”'),
+    },
+    'Hero'
+  ),
+  services: object(
+    {
+      title: text('Heading'),
+      body: lines(),
+      cta: text('“Learn More” link label'),
+      items: list('Cards', object({ title: heading('Title'), body: body(), href: text('“Learn More” link', { placeholder: '/for-professionals/schools' }) }), {
+        itemTitle: 'title',
+        min: 1,
+        help: 'Three show at a time; the rest are reached with the dots or by swiping.',
+      }),
+    },
+    'Our professional services'
+  ),
+  closing: professionalClosing,
 });

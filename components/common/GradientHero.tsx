@@ -16,6 +16,8 @@ const TONES = {
   gradient,
   /** Flat violet (the individual support service pages). */
   violet: 'bg-brand-violet',
+  /** Flat coral (For Professionals). */
+  coral: 'bg-brand-coral',
 } as const;
 
 /**
@@ -42,6 +44,8 @@ export function GradientHero({
   tone = 'gradient',
   photoRises = false,
   cardClassName,
+  titleClassName,
+  bodyGap = 'xl:u-mt-21',
   swirlClassName = 'xl:u-left-860 xl:u-top-0 xl:u-w-940',
 }: {
   /** The heading's id. */
@@ -61,6 +65,10 @@ export function GradientHero({
   photoRises?: boolean;
   /** Extra classes for the card, e.g. a square corner where the photo runs into it. */
   cardClassName?: string;
+  /** The heading's size and line height from `xl` up, replacing the usual 90/115, where a design differs. */
+  titleClassName?: string;
+  /** Space between the heading and the text from `xl` up. */
+  bodyGap?: string;
   /** The swirl's box from `xl` up, measured from each design. */
   swirlClassName?: string;
 }) {
@@ -87,12 +95,14 @@ export function GradientHero({
             className="relative z-10 flex flex-col px-7 pb-10 pt-12 sm:px-12 sm:pb-14 sm:pt-16 xl:u-pl-100 xl:u-pr-0 xl:u-pt-88 xl:u-pb-91"
           >
             <StaggerItem>
-              <h1 id={id} className={cn(pageHeading, 'xl:u-leading-113')}>
+              <h1 id={id} className={titleClassName ? cn(pageHeading.replace('xl:u-text-90', '').replace('xl:u-leading-115', ''), titleClassName) : pageHeading}>
                 <MultiLine text={title} />
               </h1>
             </StaggerItem>
             <StaggerItem>
-              <p className={cn(pageText, 'mt-5 max-w-xl xl:u-mt-21 xl:max-w-none', bodyWidth)}>{body}</p>
+              <p className={cn(pageText, 'mt-5 max-w-xl xl:max-w-none', bodyGap, bodyWidth)}>
+                <MultiLine text={body} />
+              </p>
             </StaggerItem>
             <StaggerItem className="mt-8 flex flex-wrap gap-3 xl:mt-auto xl:u-gap-24">
               <ButtonLink href={primary.href} variant="whitePurple">

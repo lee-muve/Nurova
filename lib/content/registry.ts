@@ -38,7 +38,16 @@ import {
   type AssessmentPageContent,
   type AssessmentsOverviewContent,
 } from './assessments';
-import { assessmentHubSchema, assessmentPageSchema, assessmentsOverviewSchema, conditionPageSchema, faqPageSchema, rightToChooseSchema, supportSchema, supportServicePageSchema } from './assessment-schemas';
+import { assessmentHubSchema, assessmentPageSchema, assessmentsOverviewSchema, conditionPageSchema, faqPageSchema, rightToChooseSchema, supportSchema, supportServicePageSchema, professionalPageSchema, professionalsOverviewSchema } from './assessment-schemas';
+import {
+  DEFAULT_PROFESSIONALS_EMPLOYERS,
+  DEFAULT_PROFESSIONALS_GP_REFERRALS,
+  DEFAULT_PROFESSIONALS_LOCAL_AUTHORITIES,
+  DEFAULT_PROFESSIONALS_OVERVIEW,
+  DEFAULT_PROFESSIONALS_SCHOOLS,
+  type ProfessionalPageContent,
+  type ProfessionalsOverviewContent,
+} from './professionals';
 import {
   DEFAULT_SUPPORT_ADHD_COACHING,
   DEFAULT_SUPPORT_MEDICATION,
@@ -100,6 +109,11 @@ export interface SingleTypes {
   'support-therapy': SupportServicePageContent;
   'support-medication': SupportServicePageContent;
   'support-parent': SupportServicePageContent;
+  professionals: ProfessionalsOverviewContent;
+  'professionals-schools': ProfessionalPageContent;
+  'professionals-employers': ProfessionalPageContent;
+  'professionals-local-authorities': ProfessionalPageContent;
+  'professionals-gp-referrals': ProfessionalPageContent;
 }
 
 /** The five pages that share the assessment template. */
@@ -173,6 +187,11 @@ export const SINGLES: { [K in SingleKey]: SingleDef<SingleTypes[K]> } = {
   'support-therapy': { label: 'Support › Therapy', description: 'Hero and closing call to action. The services carousel is edited on the Support page.', schema: supportServicePageSchema, defaults: DEFAULT_SUPPORT_THERAPY, path: '/support/therapy' },
   'support-medication': { label: 'Support › ADHD Medication Pathway', description: 'Hero and closing call to action. The services carousel is edited on the Support page.', schema: supportServicePageSchema, defaults: DEFAULT_SUPPORT_MEDICATION, path: '/support/medication-pathway' },
   'support-parent': { label: 'Support › Parent Support', description: 'Hero and closing call to action. The services carousel is edited on the Support page.', schema: supportServicePageSchema, defaults: DEFAULT_SUPPORT_PARENT, path: '/support/parent-support' },
+  professionals: { label: 'For Professionals', description: 'The hero, the professional services cards and the closing call to action.', schema: professionalsOverviewSchema, defaults: DEFAULT_PROFESSIONALS_OVERVIEW, path: '/for-professionals' },
+  'professionals-schools': { label: 'For Professionals › Schools', description: 'Every section of the page.', schema: professionalPageSchema, defaults: DEFAULT_PROFESSIONALS_SCHOOLS, path: '/for-professionals/schools' },
+  'professionals-employers': { label: 'For Professionals › Employers', description: 'Every section of the page.', schema: professionalPageSchema, defaults: DEFAULT_PROFESSIONALS_EMPLOYERS, path: '/for-professionals/employers' },
+  'professionals-local-authorities': { label: 'For Professionals › Local Authorities', description: 'Every section of the page.', schema: professionalPageSchema, defaults: DEFAULT_PROFESSIONALS_LOCAL_AUTHORITIES, path: '/for-professionals/local-authorities' },
+  'professionals-gp-referrals': { label: 'For Professionals › GP Referrals', description: 'Every section of the page.', schema: professionalPageSchema, defaults: DEFAULT_PROFESSIONALS_GP_REFERRALS, path: '/for-professionals/gp-referrals' },
 };
 
 /** Whether `key` names an editable document. Own-property check, so names like "constructor" aren't mistaken for content. */

@@ -50,4 +50,9 @@ export const PHOTO_LIBRARY: LibraryPhoto[] = [
   { src: '/images/right-to-choose/hero.webp', width: 761, height: 683, transparent: true },
   { src: '/images/support/hero-cutout.webp', width: 2320, height: 1524, transparent: true },
   { src: '/images/support/post-diagnostic.webp', width: 589, height: 581, transparent: false },
+  { src: '/images/professionals/overview/hero.webp', width: 760, height: 901, transparent: true },
+  { src: '/images/professionals/local-authorities/hero.webp', width: 650, height: 762, transparent: false },
+  { src: '/images/professionals/employers/hero.webp', width: 679, height: 762, transparent: false },
+  { src: '/images/professionals/schools/hero.webp', width: 759, height: 762, transparent: false },
+  { src: '/images/professionals/gp-referrals/hero.webp', width: 625, height: 762, transparent: false },
 ];

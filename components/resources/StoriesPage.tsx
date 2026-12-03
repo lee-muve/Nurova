@@ -16,6 +16,7 @@ import { container } from '@/components/home/homeStyles';
 import { ROUTES } from '@/constants';
 import { storyPath, type StoriesContent } from '@/lib/content/stories';
 import { cn } from '@/lib/utils';
+import { RichText } from '@/components/common/RichText';
 
 /** "Outcomes that matter": the violet card, heading, text and buttons on the left. */
 function Outcomes({ outcomes }: { outcomes: StoriesContent['outcomes'] }) {
@@ -29,9 +30,7 @@ function Outcomes({ outcomes }: { outcomes: StoriesContent['outcomes'] }) {
             </h2>
           </StaggerItem>
           <StaggerItem>
-            <p className={cn(pageText, 'mt-5 xl:u-mt-26')}>
-              <MultiLine text={outcomes.body} />
-            </p>
+            <RichText value={outcomes.body} breaks="desktop" className={cn(pageText, 'mt-5 xl:u-mt-26')} />
           </StaggerItem>
           <StaggerItem className="mt-8 flex flex-wrap gap-3 xl:u-mt-49 xl:u-gap-24">
             <ButtonLink href={ROUTES.book} variant="whitePurple">
@@ -78,7 +77,7 @@ export function Stories({ stories, className = 'mt-12 sm:mt-16 xl:u-mt-96' }: { 
             <h3 className="text-lg font-bold leading-snug xl:u-text-30 xl:u-leading-40">
               <MultiLine text={story.title} />
             </h3>
-            <p className="mt-3 text-sm leading-relaxed xl:u-mt-19 xl:u-text-25 xl:u-leading-35">{story.body}</p>
+            <RichText value={story.body} breaks="none" className="mt-3 text-sm leading-relaxed xl:u-mt-19 xl:u-text-25 xl:u-leading-35" />
             <Link
               href={storyPath(story.slug)}
               className={cn(

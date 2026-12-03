@@ -6,6 +6,7 @@ import { MultiLine } from '@/components/common/MultiLine';
 import type { AboutPillar } from '@/lib/content/pages';
 import { cn } from '@/lib/utils';
 import { SwipeRow, swipeCardSize, swipeCardVariants } from './SwipeRow';
+import { RichText } from '@/components/common/RichText';
 
 /** "Our mission / vision / values": violet cards with a cut-out photo standing in the corner. */
 export function PillarCards({ pillars }: { pillars: AboutPillar[] }) {
@@ -34,9 +35,7 @@ export function PillarCards({ pillars }: { pillars: AboutPillar[] }) {
           <h3 className="relative text-5xl font-bold leading-[1] xl:u-text-80 xl:u-leading-80">
             <MultiLine text={pillar.title} always />
           </h3>
-          <p className="relative mt-3 max-w-[13rem] text-base leading-snug xl:u-mt-13 xl:max-w-none xl:u-w-230 xl:u-text-25 xl:u-leading-35">
-            <MultiLine text={pillar.body} />
-          </p>
+          <RichText value={pillar.body} breaks="desktop" className="relative mt-3 max-w-[13rem] text-base leading-snug xl:u-mt-13 xl:max-w-none xl:u-w-230 xl:u-text-25 xl:u-leading-35" />
         </motion.article>
       ))}
     </SwipeRow>

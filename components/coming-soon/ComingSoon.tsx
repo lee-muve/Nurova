@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { EnquiryForm } from './EnquiryForm';
 import { NewsletterForm } from './NewsletterForm';
 import { Backdrop, BrandLockup, GlassCard, Hero, SocialLinks, coralButton } from './parts';
+import { RichText } from '@/components/common/RichText';
 
 const cardHeading = 'text-balance text-[clamp(2.25rem,3.65vw,4.375rem)] font-bold leading-[1.3]';
 const cardText = 'mt-[clamp(16px,1.6vw,30px)] text-[clamp(1.05rem,1.46vw,1.75rem)] leading-[1.36]';
@@ -42,7 +43,7 @@ function EnquirySent({ settings }: { settings: SettingsContent }) {
               </h1>
             </StaggerItem>
             <StaggerItem>
-              <p className={cardText}>{enquirySent.body}</p>
+              <RichText value={enquirySent.body} breaks="none" className={cardText} />
             </StaggerItem>
             <StaggerItem className="mt-[clamp(28px,3.8vw,72px)] flex flex-wrap items-center gap-x-6 gap-y-10">
               <NewsletterForm
@@ -88,7 +89,7 @@ export function ComingSoon({ settings }: { settings: SettingsContent }) {
                       <h1 className={cardHeading}>{comingSoon.title}</h1>
                     </StaggerItem>
                     <StaggerItem>
-                      <p className={cardText}>{comingSoon.intro}</p>
+                      <RichText value={comingSoon.intro} breaks="none" className={cardText} />
                     </StaggerItem>
                     <StaggerItem className="mt-[clamp(24px,1.9vw,36px)] flex flex-wrap items-center justify-between gap-6">
                       <a href="#get-in-touch" className={cn(coralButton, 'h-[50px] text-[clamp(1.1rem,1.25vw,1.5rem)]')}>

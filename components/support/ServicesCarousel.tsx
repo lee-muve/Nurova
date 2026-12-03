@@ -8,6 +8,7 @@ import { LongArrow } from '@/components/common/LongArrow';
 import { container, sectionHeading } from '@/components/home/homeStyles';
 import type { SupportContent, SupportService } from '@/lib/content/support';
 import { cn } from '@/lib/utils';
+import { RichText } from '@/components/common/RichText';
 
 /** One service: text on the left, the photo filling the right; on smaller screens the photo goes on top. */
 function ServiceCard({ service, cta, active, showCta }: { service: SupportService; cta: string; active: boolean; showCta: boolean }) {
@@ -21,7 +22,7 @@ function ServiceCard({ service, cta, active, showCta }: { service: SupportServic
       <div className="flex flex-1 flex-col px-7 pb-8 pt-8 sm:px-12 sm:pb-10 lg:w-[61%] lg:flex-none xl:u-w-931 xl:u-pl-96 xl:u-pr-50 xl:u-pt-65 xl:u-pb-56">
         <h3 className="text-3xl font-bold leading-tight sm:text-4xl xl:u-text-55 xl:u-leading-60">{service.title}</h3>
         <p className="mt-3 text-lg font-semibold leading-snug sm:text-xl xl:u-mt-25 xl:u-text-30 xl:u-leading-36">{service.subtitle}</p>
-        <p className="mt-4 text-base leading-relaxed xl:u-mt-26 xl:u-max-w-776 xl:u-text-25 xl:u-leading-35">{service.body}</p>
+        <RichText value={service.body} breaks="none" className="mt-4 text-base leading-relaxed xl:u-mt-26 xl:u-max-w-776 xl:u-text-25 xl:u-leading-35" />
         <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between xl:mt-auto">
           <ul className="space-y-1 text-base leading-relaxed xl:space-y-0 xl:u-pl-14 xl:u-text-25 xl:u-leading-35">
             {service.points.map((point, i) => (

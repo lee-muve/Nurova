@@ -8,6 +8,7 @@ import { requireAccess } from '@/lib/auth/dal';
 import { contentArea } from '@/lib/auth/permissions';
 import { ContentValidationError, validate } from '@/lib/content/fields';
 import { SINGLES, contentTag, isSingleKey } from '@/lib/content/registry';
+import { cleanRichText } from '@/lib/content/sanitize';
 
 export type SaveResult = { ok: true; savedAt: string } | { ok: false; errors: string[] };
 
@@ -18,7 +19,7 @@ export async function saveContent(key: string, data: unknown): Promise<SaveResul
 
   let clean: unknown;
   try {
-    clean = validate(SINGLES[key].schema, data);
+    clean = validate(SINGLES[key].schema, data, { cleanRichText });
   } catch (error) {
     if (error instanceof ContentValidationError) return { ok: false, errors: error.issues };
     throw error;

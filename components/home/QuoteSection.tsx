@@ -9,6 +9,7 @@ import type { HomeContent } from '@/lib/content/pages';
 import { cn } from '@/lib/utils';
 import { BrushUnderline } from './Decorations';
 import { bodyText, container, sectionHeading } from './homeStyles';
+import { RichText } from '@/components/common/RichText';
 
 /** "Understanding is more than a diagnosis": the quote slides in from the left, the divider grows, the text slides in from the right. */
 export function QuoteSection({ content }: { content: HomeContent['quote'] }) {
@@ -38,7 +39,7 @@ export function QuoteSection({ content }: { content: HomeContent['quote'] }) {
       />
 
       <Reveal from="right" delay={0.15} className="text-center md:text-left xl:u-mt-24 xl:u-pl-79">
-        <p className={cn(bodyText, 'text-brand-purple xl:u-max-w-780')}>{content.body}</p>
+        <RichText value={content.body} breaks="none" className={cn(bodyText, 'text-brand-purple xl:u-max-w-780')} />
         <ButtonLink href={ROUTES.book} className="mt-6 xl:u-mt-50">
           {content.cta}
         </ButtonLink>

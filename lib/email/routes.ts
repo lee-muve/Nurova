@@ -1,6 +1,8 @@
 /** The website forms that can be emailed, as listed in Settings → Email. Shared by the dashboard and the server. */
 export const EMAIL_ROUTES = [
   { id: 'enquiry', label: 'Get in touch enquiries', defaultOn: true },
+  { id: 'contact', label: 'Contact page messages', defaultOn: true },
+  { id: 'feedback', label: 'Feedback, compliments and complaints', defaultOn: true },
   { id: 'newsletter', label: 'Newsletter sign-ups', defaultOn: false },
 ] as const;
 

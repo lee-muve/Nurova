@@ -7,6 +7,7 @@ import { ROUTES } from '@/constants';
 import type { HomeContent } from '@/lib/content/pages';
 import { cn } from '@/lib/utils';
 import { bodyText, container, sectionHeading } from './homeStyles';
+import { RichText } from '@/components/common/RichText';
 
 /** "Why families and individuals choose Nurova Minds": heading, text and button rise in one after another. */
 export function WhyChooseSection({ content }: { content: HomeContent['whyChoose'] }) {
@@ -19,7 +20,7 @@ export function WhyChooseSection({ content }: { content: HomeContent['whyChoose'
           </h2>
         </StaggerItem>
         <StaggerItem>
-          <p className={cn(bodyText, 'mx-auto mt-5 max-w-3xl xl:u-mt-26 xl:u-max-w-1230')}>{content.body}</p>
+          <RichText value={content.body} breaks="none" className={cn(bodyText, 'mx-auto mt-5 max-w-3xl xl:u-mt-26 xl:u-max-w-1230')} />
         </StaggerItem>
         <StaggerItem from="pop" className="mt-7 xl:u-mt-25">
           <ButtonLink href={ROUTES.book} variant="violet">

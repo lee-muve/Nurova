@@ -37,7 +37,7 @@ export const content = pgTable('content', {
 });
 
 /** The website forms that feed the dashboard Inbox. */
-export const formKind = pgEnum('form_kind', ['enquiry']);
+export const formKind = pgEnum('form_kind', ['enquiry', 'contact', 'feedback']);
 export const submissionStatus = pgEnum('submission_status', ['open', 'resolved', 'archived']);
 
 /** A labelled answer, grouped into the form's sections so any form can be shown in the Inbox. */

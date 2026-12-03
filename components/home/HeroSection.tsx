@@ -9,6 +9,7 @@ import type { HomeContent } from '@/lib/content/pages';
 import { cn } from '@/lib/utils';
 import { Swirl } from './Decorations';
 import { container, displayHeading, gradient } from './homeStyles';
+import { RichText } from '@/components/common/RichText';
 
 /**
  * "Clarity starts here." The card zooms in on load, its text follows line by
@@ -33,7 +34,7 @@ export function HeroSection({ content }: { content: HomeContent['hero'] }) {
               </h1>
             </StaggerItem>
             <StaggerItem>
-              <p className="mt-5 max-w-xl text-base leading-relaxed sm:text-xl sm:leading-relaxed xl:u-mt-38 xl:u-max-w-800 xl:u-text-30 xl:u-leading-45">{content.body}</p>
+              <RichText value={content.body} breaks="none" className="mt-5 max-w-xl text-base leading-relaxed sm:text-xl sm:leading-relaxed xl:u-mt-38 xl:u-max-w-800 xl:u-text-30 xl:u-leading-45" />
             </StaggerItem>
             <StaggerItem className="mt-8 flex flex-wrap gap-3 xl:u-mt-52 xl:u-gap-24">
               <ButtonLink href={ROUTES.book} variant="white">

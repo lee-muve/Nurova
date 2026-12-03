@@ -1,285 +1,40 @@
 'use client';
 
 import { useEffect, useState, useTransition } from 'react';
-import { ArrowDown, ArrowUp, Check, Copy, ExternalLink, Loader2, Plus, Trash2 } from 'lucide-react';
-import { emptyValue, type Field, type Photo } from '@/lib/content/fields';
+import { Check, ChevronDown, ChevronsDownUp, ChevronsUpDown, ExternalLink, Eye, EyeOff, Loader2, Redo2, RotateCw, Undo2 } from 'lucide-react';
+import type { Field } from '@/lib/content/fields';
 import { saveContent, type SaveResult } from '@/lib/admin/content-actions';
-import { FileInput, ImageUrlInput, PhotoInput, inputClass } from './MediaInputs';
+import { FieldEditor, fieldLabel, helpClass } from './editor/fields';
+import { DeviceSwitch, PreviewFrame, type Device } from './editor/PreviewFrame';
+import { useHistory } from './editor/useHistory';
 import { cn } from '@/lib/utils';
 
-type Value = unknown;
 type Obj = Record<string, unknown>;
 
-const labelClass = 'block text-sm font-semibold text-brand-ink';
-const helpClass = 'mt-0.5 text-xs text-neutral-500';
-const iconButton =
-  'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-neutral-500 transition hover:bg-neutral-100 hover:text-brand-ink disabled:cursor-not-allowed disabled:opacity-30';
-
-function fieldLabel(field: Field): string | undefined {
-  return 'label' in field ? field.label : undefined;
+interface Section {
+  key: string;
+  label: string;
+  help?: string;
+  /** The schema fields in this section, keyed as in the document. */
+  fields: Record<string, Field>;
+  /** True when the section is one object field of the document (edited as a whole). */
+  wrapped: boolean;
 }
 
-/** Short summary of a list item for its collapsed row. */
-function itemSummary(field: Extract<Field, { type: 'list' }>, item: Value, index: number): string {
-  if (typeof item === 'string') return item.slice(0, 80) || `Item ${index + 1}`;
-  if (item && typeof item === 'object') {
-    const o = item as Obj;
-    const title = (field.itemTitle && o[field.itemTitle]) || o.title || o.label || o.heading;
-    if (field.item.type === 'union') {
-      const variant = field.item.variants[String(o[field.item.tag])]?.label;
-      return [variant, typeof title === 'string' ? title : ''].filter(Boolean).join(': ') || `Item ${index + 1}`;
-    }
-    if (typeof title === 'string' && title) return title.slice(0, 80);
+/**
+ * The document's top-level groups become titled cards ("Hero", "Closing call
+ * to action"…). Loose fields at the top (label, heading…) are gathered into a
+ * first "Page basics" card, so every field sits in a named section.
+ */
+function sectionsOf(schema: Field): Section[] {
+  if (schema.type !== 'object') return [{ key: 'value', label: fieldLabel(schema) ?? 'Content', fields: { value: schema }, wrapped: false }];
+  const loose: Record<string, Field> = {};
+  const sections: Section[] = [];
+  for (const [key, field] of Object.entries(schema.fields)) {
+    if (field.type === 'object' && field.label) sections.push({ key, label: field.label, help: field.help, fields: { [key]: field }, wrapped: true });
+    else loose[key] = field;
   }
-  return `Item ${index + 1}`;
-}
-
-function FieldEditor({ field, value, onChange, depth }: { field: Field; value: Value; onChange: (v: Value) => void; depth: number }) {
-  switch (field.type) {
-    case 'text':
-      return (
-        <Labelled field={field}>
-          <input type="text" className={inputClass} value={String(value ?? '')} placeholder={field.placeholder} onChange={(e) => onChange(e.target.value)} />
-        </Labelled>
-      );
-    case 'textarea':
-      return (
-        <Labelled field={field}>
-          <textarea className={cn(inputClass, 'resize-y leading-relaxed')} rows={field.rows ?? 3} value={String(value ?? '')} onChange={(e) => onChange(e.target.value)} />
-        </Labelled>
-      );
-    case 'number':
-      return (
-        <Labelled field={field}>
-          <input type="number" className={cn(inputClass, 'max-w-32')} value={Number(value ?? 0)} onChange={(e) => onChange(Number(e.target.value))} />
-        </Labelled>
-      );
-    case 'boolean':
-      return (
-        <label className="flex cursor-pointer items-start gap-2.5">
-          <input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand-coral" checked={Boolean(value)} onChange={(e) => onChange(e.target.checked)} />
-          <span>
-            <span className="text-sm font-semibold text-brand-ink">{field.label}</span>
-            {field.help && <span className={cn(helpClass, 'block')}>{field.help}</span>}
-          </span>
-        </label>
-      );
-    case 'select':
-      return (
-        <Labelled field={field}>
-          <select className={cn(inputClass, 'max-w-sm')} value={String(value ?? '')} onChange={(e) => onChange(e.target.value)}>
-            {field.options.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </Labelled>
-      );
-    case 'imageUrl':
-      return (
-        <Labelled field={field}>
-          <ImageUrlInput value={String(value ?? '')} onChange={onChange} />
-        </Labelled>
-      );
-    case 'photo':
-      return (
-        <Labelled field={field}>
-          <PhotoInput value={value as Photo} onChange={onChange} />
-        </Labelled>
-      );
-    case 'file':
-      return (
-        <Labelled field={field}>
-          <FileInput value={String(value ?? '')} onChange={onChange} />
-        </Labelled>
-      );
-    case 'object':
-      return <ObjectEditor field={field} value={value} onChange={onChange} depth={depth} />;
-    case 'optional': {
-      const on = value !== null && value !== undefined;
-      return (
-        <div className="rounded-lg border border-dashed border-neutral-300 p-3">
-          <label className="flex cursor-pointer items-center gap-2.5">
-            <input
-              type="checkbox"
-              className="h-4 w-4 accent-brand-coral"
-              checked={on}
-              onChange={(e) => onChange(e.target.checked ? emptyValue(field.field) : null)}
-            />
-            <span className="text-sm font-semibold text-brand-ink">{field.label}</span>
-          </label>
-          {field.help && <p className={helpClass}>{field.help}</p>}
-          {on && (
-            <div className="mt-3">
-              <FieldEditor field={field.field} value={value} onChange={onChange} depth={depth + 1} />
-            </div>
-          )}
-        </div>
-      );
-    }
-    case 'list':
-      return <ListEditor field={field} value={value} onChange={onChange} depth={depth} />;
-    case 'union':
-      return <UnionEditor field={field} value={value} onChange={onChange} depth={depth} />;
-  }
-}
-
-function Labelled({ field, children }: { field: Field; children: React.ReactNode }) {
-  return (
-    <div>
-      <span className={labelClass}>{fieldLabel(field)}</span>
-      {'help' in field && field.help && <p className={helpClass}>{field.help}</p>}
-      <div className="mt-1.5">{children}</div>
-    </div>
-  );
-}
-
-function ObjectEditor({ field, value, onChange, depth }: { field: Extract<Field, { type: 'object' }>; value: Value; onChange: (v: Value) => void; depth: number }) {
-  const obj = (value && typeof value === 'object' ? value : {}) as Obj;
-  const entries = Object.entries(field.fields);
-  const inner = (
-    <div className="space-y-5">
-      {entries.map(([key, sub]) => (
-        <FieldEditor key={key} field={sub} value={obj[key]} onChange={(v) => onChange({ ...obj, [key]: v })} depth={depth + 1} />
-      ))}
-    </div>
-  );
-
-  // Top-level groups become collapsible cards; nested groups are simple panels.
-  if (depth === 0 || !field.label) return inner;
-  if (depth === 1) {
-    return (
-      <details open className="group rounded-xl border border-neutral-200 bg-white shadow-xs">
-        <summary className="cursor-pointer select-none list-none rounded-xl px-5 py-4 text-base font-bold text-brand-ink marker:hidden hover:bg-neutral-50">
-          <span className="mr-2 inline-block transition group-open:rotate-90">▸</span>
-          {field.label}
-          {field.help && <span className="ml-2 text-xs font-normal text-neutral-500">{field.help}</span>}
-        </summary>
-        <div className="border-t border-neutral-100 px-5 py-5">{inner}</div>
-      </details>
-    );
-  }
-  return (
-    <fieldset className="rounded-lg border border-neutral-200 bg-neutral-50/60 p-4">
-      <legend className="px-1 text-sm font-bold text-brand-ink">{field.label}</legend>
-      {field.help && <p className={cn(helpClass, 'mb-3')}>{field.help}</p>}
-      {inner}
-    </fieldset>
-  );
-}
-
-function ListEditor({ field, value, onChange, depth }: { field: Extract<Field, { type: 'list' }>; value: Value; onChange: (v: Value) => void; depth: number }) {
-  const items = Array.isArray(value) ? value : [];
-  const simple = field.item.type === 'text' || field.item.type === 'textarea';
-  const atMax = field.max !== undefined && items.length >= field.max;
-  const atMin = field.min !== undefined && items.length <= field.min;
-
-  const move = (from: number, to: number) => {
-    const next = [...items];
-    const [moved] = next.splice(from, 1);
-    next.splice(to, 0, moved);
-    onChange(next);
-  };
-
-  const controls = (i: number) => (
-    <span className="flex shrink-0 items-center">
-      <button type="button" className={iconButton} disabled={i === 0} onClick={() => move(i, i - 1)} aria-label="Move up">
-        <ArrowUp className="h-4 w-4" />
-      </button>
-      <button type="button" className={iconButton} disabled={i === items.length - 1} onClick={() => move(i, i + 1)} aria-label="Move down">
-        <ArrowDown className="h-4 w-4" />
-      </button>
-      {!simple && (
-        <button type="button" className={iconButton} disabled={atMax} onClick={() => onChange([...items.slice(0, i + 1), structuredClone(items[i]), ...items.slice(i + 1)])} aria-label="Duplicate">
-          <Copy className="h-4 w-4" />
-        </button>
-      )}
-      <button
-        type="button"
-        className={cn(iconButton, 'hover:text-red-600')}
-        disabled={atMin}
-        onClick={() => onChange(items.filter((_, j) => j !== i))}
-        aria-label="Remove"
-      >
-        <Trash2 className="h-4 w-4" />
-      </button>
-    </span>
-  );
-
-  return (
-    <div>
-      <span className={labelClass}>{field.label}</span>
-      {field.help && <p className={helpClass}>{field.help}</p>}
-      <ol className="mt-2 space-y-2">
-        {items.map((item, i) =>
-          simple ? (
-            <li key={i} className="flex items-start gap-2">
-              <span className="mt-2 w-5 shrink-0 text-right text-xs text-neutral-400">{i + 1}.</span>
-              <div className="flex-1">
-                {field.item.type === 'textarea' ? (
-                  <textarea className={cn(inputClass, 'resize-y')} rows={field.item.rows ?? 2} value={String(item ?? '')} onChange={(e) => onChange(items.map((v, j) => (j === i ? e.target.value : v)))} />
-                ) : (
-                  <input type="text" className={inputClass} value={String(item ?? '')} onChange={(e) => onChange(items.map((v, j) => (j === i ? e.target.value : v)))} />
-                )}
-              </div>
-              {controls(i)}
-            </li>
-          ) : (
-            <li key={i}>
-              <details className="group rounded-lg border border-neutral-200 bg-white">
-                <summary className="flex cursor-pointer select-none list-none items-center gap-2 px-3 py-2 marker:hidden hover:bg-neutral-50">
-                  <span className="text-xs text-neutral-400 transition group-open:rotate-90">▸</span>
-                  <span className="min-w-0 flex-1 truncate text-sm font-semibold text-brand-ink">{itemSummary(field, item, i)}</span>
-                  {controls(i)}
-                </summary>
-                <div className="border-t border-neutral-100 p-4">
-                  <FieldEditor field={{ ...field.item, ...(field.item.type === 'object' ? { label: undefined } : {}) } as Field} value={item} onChange={(v) => onChange(items.map((x, j) => (j === i ? v : x)))} depth={depth + 2} />
-                </div>
-              </details>
-            </li>
-          )
-        )}
-      </ol>
-      <button
-        type="button"
-        disabled={atMax}
-        onClick={() => onChange([...items, emptyValue(field.item)])}
-        className="mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-dashed border-neutral-400 px-3 py-1.5 text-xs font-semibold text-brand-ink transition hover:border-brand-coral hover:text-brand-coral disabled:cursor-not-allowed disabled:opacity-40"
-      >
-        <Plus className="h-3.5 w-3.5" /> Add {simple ? 'line' : fieldLabel(field.item)?.toLowerCase() ?? 'item'}
-      </button>
-    </div>
-  );
-}
-
-function UnionEditor({ field, value, onChange, depth }: { field: Extract<Field, { type: 'union' }>; value: Value; onChange: (v: Value) => void; depth: number }) {
-  const obj = (value && typeof value === 'object' ? value : emptyValue(field)) as Obj;
-  const current = String(obj[field.tag]);
-  const variant = field.variants[current] ?? Object.values(field.variants)[0];
-
-  const switchTo = (next: string) => {
-    // Keep any copy that carries over (eyebrow, heading, text, photo…).
-    const fresh = emptyValue({ type: 'union', label: '', tag: field.tag, variants: { [next]: field.variants[next] } }) as Obj;
-    for (const key of Object.keys(fresh)) if (key !== field.tag && key in obj) fresh[key] = obj[key];
-    onChange(fresh);
-  };
-
-  return (
-    <div className="space-y-4">
-      <div>
-        <span className={labelClass}>{field.label} type</span>
-        <select className={cn(inputClass, 'mt-1.5 max-w-sm')} value={current} onChange={(e) => switchTo(e.target.value)}>
-          {Object.entries(field.variants).map(([key, v]) => (
-            <option key={key} value={key}>
-              {v.label}
-            </option>
-          ))}
-        </select>
-      </div>
-      <ObjectEditor field={{ type: 'object', fields: variant.fields }} value={obj} onChange={(v) => onChange({ ...(v as Obj), [field.tag]: current })} depth={depth + 1} />
-    </div>
-  );
+  return Object.keys(loose).length ? [{ key: '__basics', label: 'Page basics', fields: loose, wrapped: false }, ...sections] : sections;
 }
 
 interface ContentEditorProps {
@@ -291,10 +46,31 @@ interface ContentEditorProps {
 
 /** Form editor for one content document, generated from its schema. */
 export function ContentEditor({ contentKey, schema, initial, publicPath }: ContentEditorProps) {
-  const [value, setValue] = useState<Value>(initial);
+  const history = useHistory<unknown>(initial);
+  const value = history.value;
   const [dirty, setDirty] = useState(false);
   const [result, setResult] = useState<SaveResult | null>(null);
   const [pending, startTransition] = useTransition();
+  const sections = sectionsOf(schema);
+  const [closed, setClosed] = useState<Set<string>>(() => new Set());
+  const [preview, setPreview] = useState(false);
+  const [device, setDevice] = useState<Device>('desktop');
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const change = (next: unknown) => {
+    history.set(next);
+    setDirty(true);
+  };
+
+  const save = () =>
+    startTransition(async () => {
+      const res = await saveContent(contentKey, value);
+      setResult(res);
+      if (res.ok) {
+        setDirty(false);
+        setReloadKey((k) => k + 1);
+      }
+    });
 
   // Warn before leaving with unsaved edits.
   useEffect(() => {
@@ -304,41 +80,160 @@ export function ContentEditor({ contentKey, schema, initial, publicPath }: Conte
     return () => window.removeEventListener('beforeunload', warn);
   }, [dirty]);
 
-  const save = () =>
-    startTransition(async () => {
-      const res = await saveContent(contentKey, value);
-      setResult(res);
-      if (res.ok) setDirty(false);
+  // Ctrl/Cmd+S saves. Ctrl/Cmd+Z undoes whole-form changes when not typing (text boxes have their own undo).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const mod = e.ctrlKey || e.metaKey;
+      if (!mod) return;
+      if (e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        if (!pending) save();
+        return;
+      }
+      const target = e.target as HTMLElement;
+      const typing = target.closest('input, textarea, select, [contenteditable="true"]');
+      if (typing) return;
+      if (e.key.toLowerCase() === 'z' && !e.shiftKey && history.canUndo) {
+        e.preventDefault();
+        history.undo();
+        setDirty(true);
+      } else if ((e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey)) && history.canRedo) {
+        e.preventDefault();
+        history.redo();
+        setDirty(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  const obj = (value && typeof value === 'object' ? value : {}) as Obj;
+  const toggle = (key: string) =>
+    setClosed((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
     });
+
+  const jumpTo = (key: string) => {
+    setClosed((prev) => {
+      const next = new Set(prev);
+      next.delete(key);
+      return next;
+    });
+    requestAnimationFrame(() => document.getElementById(`section-${key}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
+
+  const status = pending
+    ? 'Saving…'
+    : dirty
+      ? 'You have unsaved changes'
+      : result?.ok
+        ? `Saved at ${new Date(result.savedAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} — it’s live on the website now`
+        : 'All changes saved';
 
   return (
     <form
+      data-wide={preview || undefined}
       onSubmit={(e) => {
         e.preventDefault();
         save();
       }}
       className="space-y-4"
     >
-      <div className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-3 border-b border-neutral-200 bg-neutral-50/95 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8">
-        <button
-          type="submit"
-          disabled={pending}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-brand-coral px-5 py-2 text-sm font-bold text-white transition hover:brightness-95 disabled:opacity-60"
-        >
-          {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
-          {pending ? 'Saving…' : 'Save changes'}
-        </button>
-        <a href={publicPath} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink hover:underline">
-          <ExternalLink className="h-4 w-4" /> View page
-        </a>
-        <span className="text-xs text-neutral-500" role="status">
-          {dirty ? 'Unsaved changes' : result?.ok ? `Saved ${new Date(result.savedAt).toLocaleTimeString()}. The live site updates on the next visit.` : ''}
-        </span>
+      <div className="sticky top-0 z-30 -mx-4 border-b border-neutral-200 bg-neutral-50/95 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="submit"
+            disabled={pending || !dirty}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-brand-coral px-5 py-2 text-sm font-bold text-white shadow-sm transition hover:brightness-95 disabled:cursor-default disabled:bg-neutral-300 disabled:shadow-none"
+          >
+            {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
+            {pending ? 'Saving…' : 'Save changes'}
+          </button>
+          <span className="inline-flex rounded-full border border-neutral-200 bg-white">
+            <button
+              type="button"
+              disabled={!history.canUndo}
+              onClick={() => {
+                history.undo();
+                setDirty(true);
+              }}
+              title="Undo (Ctrl+Z)"
+              className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-l-full px-3 text-xs font-semibold text-brand-ink hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-35"
+            >
+              <Undo2 className="h-4 w-4" /> Undo
+            </button>
+            <button
+              type="button"
+              disabled={!history.canRedo}
+              onClick={() => {
+                history.redo();
+                setDirty(true);
+              }}
+              title="Redo (Ctrl+Y)"
+              className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-r-full border-l border-neutral-200 px-3 text-xs font-semibold text-brand-ink hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-35"
+            >
+              <Redo2 className="h-4 w-4" /> Redo
+            </button>
+          </span>
+          <span className={cn('text-xs', dirty ? 'font-semibold text-amber-700' : 'text-neutral-500')} role="status" aria-live="polite">
+            {dirty && <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-amber-500 align-middle" aria-hidden="true" />}
+            {status}
+          </span>
+          <span className="ml-auto flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPreview((p) => !p)}
+              aria-pressed={preview}
+              className={cn(
+                'hidden h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition lg:inline-flex',
+                preview ? 'border-brand-ink bg-brand-ink text-white' : 'border-neutral-200 bg-white text-brand-ink hover:bg-neutral-100'
+              )}
+            >
+              {preview ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              {preview ? 'Hide preview' : 'Show preview'}
+            </button>
+            <a href={publicPath} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 text-xs font-semibold text-brand-ink hover:bg-neutral-100">
+              <ExternalLink className="h-4 w-4" /> Open page
+            </a>
+          </span>
+        </div>
+
+        {/* Jump straight to a part of the page. */}
+        {sections.length > 2 && (
+          <nav aria-label="Parts of this page" className="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs">
+            <span className="shrink-0 font-semibold text-neutral-500">Jump to:</span>
+            {sections.map((s) => (
+              <button
+                key={s.key}
+                type="button"
+                onClick={() => jumpTo(s.key)}
+                className="shrink-0 cursor-pointer rounded-full bg-white px-2.5 py-1 font-semibold text-brand-ink ring-1 ring-neutral-200 hover:bg-brand-violet/10 hover:text-brand-violet hover:ring-brand-violet/30"
+              >
+                {s.label}
+              </button>
+            ))}
+            <span className="ml-auto flex shrink-0 gap-1 pl-2">
+              <button type="button" onClick={() => setClosed(new Set())} className="inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 font-semibold text-neutral-500 hover:text-brand-ink">
+                <ChevronsUpDown className="h-3.5 w-3.5" /> Open all
+              </button>
+              <button
+                type="button"
+                onClick={() => setClosed(new Set(sections.map((s) => s.key)))}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 font-semibold text-neutral-500 hover:text-brand-ink"
+              >
+                <ChevronsDownUp className="h-3.5 w-3.5" /> Close all
+              </button>
+            </span>
+          </nav>
+        )}
       </div>
 
       {result && !result.ok && (
-        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-          <p className="font-bold">Couldn’t save — please fix:</p>
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <p className="font-bold">Your changes weren’t saved. Please fix the following and save again:</p>
           <ul className="mt-1 list-disc pl-5">
             {result.errors.slice(0, 10).map((e) => (
               <li key={e}>{e}</li>
@@ -347,15 +242,60 @@ export function ContentEditor({ contentKey, schema, initial, publicPath }: Conte
         </div>
       )}
 
-      <FieldEditor
-        field={schema}
-        value={value}
-        onChange={(v) => {
-          setValue(v);
-          setDirty(true);
-        }}
-        depth={0}
-      />
+      <div className={cn(preview && 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(420px,46%)] lg:items-start lg:gap-6')}>
+        <div className="space-y-4">
+          {sections.map((section) => {
+            const open = !closed.has(section.key);
+            const fields = section.wrapped && section.fields[section.key].type === 'object' ? (section.fields[section.key] as Extract<Field, { type: 'object' }>).fields : section.fields;
+            const data = (section.wrapped ? obj[section.key] ?? {} : schema.type === 'object' ? obj : { value }) as Obj;
+            const set = (key: string, v: unknown) => {
+              if (schema.type !== 'object') return change(v);
+              if (section.wrapped) change({ ...obj, [section.key]: { ...data, [key]: v } });
+              else change({ ...obj, [key]: v });
+            };
+            return (
+              <section key={section.key} id={`section-${section.key}`} className="scroll-mt-36 rounded-2xl border border-neutral-200 bg-white shadow-xs">
+                <button
+                  type="button"
+                  onClick={() => toggle(section.key)}
+                  aria-expanded={open}
+                  className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-5 py-4 text-left hover:bg-neutral-50"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-base font-bold text-brand-ink">{section.label}</span>
+                    {section.help && <span className={cn(helpClass, 'block')}>{section.help}</span>}
+                  </span>
+                  <ChevronDown className={cn('h-5 w-5 shrink-0 text-neutral-400 transition', open && 'rotate-180')} />
+                </button>
+                {open && (
+                  <div className="space-y-5 border-t border-neutral-100 px-5 py-5">
+                    {Object.entries(fields).map(([key, field]) => (
+                      <FieldEditor key={key} field={field} value={data[key]} onChange={(v) => set(key, v)} depth={1} />
+                    ))}
+                  </div>
+                )}
+              </section>
+            );
+          })}
+        </div>
+
+        {preview && (
+          <aside aria-label="Page preview" className="mt-6 hidden lg:sticky lg:top-32 lg:mt-0 lg:block">
+            <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100">
+              <div className="flex items-center gap-2 border-b border-neutral-200 bg-white px-3 py-2">
+                <DeviceSwitch device={device} onChange={setDevice} />
+                <button type="button" onClick={() => setReloadKey((k) => k + 1)} title="Reload preview" className="ml-auto inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100">
+                  <RotateCw className="h-4 w-4" />
+                </button>
+              </div>
+              <PreviewFrame key={reloadKey} src={publicPath} device={device} title="Page preview" className="h-[calc(100vh-14rem)]" />
+              <p className="border-t border-neutral-200 bg-white px-3 py-2 text-[11px] text-neutral-500">
+                {dirty ? 'Showing the last saved version. Save to see your latest changes here.' : 'This is how the page looks on the website.'}
+              </p>
+            </div>
+          </aside>
+        )}
+      </div>
     </form>
   );
 }

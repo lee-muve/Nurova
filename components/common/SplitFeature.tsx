@@ -9,6 +9,7 @@ import { Swirl } from '@/components/home/Decorations';
 import { container, gradient } from '@/components/home/homeStyles';
 import type { Photo } from '@/lib/content/fields';
 import { cn } from '@/lib/utils';
+import { RichText } from '@/components/common/RichText';
 
 /**
  * A coral heading, text and button on the left with a pale lilac swirl behind
@@ -41,11 +42,13 @@ export function SplitFeature({
           </h2>
         </StaggerItem>
         <StaggerItem>
-          <p className={cn(pageText, 'mt-5 text-brand-purple xl:u-mt-22 xl:u-max-w-840')}>{body}</p>
+          <RichText value={body} breaks="none" className={cn(pageText, 'mt-5 text-brand-purple xl:u-mt-22 xl:u-max-w-840')} />
         </StaggerItem>
-        <StaggerItem from="pop" className="mt-8 xl:u-mt-61">
-          <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
-        </StaggerItem>
+        {cta.label && (
+          <StaggerItem from="pop" className="mt-8 xl:u-mt-61">
+            <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
+          </StaggerItem>
+        )}
       </Stagger>
 
       <Reveal from="right" className="relative isolate min-h-72 overflow-hidden rounded-[2rem] sm:min-h-96 xl:u-h-643 xl:u-rounded-50">

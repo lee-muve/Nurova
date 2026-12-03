@@ -14,6 +14,7 @@ import { container, sectionHeading } from '@/components/home/homeStyles';
 import { ROUTES } from '@/constants';
 import type { ProfessionalsOverviewContent } from '@/lib/content/professionals';
 import { cn } from '@/lib/utils';
+import { RichText } from '@/components/common/RichText';
 
 const SERVICES_ID = 'professional-services';
 
@@ -31,9 +32,7 @@ function Services({ services }: { services: ProfessionalsOverviewContent['servic
           </h2>
         </StaggerItem>
         <StaggerItem>
-          <p className={cn(pageText, 'mx-auto mt-5 max-w-4xl xl:u-mt-31 xl:max-w-none')}>
-            <MultiLine text={services.body} />
-          </p>
+          <RichText value={services.body} breaks="desktop" className={cn(pageText, 'mx-auto mt-5 max-w-4xl xl:u-mt-31 xl:max-w-none')} />
         </StaggerItem>
       </Stagger>
 
@@ -52,7 +51,7 @@ function Services({ services }: { services: ProfessionalsOverviewContent['servic
             <h3 className="text-[clamp(1.6rem,8vw,2rem)] font-bold leading-[1.05] break-words xl:u-text-50 xl:u-leading-50">
               <MultiLine text={item.title} always />
             </h3>
-            <p className="mt-3 text-base leading-snug xl:u-mt-19 xl:u-text-25 xl:u-leading-35">{item.body}</p>
+            <RichText value={item.body} breaks="none" className="mt-3 text-base leading-snug xl:u-mt-19 xl:u-text-25 xl:u-leading-35" />
             <Link
               href={item.href}
               className={cn(

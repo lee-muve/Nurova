@@ -4,6 +4,7 @@ import { useId, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Minus, Plus } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/button';
+import { RichText } from '@/components/common/RichText';
 import { cn } from '@/lib/utils';
 
 export interface FaqItem {
@@ -63,7 +64,7 @@ export function FaqAccordion({ items, bar, answer, className }: { items: FaqItem
                       item.link?.href ? 'xl:u-pb-30' : 'xl:u-pb-36'
                     )}
                   >
-                    <p className="whitespace-pre-line">{item.answer}</p>
+                    <RichText value={item.answer} />
                     {item.link?.href && (
                       <ButtonLink
                         href={item.link.href}

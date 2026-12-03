@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { SupportServicePage } from '@/components/support/SupportServicePage';
 import { getSingle } from '@/lib/content/queries';
 import type { SingleKey } from '@/lib/content/registry';
+import { toPlainText } from '@/lib/content/rich-text';
 
 /**
  * The support service pages. Each address maps to its content document and the
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ service: 
   const { service } = await params;
   if (!isService(service)) return {};
   const content = await getSingle(SERVICES[service].key);
-  return { title: content.label, description: content.hero.body };
+  return { title: content.label, description: toPlainText(content.hero.body) };
 }
 
 export default async function Page({ params }: { params: Promise<{ service: string }> }) {

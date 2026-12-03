@@ -10,6 +10,7 @@ import { Swirl } from '@/components/home/Decorations';
 import { container, gradient } from '@/components/home/homeStyles';
 import type { Photo } from '@/lib/content/fields';
 import { cn } from '@/lib/utils';
+import { RichText } from '@/components/common/RichText';
 
 const TONES = {
   /** The coral-to-purple brand gradient (Right to Choose, Support). */
@@ -107,17 +108,19 @@ export function GradientHero({
               </h1>
             </StaggerItem>
             <StaggerItem>
-              <p className={cn(pageText, 'mt-5 max-w-xl xl:max-w-none', bodyGap, bodyWidth)}>
-                <MultiLine text={body} />
-              </p>
+              <RichText value={body} breaks="desktop" className={cn(pageText, 'mt-5 max-w-xl xl:max-w-none', bodyGap, bodyWidth)} />
             </StaggerItem>
             <StaggerItem className="mt-8 flex flex-wrap gap-3 xl:mt-auto xl:u-gap-24">
-              <ButtonLink href={primary.href} variant="whitePurple">
-                {primary.label}
-              </ButtonLink>
-              <ButtonLink href={secondary.href} variant="outlineWhite">
-                {secondary.label}
-              </ButtonLink>
+              {primary.label && (
+                <ButtonLink href={primary.href} variant="whitePurple">
+                  {primary.label}
+                </ButtonLink>
+              )}
+              {secondary.label && (
+                <ButtonLink href={secondary.href} variant="outlineWhite">
+                  {secondary.label}
+                </ButtonLink>
+              )}
             </StaggerItem>
           </Stagger>
 

@@ -6,8 +6,9 @@ import { PageLabel } from '@/components/about/PageLabel';
 import { STROKE_COLOURS } from '@/components/assessments/AssessmentPage';
 import { ClosingCta } from '@/components/home/ClosingCta';
 import { container } from '@/components/home/homeStyles';
-import type { PoliciesContent } from '@/lib/content/policies';
+import { policyPath, type PoliciesContent } from '@/lib/content/policies';
 import { cn } from '@/lib/utils';
+import { toPlainText } from '@/lib/content/rich-text';
 
 /**
  * Policies & Procedures: the same category buttons and scrolling list as the
@@ -20,7 +21,13 @@ export function PoliciesPage({ content }: { content: PoliciesContent }) {
     question: p.title,
     answer: p.summary,
     categories: p.categories,
-    link: p.document ? { label: content.viewLabel, href: p.document, newTab: true } : p.href ? { label: content.viewLabel, href: p.href } : null,
+    link: toPlainText(p.body)
+      ? { label: content.viewLabel, href: policyPath(p.slug) }
+      : p.document
+        ? { label: content.viewLabel, href: p.document, newTab: true }
+        : p.href
+          ? { label: content.viewLabel, href: p.href }
+          : null,
   }));
 
   return (

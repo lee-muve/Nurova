@@ -11,6 +11,7 @@ import { bodyText, container, gradient, sectionHeading } from '@/components/home
 import { ROUTES } from '@/constants';
 import type { AboutContent } from '@/lib/content/pages';
 import { cn } from '@/lib/utils';
+import { RichText } from '@/components/common/RichText';
 
 const swap = {
   initial: { opacity: 0, x: 24 },
@@ -59,7 +60,7 @@ export function TeamSection({ content }: { content: AboutContent['team'] }) {
                 Meet {member.name}
               </h2>
               <p className="mt-4 text-xl font-medium sm:text-2xl xl:u-mt-29 xl:u-text-45 xl:u-leading-46">{member.role}</p>
-              <p className={cn(bodyText, 'mt-8 whitespace-pre-line xl:u-mt-58 xl:u-max-w-770 xl:u-leading-40')}>{member.bio}</p>
+              <RichText value={member.bio} className={cn(bodyText, 'mt-8 xl:u-mt-58 xl:u-max-w-770 xl:u-leading-40')} />
             </motion.div>
           </AnimatePresence>
 

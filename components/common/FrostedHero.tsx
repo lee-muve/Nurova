@@ -10,6 +10,7 @@ import { Swirl } from '@/components/home/Decorations';
 import { container, gradient } from '@/components/home/homeStyles';
 import type { Photo } from '@/lib/content/fields';
 import { cn } from '@/lib/utils';
+import { RichText } from '@/components/common/RichText';
 
 const TONES = {
   /** Frosted white, purple text (Quality, Children). */
@@ -71,7 +72,7 @@ export function FrostedHero({
               </h1>
             </StaggerItem>
             <StaggerItem>
-              <p className={cn(pageText, 'mx-auto mt-4 max-w-2xl xl:u-mt-20 xl:u-max-w-1340')}>{body}</p>
+              <RichText value={body} breaks="none" className={cn(pageText, 'mx-auto mt-4 max-w-2xl xl:u-mt-20 xl:u-max-w-1340')} />
             </StaggerItem>
             <StaggerItem className="mt-7 flex flex-wrap justify-center gap-3 xl:u-mt-35 xl:u-gap-24">
               <ButtonLink href={primary.href} variant={t.primary} className="xl:u-min-w-226">

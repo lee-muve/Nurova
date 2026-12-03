@@ -13,6 +13,7 @@ import { container, sectionHeading } from '@/components/home/homeStyles';
 import { ROUTES } from '@/constants';
 import type { RightToChooseContent } from '@/lib/content/right-to-choose';
 import { cn } from '@/lib/utils';
+import { RichText } from '@/components/common/RichText';
 
 /** The eligibility cards deepen from salmon to coral, as in the design. */
 const CHECK_COLOURS = ['bg-[#fa9a9b]', 'bg-[#f97879]', 'bg-brand-coral'];
@@ -48,9 +49,7 @@ function Intro({ intro }: { intro: RightToChooseContent['intro'] }) {
           </h2>
         </StaggerItem>
         <StaggerItem>
-          <p className={cn(pageText, 'mx-auto mt-5 max-w-3xl xl:u-mt-22 xl:max-w-none')}>
-            <MultiLine text={intro.body} />
-          </p>
+          <RichText value={intro.body} breaks="desktop" className={cn(pageText, 'mx-auto mt-5 max-w-3xl xl:u-mt-22 xl:max-w-none')} />
         </StaggerItem>
         <StaggerItem className="mt-8 flex flex-wrap justify-center gap-3 xl:u-mt-57 xl:u-gap-24">
           <ButtonLink href={ROUTES.checkEligibility} variant="violet">
@@ -79,7 +78,7 @@ function WhoAndHow({ who, process }: { who: RightToChooseContent['who']; process
           <h2 id="rtc-who-heading" className={cn(title, 'text-brand-violet')}>
             <MultiLine text={who.title} />
           </h2>
-          <p className={cn(cardText, 'mt-5 max-w-md xl:u-mt-23 xl:u-max-w-490')}>{who.body}</p>
+          <RichText value={who.body} breaks="none" className={cn(cardText, 'mt-5 max-w-md xl:u-mt-23 xl:u-max-w-490')} />
           <ButtonLink href={ROUTES.contact} variant="violet" className="mt-8 xl:mt-auto">
             {who.cta}
           </ButtonLink>
@@ -129,7 +128,7 @@ function Checks({ checks }: { checks: RightToChooseContent['checks'] }) {
             <h3 className="text-[clamp(1.75rem,9vw,2.25rem)] font-bold leading-[1.05] break-words xl:u-text-60 xl:u-leading-65">
               <MultiLine text={step.title} always />
             </h3>
-            <p className="mt-3 text-base leading-snug xl:u-mt-12 xl:u-max-w-376 xl:u-text-25 xl:u-leading-35">{step.body}</p>
+            <RichText value={step.body} breaks="none" className="mt-3 text-base leading-snug xl:u-mt-12 xl:u-max-w-376 xl:u-text-25 xl:u-leading-35" />
           </motion.article>
         ))}
       </SwipeRow>

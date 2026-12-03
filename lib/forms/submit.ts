@@ -7,7 +7,7 @@ import { notifyNewsletter, notifySubmission } from '@/lib/email/notify';
 import { db, hasDatabase, schema } from '@/lib/db';
 import { getSingle } from '@/lib/content/queries';
 import type { FormKind, SubmissionSection } from '@/lib/db/schema';
-import { ENQUIRER_TYPES, HELP_TOPICS, INBOXES, isNewsletterSource, type BotMeta, type HelpTopic, type SubmitResult } from './shared';
+import { ENQUIRER_TYPES, FEEDBACK_ROLES, FEEDBACK_TYPES, HELP_TOPICS, INBOXES, isNewsletterSource, type BotMeta, type HelpTopic, type SubmitResult } from './shared';
 
 /*
  * Server side of every website form. Input comes from the browser, so it's
@@ -130,6 +130,72 @@ export async function submitEnquiry(data: unknown, meta: unknown): Promise<Submi
       answers: sections(
         { title: 'Contact details', fields: [['Full name', name], ['Email', email], ['Phone', phone], ['Organisation', organisation]] },
         { title: 'Enquiry', fields: [['Enquiring', enquirer], ['Help with', helpWith.join('\n')], ['Message', message]] }
+      ),
+    }
+  );
+}
+
+/** “Chat to Us” on the Contact page. Every field is required. */
+export async function submitContact(data: unknown, meta: unknown): Promise<SubmitResult> {
+  const d = obj(data);
+  const name = str(d.name, 120);
+  const email = str(d.email, 254).toLowerCase();
+  const phone = str(d.phone, 40);
+  const subject = str(d.subject, 200);
+  const message = str(d.message, 6000);
+
+  const problem =
+    (!name ? 'Please enter your name.' : null) ??
+    (!EMAIL.test(email) ? 'Please enter a valid email address.' : null) ??
+    (!phone ? 'Please enter your phone number.' : null) ??
+    (!subject ? 'Please enter a subject.' : null) ??
+    (!message ? 'Please enter your message.' : null);
+
+  return save(
+    'contact',
+    meta,
+    problem ?? {
+      name,
+      email,
+      phone,
+      subject,
+      answers: sections(
+        { title: 'Contact details', fields: [['Name', name], ['Email', email], ['Phone', phone]] },
+        { title: 'Message', fields: [['Subject', subject], ['Message', message]] }
+      ),
+    }
+  );
+}
+
+/** The feedback form: feedback, compliments or complaints. */
+export async function submitFeedback(data: unknown, meta: unknown): Promise<SubmitResult> {
+  const d = obj(data);
+  const name = str(d.name, 120);
+  const email = str(d.email, 254).toLowerCase();
+  const phone = str(d.phone, 40);
+  const roleKey = str(d.role, 40);
+  const role = Object.hasOwn(FEEDBACK_ROLES, roleKey) ? FEEDBACK_ROLES[roleKey as keyof typeof FEEDBACK_ROLES] : '';
+  const typeKey = str(d.type, 40);
+  const type = Object.hasOwn(FEEDBACK_TYPES, typeKey) ? FEEDBACK_TYPES[typeKey as keyof typeof FEEDBACK_TYPES] : '';
+  const message = str(d.message, 6000);
+
+  const problem =
+    (!name ? 'Please enter your full name.' : null) ??
+    (!EMAIL.test(email) ? 'Please enter a valid email address.' : null) ??
+    (!type ? 'Please choose whether this is feedback, a compliment or a complaint.' : null) ??
+    (!message ? 'Please enter your message.' : null);
+
+  return save(
+    'feedback',
+    meta,
+    problem ?? {
+      name,
+      email,
+      phone,
+      subject: `${type}${role ? ` · ${role}` : ''}`,
+      answers: sections(
+        { title: 'Contact details', fields: [['Full name', name], ['Email', email], ['Phone', phone], ['I am a', role]] },
+        { title: type || 'Feedback', fields: [['Message', message]] }
       ),
     }
   );

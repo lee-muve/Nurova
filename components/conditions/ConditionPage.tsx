@@ -8,6 +8,7 @@ import { STROKE_COLOURS } from '@/components/assessments/AssessmentPage';
 import { ROUTES } from '@/constants';
 import type { ConditionCardTone, ConditionHeroTone, ConditionPageContent } from '@/lib/content/conditions';
 import { cn } from '@/lib/utils';
+import { RichText } from '@/components/common/RichText';
 
 // ── Colours, sampled from the designs ──────────────────────────────────────
 
@@ -64,7 +65,7 @@ function Details({ details }: { details: ConditionPageContent['details'] }) {
         <h2 id="details-heading" className={sectionHeading}>
           {details.title}
         </h2>
-        <p className="mx-auto mt-5 text-base leading-relaxed sm:text-lg xl:u-mt-22 xl:u-max-w-1580 xl:u-text-28 xl:u-leading-45">{details.body}</p>
+        <RichText value={details.body} breaks="none" className="mx-auto mt-5 text-base leading-relaxed sm:text-lg xl:u-mt-22 xl:u-max-w-1580 xl:u-text-28 xl:u-leading-45" />
         <Stagger
           stagger={0.1}
           className="mx-auto mt-8 grid w-fit grid-cols-1 gap-x-16 gap-y-1 text-left text-lg font-bold leading-snug sm:grid-cols-2 xl:u-mt-38 xl:u-gap-x-90 xl:gap-y-0 xl:u-text-28 xl:u-leading-45"

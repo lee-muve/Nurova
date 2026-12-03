@@ -9,6 +9,12 @@ export type Field =
   | { type: 'text'; label: string; help?: string; placeholder?: string }
   /** Multi-line text. A line break in headings becomes a line break on large screens. */
   | { type: 'textarea'; label: string; help?: string; rows?: number }
+  /**
+   * Formatted text (bold, italic, links, lists), edited with the rich text editor and
+   * stored as cleaned HTML. Older plain-text values still render (see lib/content/rich-text.ts).
+   * `long` adds section headings and a taller editor, for articles and policies.
+   */
+  | { type: 'richtext'; label: string; help?: string; long?: boolean }
   /** A photo with its alt text and pixel size: `{ src, alt, width, height }`. */
   | { type: 'photo'; label: string; help?: string }
   /** Just an image URL. */
@@ -51,6 +57,7 @@ export interface Photo {
 
 export const text = (label: string, extra: Partial<Extract<Field, { type: 'text' }>> = {}): Field => ({ type: 'text', label, ...extra });
 export const textarea = (label: string, extra: Partial<Extract<Field, { type: 'textarea' }>> = {}): Field => ({ type: 'textarea', label, ...extra });
+export const richtext = (label: string, extra: Partial<Extract<Field, { type: 'richtext' }>> = {}): Field => ({ type: 'richtext', label, ...extra });
 export const photo = (label: string, help?: string): Field => ({ type: 'photo', label, help });
 export const imageUrl = (label: string, help?: string): Field => ({ type: 'imageUrl', label, help });
 export const file = (label: string, help?: string): Field => ({ type: 'file', label, help });
@@ -83,6 +90,7 @@ export function emptyValue(field: Field): unknown {
   switch (field.type) {
     case 'text':
     case 'textarea':
+    case 'richtext':
     case 'imageUrl':
     case 'file':
       return '';
@@ -113,14 +121,19 @@ const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'obj
  * Checks `value` against `field` and returns a clean copy containing only the
  * known properties. Throws ContentValidationError listing every problem.
  */
-export function validate(field: Field, value: unknown): unknown {
+/** Server-side extras for `validate`: how to clean rich text (lib/content/sanitize.ts). */
+export interface ValidateOptions {
+  cleanRichText?: (html: string) => string;
+}
+
+export function validate(field: Field, value: unknown, options: ValidateOptions = {}): unknown {
   const issues: string[] = [];
-  const result = check(field, value, field.type === 'object' ? '' : field.label, issues);
+  const result = check(field, value, field.type === 'object' ? '' : field.label, issues, options);
   if (issues.length) throw new ContentValidationError(issues);
   return result;
 }
 
-function check(field: Field, value: unknown, path: string, issues: string[]): unknown {
+function check(field: Field, value: unknown, path: string, issues: string[], options: ValidateOptions): unknown {
   const at = path || 'value';
   switch (field.type) {
     case 'text':
@@ -133,6 +146,14 @@ function check(field: Field, value: unknown, path: string, issues: string[]): un
       }
       if (value.length > 20000) issues.push(`${at} is too long.`);
       return value;
+
+    case 'richtext':
+      if (typeof value !== 'string') {
+        issues.push(`${at} must be text.`);
+        return '';
+      }
+      if (value.length > 60000) issues.push(`${at} is too long.`);
+      return options.cleanRichText ? options.cleanRichText(value) : value;
 
     case 'photo': {
       if (!isRecord(value) || typeof value.src !== 'string') {
@@ -173,14 +194,14 @@ function check(field: Field, value: unknown, path: string, issues: string[]): un
       return Object.fromEntries(
         Object.entries(field.fields).map(([key, sub]) => [
           key,
-          check(sub, value[key], `${path ? `${path} → ` : ''}${sub.type === 'object' ? sub.label ?? key : (sub as { label: string }).label}`, issues),
+          check(sub, value[key], `${path ? `${path} → ` : ''}${sub.type === 'object' ? sub.label ?? key : (sub as { label: string }).label}`, issues, options),
         ])
       );
     }
 
     // Stored as null when switched off, so defaults don't bring it back (see withDefaults).
     case 'optional':
-      return value === undefined || value === null ? null : check(field.field, value, at, issues);
+      return value === undefined || value === null ? null : check(field.field, value, at, issues, options);
 
     case 'list': {
       if (value === undefined && !field.min) return [];
@@ -190,7 +211,7 @@ function check(field: Field, value: unknown, path: string, issues: string[]): un
       }
       if (field.min !== undefined && value.length < field.min) issues.push(`${at} needs at least ${field.min} item(s).`);
       if (field.max !== undefined && value.length > field.max) issues.push(`${at} can have at most ${field.max} item(s).`);
-      return value.map((item, i) => check(field.item, item, `${at} #${i + 1}`, issues));
+      return value.map((item, i) => check(field.item, item, `${at} #${i + 1}`, issues, options));
     }
 
     case 'union': {
@@ -200,7 +221,7 @@ function check(field: Field, value: unknown, path: string, issues: string[]): un
       }
       const tagValue = value[field.tag] as string;
       const variant = field.variants[tagValue];
-      const rest = check({ type: 'object', fields: variant.fields }, value, `${at} (${variant.label})`, issues) as object;
+      const rest = check({ type: 'object', fields: variant.fields }, value, `${at} (${variant.label})`, issues, options) as object;
       return { [field.tag]: tagValue, ...rest };
     }
   }

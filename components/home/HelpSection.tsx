@@ -9,6 +9,7 @@ import type { HomeContent } from '@/lib/content/pages';
 import { cn } from '@/lib/utils';
 import { Swirl } from './Decorations';
 import { bodyText, container, gradient, sectionHeading } from './homeStyles';
+import { RichText } from '@/components/common/RichText';
 
 /** "How can we help?": the gradient card rises in, its text follows and the swirl draws itself; the cut-out photo sits on the right. */
 export function HelpSection({ content }: { content: HomeContent['help'] }) {
@@ -28,7 +29,7 @@ export function HelpSection({ content }: { content: HomeContent['help'] }) {
           </StaggerItem>
           <StaggerItem>
             <p className="mt-6 text-xl font-medium sm:text-2xl xl:u-mt-50 xl:u-text-40 xl:u-leading-46">{content.subtitle}</p>
-            <p className={cn(bodyText, 'mt-2 max-w-xl xl:u-mt-4 xl:u-max-w-680')}>{content.body}</p>
+            <RichText value={content.body} breaks="none" className={cn(bodyText, 'mt-2 max-w-xl xl:u-mt-4 xl:u-max-w-680')} />
           </StaggerItem>
           <StaggerItem className="mt-8 flex flex-wrap gap-3 xl:u-mt-35 xl:u-gap-24">
             <ButtonLink href={ROUTES.book} variant="white">

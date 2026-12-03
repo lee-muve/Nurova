@@ -9,6 +9,7 @@ import { ButtonLink, type ButtonVariant } from '@/components/ui/button';
 import { container } from '@/components/home/homeStyles';
 import type { Photo } from '@/lib/content/fields';
 import { cn } from '@/lib/utils';
+import { RichText } from '@/components/common/RichText';
 
 /** The design's card height, in design px; the photo fills it at its own shape. */
 const HERO_HEIGHT = 762;
@@ -78,17 +79,19 @@ export function SplitHero({
               </h1>
             </StaggerItem>
             <StaggerItem>
-              <p className={cn(pageText, 'mt-5', bodyGap, bodyWidth)}>
-                <MultiLine text={body} />
-              </p>
+              <RichText value={body} breaks="desktop" className={cn(pageText, 'mt-5', bodyGap, bodyWidth)} />
             </StaggerItem>
             <StaggerItem className={cn('mt-8 flex flex-wrap gap-3 xl:u-gap-24', buttonGap)}>
-              <ButtonLink href={primary.href} variant={primary.variant}>
-                {primary.label}
-              </ButtonLink>
-              <ButtonLink href={secondary.href} variant={secondary.variant}>
-                {secondary.label}
-              </ButtonLink>
+              {primary.label && (
+                <ButtonLink href={primary.href} variant={primary.variant}>
+                  {primary.label}
+                </ButtonLink>
+              )}
+              {secondary.label && (
+                <ButtonLink href={secondary.href} variant={secondary.variant}>
+                  {secondary.label}
+                </ButtonLink>
+              )}
             </StaggerItem>
           </Stagger>
 

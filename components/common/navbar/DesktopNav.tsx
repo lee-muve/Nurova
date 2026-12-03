@@ -56,7 +56,7 @@ function Dropdown({ link, align, onNavigate }: { link: NavLinkConfig; align: 'le
  * drops in on page load; `compact` is the smaller copy in the bar that stays at
  * the top while scrolling, which slides in as a whole.
  */
-export function DesktopNav({ currentPage, compact = false }: { currentPage: PageId; compact?: boolean }) {
+export function DesktopNav({ currentPage, compact = false }: { currentPage: PageId | null; compact?: boolean }) {
   const size = compact ? 'xl:u-h-44 xl:u-px-17 xl:u-text-17' : 'xl:u-h-50 xl:u-px-22 xl:u-text-20';
   const [open, setOpen] = useState<PageId | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);

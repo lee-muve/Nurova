@@ -191,11 +191,13 @@ export const FOOTER_LINKS: { label: string; href: string }[][] = [
 ];
 
 /** Which menu item a page belongs to, from its address (including the pages in its dropdown, such as /careers under Contact). */
-export function activePage(pathname: string): PageId {
+/** Null when the page isn't part of any menu section (e.g. “page not found” or a page made with the page builder). */
+export function activePage(pathname: string): PageId | null {
   const path = pathname.replace(/\/+$/, '') || '/';
   const [segment] = path.replace(/^\//, '').split('/');
   const match = [...NAV_LINKS, CONTACT_LINK].find(
     (link) => link.href === `/${segment}` || link.dropdown?.some((item) => [item, ...(item.children ?? [])].some((i) => i.href.split('#')[0] === path))
   );
-  return match?.id ?? 'home';
+  // /home is the pre-launch preview of the home page.
+  return match?.id ?? (path === '/home' ? 'home' : null);
 }

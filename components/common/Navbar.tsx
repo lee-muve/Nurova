@@ -16,7 +16,7 @@ import { cn } from '@/lib/utils';
  * scrolls away with the page, and a compact bar slides down in its place so
  * the menu stays at the top. Below `xl`: a sticky bar with a menu button.
  */
-export function Navbar({ currentPage, siteName }: { currentPage: PageId; siteName: string }) {
+export function Navbar({ currentPage, siteName }: { currentPage: PageId | null; siteName: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   // True once the full-size header has scrolled out of view.
   const [stuck, setStuck] = useState(false);

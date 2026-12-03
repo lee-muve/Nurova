@@ -80,7 +80,7 @@ function MenuItem({ link, active, expanded, onToggle, onNavigate }: { link: NavL
 }
 
 /** The menu below `xl`, opened from the header. Folds open; its links slide in one after another. */
-export function MobileNavMenu({ currentPage, onNavigate }: { currentPage: PageId; onNavigate: () => void }) {
+export function MobileNavMenu({ currentPage, onNavigate }: { currentPage: PageId | null; onNavigate: () => void }) {
   const [expanded, setExpanded] = useState<PageId | null>(null);
   const toggle = (id: PageId) => setExpanded((current) => (current === id ? null : id));
 

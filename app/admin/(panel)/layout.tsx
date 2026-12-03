@@ -31,7 +31,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         <AdminNav name={admin.name} counts={counts} areas={areas} superAdmin={isSuperAdmin(admin)} />
       </aside>
       <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8">
-        <div className="mx-auto max-w-5xl">{children}</div>
+        <div className="mx-auto max-w-5xl has-[[data-wide]]:max-w-none">{children}</div>
       </main>
     </div>
   );

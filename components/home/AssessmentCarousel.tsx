@@ -8,6 +8,7 @@ import { MultiLine } from '@/components/common/MultiLine';
 import { Reveal } from '@/components/motion/Reveal';
 import type { AssessmentCard } from '@/lib/content/pages';
 import { cn } from '@/lib/utils';
+import { RichText } from '@/components/common/RichText';
 
 /*
  * The assessment cards, as an endless, swipeable row: the cards are rendered
@@ -38,7 +39,7 @@ function Card({ card, isClone, tone }: { card: AssessmentCard; isClone: boolean;
       <h3 className="text-[1.85rem] font-bold leading-[1.05] xl:u-text-50 xl:u-leading-50">
         <MultiLine text={card.title} always />
       </h3>
-      <p className="mt-4 text-base leading-relaxed xl:u-mt-26 xl:u-max-w-375 xl:u-text-25 xl:u-leading-35">{card.body}</p>
+      <RichText value={card.body} breaks="none" className="mt-4 text-base leading-relaxed xl:u-mt-26 xl:u-max-w-375 xl:u-text-25 xl:u-leading-35" />
       <Link
         href={card.href}
         tabIndex={isClone ? -1 : undefined}

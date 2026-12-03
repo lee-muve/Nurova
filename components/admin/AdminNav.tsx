@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ExternalLink, FileText, Inbox, LayoutDashboard, LogOut, Settings, Users } from 'lucide-react';
+import { ExternalLink, FileText, Inbox, LayoutDashboard, LayoutTemplate, LogOut, Settings, Users } from 'lucide-react';
 import { logout } from '@/lib/admin/auth-actions';
 import type { AdminArea } from '@/lib/auth/permissions';
 import { cn } from '@/lib/utils';
@@ -21,6 +21,7 @@ const LINKS: NavLink[] = [
   { href: '/admin', label: 'Overview', icon: LayoutDashboard, exact: true },
   { href: '/admin/inbox', label: 'Inbox', icon: Inbox, badge: 'inbox', area: 'inbox' },
   { href: '/admin/content', label: 'Website content', icon: FileText, area: 'content' },
+  { href: '/admin/pages', label: 'Page builder', icon: LayoutTemplate, area: 'content' },
 ];
 
 /**

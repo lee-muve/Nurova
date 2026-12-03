@@ -14,6 +14,7 @@ import { bodyText, container, sectionHeading } from '@/components/home/homeStyle
 import { ROUTES } from '@/constants';
 import type { AssessmentPageContent, CalloutTone, FaqTone, StepTone, StrokeTone } from '@/lib/content/assessments';
 import { cn } from '@/lib/utils';
+import { RichText } from '@/components/common/RichText';
 
 // ── Colours, sampled from the designs ──────────────────────────────────────
 
@@ -32,7 +33,7 @@ const CALLOUT_COLOURS: Record<CalloutTone, { card: string; primary: 'white' | 'w
   violet: { card: 'bg-brand-violet', primary: 'whitePurple' },
 };
 
-const FAQ_COLOURS: Record<FaqTone, { card: string; bar: string; answer: string; cta: 'purple' | 'coral' }> = {
+export const FAQ_COLOURS: Record<FaqTone, { card: string; bar: string; answer: string; cta: 'purple' | 'coral' }> = {
   coral: { card: 'bg-brand-coral text-white', bar: 'bg-brand-violet text-white', answer: 'bg-[#deb0fa] text-brand-purple', cta: 'purple' },
   purple: { card: 'bg-brand-purple text-white', bar: 'bg-brand-violet text-white', answer: 'bg-[#deb0fa] text-brand-purple', cta: 'coral' },
   lavender: { card: 'bg-[#c16ef3] text-white', bar: 'bg-brand-violet text-white', answer: 'bg-[#deb0fa] text-brand-purple', cta: 'purple' },
@@ -80,7 +81,7 @@ function Hero({ label, hero, photoBox = DEFAULT_PHOTO_BOX }: { label: string; he
         </h1>
       </StaggerItem>
       <StaggerItem>
-        <p className={cn(pageText, 'mt-5 whitespace-pre-line xl:u-mt-20 xl:u-max-w-900')}>{hero.body}</p>
+        <RichText value={hero.body} className={cn(pageText, 'mt-5 xl:u-mt-20 xl:u-max-w-900')} />
       </StaggerItem>
     </>
   );
@@ -153,7 +154,7 @@ function Callout({ callout, afterPhoto }: { callout: AssessmentPageContent['call
         <h2 id="callout-heading" className="text-[2rem] font-bold leading-[1.15] sm:text-5xl xl:u-text-70 xl:u-leading-95">
           <MultiLine text={callout.title} />
         </h2>
-        <p className={cn(bodyText, 'mt-4 xl:u-mt-10 xl:u-max-w-1500')}>{callout.body}</p>
+        <RichText value={callout.body} breaks="none" className={cn(bodyText, 'mt-4 xl:u-mt-10 xl:u-max-w-1500')} />
         <div className="mt-7 flex flex-wrap gap-3 xl:u-mt-40 xl:u-gap-24">
           <ButtonLink href={ROUTES.book} variant={c.primary}>
             {callout.primaryCta}
@@ -252,7 +253,7 @@ function Included({ included }: { included: AssessmentPageContent['included'] })
           </h2>
         </StaggerItem>
         <StaggerItem>
-          <p className={cn(bodyText, 'mx-auto mt-5 max-w-3xl xl:u-mt-22 xl:u-max-w-1100')}>{included.body}</p>
+          <RichText value={included.body} breaks="none" className={cn(bodyText, 'mx-auto mt-5 max-w-3xl xl:u-mt-22 xl:u-max-w-1100')} />
         </StaggerItem>
         <StaggerItem className="mt-7 flex flex-wrap justify-center gap-3 xl:u-mt-29 xl:u-gap-24">
           <ButtonLink href={ROUTES.contact} variant="violet">

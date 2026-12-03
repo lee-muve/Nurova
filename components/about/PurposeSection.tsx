@@ -7,6 +7,7 @@ import { bodyText, container, sectionHeading } from '@/components/home/homeStyle
 import { ROUTES } from '@/constants';
 import type { AboutContent } from '@/lib/content/pages';
 import { cn } from '@/lib/utils';
+import { RichText } from '@/components/common/RichText';
 
 /** "Our purpose, ambitions and values": heading, text and button rise in one after another. */
 export function PurposeSection({ content }: { content: AboutContent['purpose'] }) {
@@ -19,7 +20,7 @@ export function PurposeSection({ content }: { content: AboutContent['purpose'] }
           </h2>
         </StaggerItem>
         <StaggerItem>
-          <p className={cn(bodyText, 'mx-auto mt-5 max-w-3xl xl:u-mt-22 xl:u-max-w-1100')}>{content.body}</p>
+          <RichText value={content.body} breaks="none" className={cn(bodyText, 'mx-auto mt-5 max-w-3xl xl:u-mt-22 xl:u-max-w-1100')} />
         </StaggerItem>
         <StaggerItem from="pop" className="mt-7 xl:u-mt-29">
           <ButtonLink href={ROUTES.ourApproach} variant="violet" className="xl:u-min-w-226">

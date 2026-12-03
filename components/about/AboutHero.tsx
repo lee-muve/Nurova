@@ -10,6 +10,7 @@ import { ROUTES } from '@/constants';
 import type { AboutContent } from '@/lib/content/pages';
 import { cn } from '@/lib/utils';
 import { PageLabel } from './PageLabel';
+import { RichText } from '@/components/common/RichText';
 
 /**
  * The coral label, then "We're here to help people understand themselves."
@@ -49,7 +50,7 @@ export function AboutHero({
               </h1>
             </StaggerItem>
             <StaggerItem>
-              <p className={cn('mt-5 max-w-xl text-base leading-relaxed sm:text-xl sm:leading-relaxed xl:u-mt-24 xl:u-text-30 xl:u-leading-45', wide ? 'xl:u-max-w-520' : 'xl:u-max-w-640')}>{content.body}</p>
+              <RichText value={content.body} breaks="none" className={cn('mt-5 max-w-xl text-base leading-relaxed sm:text-xl sm:leading-relaxed xl:u-mt-24 xl:u-text-30 xl:u-leading-45', wide ? 'xl:u-max-w-520' : 'xl:u-max-w-640')} />
             </StaggerItem>
             <StaggerItem className="mt-8 flex flex-wrap gap-3 xl:u-mt-61 xl:u-gap-24">
               <ButtonLink href={primaryHref} variant="whitePurple">

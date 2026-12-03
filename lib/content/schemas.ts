@@ -3,10 +3,10 @@
  * type (lib/content/pages.ts) and is used both to build the dashboard form and
  * to validate saves.
  */
-import { list, object, optional, photo, text, textarea, type Field } from './fields';
+import { list, object, optional, photo, richtext, text, textarea, type Field } from './fields';
 
 const heading = (label = 'Heading') => textarea(label, { rows: 2, help: 'A line break starts a new line on larger screens.' });
-const body = (label = 'Text') => textarea(label, { rows: 4 });
+const body = (label = 'Text') => richtext(label);
 
 // ── Single pages ───────────────────────────────────────────────────────────
 
@@ -32,7 +32,7 @@ export const settingsSchema: Field = object({
   comingSoon: object(
     {
       title: text('Heading'),
-      intro: textarea('Introduction', { rows: 3 }),
+      intro: richtext('Introduction'),
       ctaLabel: text('Button label', { help: 'The button that scrolls down to the form.' }),
       formHeading: text('Form heading'),
       submitLabel: text('Send button label'),
@@ -42,7 +42,7 @@ export const settingsSchema: Field = object({
   enquirySent: object(
     {
       heading: text('Heading'),
-      body: textarea('Message', { rows: 3 }),
+      body: richtext('Message'),
       subscribeLabel: text('Subscribe button label'),
       subscribedMessage: text('Message after subscribing'),
     },
@@ -94,7 +94,7 @@ export const homeSchema: Field = object({
   ),
   afterAssessment: object({ title: heading(), body: body(), cta: text('Button label') }, 'More than an assessment'),
   faq: object(
-    { title: heading(), body: textarea('Questions', { rows: 4, help: 'A line break starts a new line on larger screens.' }), cta: text('Button label') },
+    { title: heading(), body: richtext('Questions', { help: 'Press Shift + Enter for a new line; it applies on larger screens.' }), cta: text('Button label') },
     'Frequently asked questions'
   ),
   closing: object(
@@ -120,7 +120,7 @@ export const aboutSchema: Field = object({
     'Mission, vision and values cards',
     object({
       title: heading('Title'),
-      body: textarea('Text', { rows: 4, help: 'Line breaks are kept on larger screens, to fit beside the photo.' }),
+      body: richtext('Text', { help: 'Press Shift + Enter for a new line; it applies on larger screens, to fit beside the photo.' }),
       image: cutOut('Photo', 'A cut-out photo standing in the bottom-right corner of the card.'),
     }),
     { itemTitle: 'title', min: 1 }
@@ -132,7 +132,7 @@ export const aboutSchema: Field = object({
         object({
           name: text('Name', { help: 'Shown as “Meet <name>”.' }),
           role: text('Role'),
-          bio: textarea('Biography', { rows: 6, help: 'A line break starts a new paragraph.' }),
+          bio: richtext('Biography'),
           image: optional('Photo', photo('Photo'), 'Shown on the left of their card.'),
         }),
         { itemTitle: 'name', min: 1, help: 'One card at a time; with more than one person, visitors can step through them.' }
@@ -177,7 +177,7 @@ export const approachSchema: Field = object({
     {
       label: text('Label', { help: 'The coral label above the heading.' }),
       title: heading(),
-      body: textarea('Text', { rows: 6, help: 'Leave a blank line between paragraphs.' }),
+      body: richtext('Text'),
       image: cutOut('Photo', 'A cut-out photo on the right.'),
       cta: text('Button label'),
     },
@@ -188,7 +188,7 @@ export const approachSchema: Field = object({
     object({
       label: text('Label', { placeholder: 'Step 1' }),
       title: heading('Title'),
-      body: textarea('Text', { rows: 3, help: 'Line breaks are kept on larger screens.' }),
+      body: richtext('Text', { help: 'Press Shift + Enter for a new line; it applies on larger screens.' }),
     }),
     { itemTitle: 'label', min: 1 }
   ),

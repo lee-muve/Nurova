@@ -2,11 +2,11 @@
 import { CALLOUT_TONES, FAQ_TONES, STEP_TONES, STROKE_TONES } from './assessments';
 import { CONDITION_CARD_TONES, CONDITION_HERO_TONES } from './conditions';
 import { PROFESSIONAL_CARD_TONES, PROFESSIONAL_HERO_TONES } from './professionals';
-import { file, list, object, optional, photo, select, text, textarea, type Field } from './fields';
+import { file, list, object, optional, photo, richtext, select, text, textarea, type Field } from './fields';
 
 const heading = (label = 'Heading') => textarea(label, { rows: 2, help: 'A line break starts a new line on larger screens.' });
-const body = (label = 'Text') => textarea(label, { rows: 4 });
-const lines = (label = 'Text') => textarea(label, { rows: 3, help: 'A line break starts a new line on larger screens.' });
+const body = (label = 'Text') => richtext(label);
+const lines = (label = 'Text') => richtext(label, { help: 'Press Shift + Enter for a new line; it applies on larger screens.' });
 const twoButtons = (first: string, second: string) => ({ primaryCta: text(`${first} button label`), secondaryCta: text(`${second} button label`) });
 
 const cardSchema = object({ title: heading('Title'), body: body(), href: text('“Learn More” link', { placeholder: '/assessments/adults/adhd' }) });
@@ -17,7 +17,7 @@ export const assessmentPageSchema: Field = object({
     {
       style: select('Style', { cutout: 'Cut-out photo on a white background', photo: 'Tinted photo filling the card' }),
       title: heading(),
-      body: textarea('Text', { rows: 5, help: 'Leave a blank line between paragraphs.' }),
+      body: richtext('Text'),
       image: optional('Photo', photo('Photo', 'For the cut-out style, use a PNG or WebP with a transparent background.')),
       ...twoButtons('Main', '“Speak to a Specialist”'),
     },
@@ -184,7 +184,7 @@ export const faqPageSchema: Field = object({
     'Questions',
     object({
       question: text('Question'),
-      answer: textarea('Answer', { rows: 4, help: 'A line break starts a new line.' }),
+      answer: richtext('Answer'),
       categories: list('Categories', text('Category'), { help: 'Type category names exactly as they appear in the list above.' }),
     }),
     { itemTitle: 'question' }
@@ -367,7 +367,7 @@ export const storiesSchema: Field = object({
           date: text('Date', { placeholder: '2026-12-01', help: 'Year-month-day; shown as “01 December 2026”.' }),
           image: optional('Card photo', photo('Card photo'), 'Across the top of the story’s card.'),
           banner: optional('Banner photo', photo('Banner photo'), 'The wide photo under the title on the story’s page.'),
-          article: textarea('Story', { rows: 12, help: 'Leave a blank line between paragraphs.' }),
+          article: richtext('Story', { long: true }),
           gallery: list('Gallery', photo('Photo'), { help: 'Shown under the story, three at a time.' }),
         }),
         { itemTitle: 'title', min: 1, help: 'Three show at a time; the rest are reached with the dots or by swiping. Each story has its own page.' }
@@ -393,14 +393,18 @@ export const policiesSchema: Field = object({
   label: text('Label', { help: 'The coral label at the top.' }),
   categories: list('Categories', text('Category'), { min: 1, help: 'The filter buttons, in order; the page opens on the first.' }),
   viewLabel: text('“View” button label'),
+  updatedLabel: text('“Last updated” label', { help: 'Before the date on each policy’s page.' }),
   emptyText: textarea('Text for a category with no policies', { rows: 2 }),
   items: list(
     'Policies',
     object({
+      slug: text('Address', { help: 'The end of the policy’s web address, e.g. “cookie-policy” for /resources/policies-and-procedures/cookie-policy. Keep it unique.' }),
       title: text('Title'),
-      summary: textarea('Summary', { rows: 3 }),
-      document: file('Document', 'The “View” button opens it in a new tab.'),
-      href: text('Or a page to open', { placeholder: '/privacy-policy', help: 'Used when there’s no document. With neither, the “View” button is hidden.' }),
+      summary: richtext('Summary', { help: 'Shown in the list.' }),
+      updated: text('Last updated', { placeholder: '2026-12-03', help: 'Year-month-day; shown as “3 December 2026”.' }),
+      body: richtext('Policy', { long: true, help: 'Shown on the policy’s own page. Use “Heading” for section titles. Leave empty to use a document or page link instead.' }),
+      document: file('Document', 'Used when the policy has no text; the “View” button opens it in a new tab.'),
+      href: text('Or a page to open', { placeholder: '/contact', help: 'Used when there’s neither text nor a document. With none of these, the “View” button is hidden.' }),
       categories: list('Categories', text('Category'), { help: 'Type category names exactly as they appear in the list above.' }),
     }),
     { itemTitle: 'title' }
@@ -414,5 +418,112 @@ export const policiesSchema: Field = object({
       strokeRight: select('Right stroke colour', STROKE_TONES),
     },
     'Closing call to action'
+  ),
+});
+
+// ── Contact pages ──────────────────────────────────────────────────────────
+
+export const contactSchema: Field = object({
+  label: text('Label', { help: 'The coral label at the top.' }),
+  intro: object(
+    {
+      title: text('Heading'),
+      body: body(),
+      primaryCta: text('Main button label'),
+      primaryHref: text('Main button link', { placeholder: '/for-professionals' }),
+      secondaryCta: text('Second button label'),
+      secondaryHref: text('Second button link', { placeholder: '/referrer-portal' }),
+    },
+    'White card'
+  ),
+  details: object(
+    {
+      title: text('Heading'),
+      phoneLabel: text('“Phone” label'),
+      emailLabel: text('“Email” label'),
+      email: text('Email address shown'),
+      officeLabel: text('“Head Office” label'),
+    },
+    'Get in Touch card',
+    'The phone number, office address and social links are edited in Site settings.'
+  ),
+  form: object(
+    {
+      title: text('Heading'),
+      body: richtext('Text'),
+      nameLabel: text('Name label'),
+      emailLabel: text('Email label'),
+      phoneLabel: text('Phone label'),
+      subjectLabel: text('Subject label'),
+      messageLabel: text('Message label'),
+      submit: text('Button label'),
+      sentTitle: text('Thank-you heading'),
+      sentBody: textarea('Thank-you text', { rows: 2, help: '{reference} is replaced with the message’s reference number.' }),
+    },
+    'Chat to Us form',
+    'Messages arrive in Inbox → Contact.'
+  ),
+  closing: object(
+    {
+      title: heading(),
+      body: lines(),
+      ...twoButtons('“Make a professional enquiry”', '“Get in Touch”'),
+      strokeLeft: select('Left stroke colour', STROKE_TONES),
+      strokeRight: select('Right stroke colour', STROKE_TONES),
+    },
+    'Closing call to action'
+  ),
+});
+
+export const careersSchema: Field = object({
+  label: text('Label', { help: 'The coral label at the top.' }),
+  hero: object({ title: text('Heading'), body: lines(), ...twoButtons('“View Vacancies”', '“Speak to Our Team”') }, 'Hero'),
+  why: object({ title: text('Heading'), body: lines(), ...twoButtons('“View Vacancies”', '“Speak to Our Team”') }, 'Why join Nurova Minds?'),
+  jobs: object(
+    {
+      title: text('Heading'),
+      listedLabel: text('“Listed” label'),
+      statusLabel: text('“Status” label'),
+      viewCta: text('“View” button label'),
+      applyCta: text('“Apply” button label'),
+      emptyText: textarea('Text when there are no vacancies', { rows: 2 }),
+      items: list(
+        'Vacancies',
+        object({
+          title: text('Job title'),
+          details: text('Details', { placeholder: 'Full Time | Birmingham, UK' }),
+          listed: text('Date listed', { placeholder: '2026-12-01', help: 'Year-month-day; shown as e.g. “Listed 3 weeks ago”.' }),
+          status: text('Status', { placeholder: 'Open' }),
+          description: richtext('Description', { long: true, help: 'Shown when “View” is pressed.' }),
+          applyHref: text('“Apply” link', { placeholder: 'mailto:careers@…', help: 'Leave empty to open the contact form with the job title as the subject.' }),
+        }),
+        { itemTitle: 'title' }
+      ),
+    },
+    'Careers at Nurova'
+  ),
+});
+
+export const feedbackSchema: Field = object({
+  label: text('Label', { help: 'The coral label at the top.' }),
+  title: text('Heading'),
+  body: body(),
+  form: object(
+    {
+      nameLabel: text('Name label'),
+      emailLabel: text('Email label'),
+      phoneLabel: text('Phone label'),
+      roleLabel: text('“I am a” label'),
+      typeLabel: text('“I want to give my” label'),
+      messageLabel: text('Message label'),
+      requiredPlaceholder: text('Placeholder for required fields'),
+      optionalPlaceholder: text('Placeholder for optional fields'),
+      messagePlaceholder: text('Message placeholder'),
+      submit: text('Button label'),
+      sentTitle: text('Thank-you heading'),
+      sentBody: textarea('Thank-you text', { rows: 2, help: '{reference} is replaced with the message’s reference number.' }),
+    },
+    'Form',
+    'Messages arrive in Inbox → Feedback.'
   ),
 });

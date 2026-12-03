@@ -11,6 +11,7 @@ import { ROUTES } from '@/constants';
 import type { SupportContent } from '@/lib/content/support';
 import { ServicesCarousel } from './ServicesCarousel';
 import { cn } from '@/lib/utils';
+import { RichText } from '@/components/common/RichText';
 
 const SERVICES_ID = 'support-services';
 
@@ -25,9 +26,7 @@ function Intro({ intro }: { intro: SupportContent['intro'] }) {
           </h2>
         </StaggerItem>
         <StaggerItem>
-          <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed sm:text-lg sm:leading-relaxed xl:u-mt-22 xl:max-w-none xl:u-text-25 xl:u-leading-45">
-            <MultiLine text={intro.body} />
-          </p>
+          <RichText value={intro.body} breaks="desktop" className="mx-auto mt-5 max-w-3xl text-base leading-relaxed sm:text-lg sm:leading-relaxed xl:u-mt-22 xl:max-w-none xl:u-text-25 xl:u-leading-45" />
         </StaggerItem>
         <StaggerItem from="pop" className="mt-8 xl:u-mt-27">
           <ButtonLink href={ROUTES.ourApproach} variant="violet" className="xl:u-min-w-228">

@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { count, desc, isNull } from 'drizzle-orm';
-import { AlertTriangle, FileText, Inbox, Lock, Users } from 'lucide-react';
+import { AlertTriangle, FileText, Inbox, LayoutTemplate, Lock, Users } from 'lucide-react';
 import { db, schema } from '@/lib/db';
 import { requireAdmin } from '@/lib/auth/dal';
 import { ADMIN_AREAS, canAccess, contentArea, isArea, isSuperAdmin, type AdminArea } from '@/lib/auth/permissions';
+import { SINGLES, isSingleKey } from '@/lib/content/registry';
 
 export default async function AdminHome({ searchParams }: PageProps<'/admin'>) {
   const admin = await requireAdmin();
@@ -13,7 +14,7 @@ export default async function AdminHome({ searchParams }: PageProps<'/admin'>) {
     db().select({ n: count() }).from(schema.formSubmissions).where(isNull(schema.formSubmissions.readAt)),
     db().select({ n: count() }).from(schema.newsletterSubscribers),
     db().select({ n: count() }).from(schema.adminUsers),
-    db().select({ key: schema.content.key, updatedAt: schema.content.updatedAt }).from(schema.content).orderBy(desc(schema.content.updatedAt)).limit(5),
+    db().select({ key: schema.content.key, data: schema.content.data, updatedAt: schema.content.updatedAt }).from(schema.content).orderBy(desc(schema.content.updatedAt)).limit(5),
   ]);
 
   const cards: { area: AdminArea | null; href: string; label: string; detail: string; icon: typeof Inbox }[] = [
@@ -26,13 +27,21 @@ export default async function AdminHome({ searchParams }: PageProps<'/admin'>) {
         : `Enquiries and ${subscribers.n} newsletter subscriber${subscribers.n === 1 ? '' : 's'}`,
       icon: Inbox,
     },
-    { area: 'content', href: '/admin/content', label: 'Website content', detail: 'Site settings and the coming-soon page', icon: FileText },
+    { area: 'content', href: '/admin/content', label: 'Website content', detail: 'Change the words, photos and colours on any page', icon: FileText },
+    { area: 'content', href: '/admin/pages', label: 'Page builder', detail: 'Build new pages from ready-made sections', icon: LayoutTemplate },
     isSuperAdmin(admin)
       ? { area: null, href: '/admin/users', label: 'Admins', detail: `${admins.n} account${admins.n === 1 ? '' : 's'}`, icon: Users }
       : { area: null, href: '/admin/users', label: 'Your account', detail: 'Change your password', icon: Users },
   ];
   const shownCards = cards.filter((card) => !card.area || can(card.area));
-  const recentShown = recent.filter((row) => can(contentArea(row.key)));
+  // Friendly names and links: a page's name for site pages, the page's title for built pages.
+  const recentShown = recent
+    .filter((row) => can(contentArea(row.key)))
+    .map((row) =>
+      row.key.startsWith('page:')
+        ? { key: row.key, updatedAt: row.updatedAt, label: `Built page › ${String((row.data as { title?: unknown })?.title ?? 'Untitled')}`, href: `/admin/builder/${row.key.slice(5)}` }
+        : { key: row.key, updatedAt: row.updatedAt, label: isSingleKey(row.key) ? SINGLES[row.key].label : row.key, href: `/admin/content/${row.key}` }
+    );
   const deniedLabel = denied === 'admins' ? 'managing admins' : isArea(denied) ? ADMIN_AREAS[denied].label : null;
 
   return (
@@ -85,8 +94,8 @@ export default async function AdminHome({ searchParams }: PageProps<'/admin'>) {
           <ul className="mt-2 divide-y divide-neutral-200 rounded-xl border border-neutral-200 bg-white">
             {recentShown.map((row) => (
               <li key={row.key}>
-                <Link href={`/admin/content/${row.key.replace(':', '/')}`} className="flex items-center justify-between px-4 py-3 text-sm hover:bg-neutral-50">
-                  <span className="font-semibold">{row.key}</span>
+                <Link href={row.href} className="flex items-center justify-between px-4 py-3 text-sm hover:bg-neutral-50">
+                  <span className="font-semibold">{row.label}</span>
                   <span className="text-neutral-500">{row.updatedAt.toLocaleString('en-GB')}</span>
                 </Link>
               </li>

@@ -7,6 +7,7 @@ import { ROUTES } from '@/constants';
 import type { HomeContent } from '@/lib/content/pages';
 import { cn } from '@/lib/utils';
 import { bodyText, container, sectionHeading } from './homeStyles';
+import { RichText } from '@/components/common/RichText';
 
 const card = 'flex h-full flex-col items-center rounded-[2rem] px-7 py-10 text-center transition duration-300 ease-out hover:-translate-y-1 sm:px-12 sm:py-12 xl:u-min-h-559 xl:u-rounded-55 xl:u-px-60';
 
@@ -24,7 +25,7 @@ export function MoreAndFaqSection({ more, faq }: { more: HomeContent['afterAsses
           <h2 className={sectionHeading}>
             <MultiLine text={more.title} />
           </h2>
-          <p className={cn(bodyText, 'mt-5 max-w-xl xl:u-mt-26 xl:u-max-w-610')}>{more.body}</p>
+          <RichText value={more.body} breaks="none" className={cn(bodyText, 'mt-5 max-w-xl xl:u-mt-26 xl:u-max-w-610')} />
           <ButtonLink href={ROUTES.book} variant="purple" className="mt-8 xl:mt-auto">
             {more.cta}
           </ButtonLink>
@@ -36,9 +37,7 @@ export function MoreAndFaqSection({ more, faq }: { more: HomeContent['afterAsses
           <h2 className={sectionHeading}>
             <MultiLine text={faq.title} />
           </h2>
-          <p className={cn(bodyText, 'mt-5 max-w-xl xl:u-mt-26 xl:u-max-w-640')}>
-            <MultiLine text={faq.body} />
-          </p>
+          <RichText value={faq.body} breaks="desktop" className={cn(bodyText, 'mt-5 max-w-xl xl:u-mt-26 xl:u-max-w-640')} />
           <ButtonLink href={ROUTES.faqs} variant="whitePurple" className="mt-8 xl:mt-auto">
             {faq.cta}
           </ButtonLink>

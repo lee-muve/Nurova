@@ -1,7 +1,6 @@
 'use client';
 
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
-import { MultiLine } from '@/components/common/MultiLine';
 import { SplitHero } from '@/components/common/SplitHero';
 import { pageText } from '@/components/about/aboutStyles';
 import { STROKE_COLOURS } from '@/components/assessments/AssessmentPage';
@@ -11,6 +10,7 @@ import { container, sectionHeading } from '@/components/home/homeStyles';
 import { ROUTES } from '@/constants';
 import type { ProfessionalCardTone, ProfessionalHeroTone, ProfessionalPageContent } from '@/lib/content/professionals';
 import { cn } from '@/lib/utils';
+import { RichText } from '@/components/common/RichText';
 
 // ── Colours, sampled from the designs ──────────────────────────────────────
 
@@ -42,9 +42,7 @@ function InfoCard({ content }: { content: ProfessionalPageContent }) {
             </h2>
           </StaggerItem>
           <StaggerItem>
-            <p className={cn(pageText, 'mx-auto mt-5 max-w-4xl xl:u-mt-37 xl:max-w-none')}>
-              <MultiLine text={content.card.body} />
-            </p>
+            <RichText value={content.card.body} breaks="desktop" className={cn(pageText, 'mx-auto mt-5 max-w-4xl xl:u-mt-37 xl:max-w-none')} />
           </StaggerItem>
           <StaggerItem className="mt-8 flex flex-wrap justify-center gap-3 xl:u-mt-55 xl:u-gap-24">
             <ButtonLink href={content.links.primary} variant={t.primary}>

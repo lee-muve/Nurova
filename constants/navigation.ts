@@ -40,10 +40,11 @@ export const ROUTES = {
   contact: '/contact',
   book: '/book-an-assessment',
   referrerPortal: '/referrer-portal',
-  accessibility: '/accessibility',
-  terms: '/terms-and-conditions',
+  accessibility: '/resources/policies-and-procedures/accessibility-statement',
+  /** The policy pages the footer links to (Resources › Policies & Procedures › …). */
+  terms: '/resources/policies-and-procedures/private-assessment-terms-and-conditions',
   revokeConsents: '/revoke-consents',
-  privacy: '/privacy-policy',
+  privacy: '/resources/policies-and-procedures/patient-privacy-notice',
   feedback: '/feedback-and-complaints',
   careers: '/careers',
 } as const;
@@ -163,6 +164,7 @@ export const CONTACT_LINK: NavLinkConfig = {
   dropdown: [
     { label: 'Get in Touch', href: ROUTES.contact },
     { label: 'Careers', href: ROUTES.careers },
+    { label: 'Feedback & Complaints', href: ROUTES.feedback },
     { label: 'Referrer Portal', href: ROUTES.referrerPortal },
   ],
 };

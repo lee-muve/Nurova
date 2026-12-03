@@ -38,7 +38,8 @@ import {
   type AssessmentPageContent,
   type AssessmentsOverviewContent,
 } from './assessments';
-import { assessmentHubSchema, assessmentPageSchema, assessmentsOverviewSchema, conditionPageSchema, faqPageSchema, rightToChooseSchema, supportSchema, supportServicePageSchema, professionalPageSchema, professionalsOverviewSchema, storiesSchema, policiesSchema } from './assessment-schemas';
+import { assessmentHubSchema, assessmentPageSchema, assessmentsOverviewSchema, conditionPageSchema, faqPageSchema, rightToChooseSchema, supportSchema, supportServicePageSchema, professionalPageSchema, professionalsOverviewSchema, storiesSchema, policiesSchema, contactSchema, careersSchema, feedbackSchema } from './assessment-schemas';
+import { DEFAULT_CAREERS, DEFAULT_CONTACT, DEFAULT_FEEDBACK, type CareersContent, type ContactContent, type FeedbackContent } from './contact';
 import { DEFAULT_POLICIES, type PoliciesContent } from './policies';
 import { DEFAULT_STORIES, type StoriesContent } from './stories';
 import {
@@ -118,6 +119,9 @@ export interface SingleTypes {
   'professionals-gp-referrals': ProfessionalPageContent;
   stories: StoriesContent;
   policies: PoliciesContent;
+  contact: ContactContent;
+  careers: CareersContent;
+  feedback: FeedbackContent;
 }
 
 /** The five pages that share the assessment template. */
@@ -198,6 +202,9 @@ export const SINGLES: { [K in SingleKey]: SingleDef<SingleTypes[K]> } = {
   'professionals-gp-referrals': { label: 'For Professionals › GP Referrals', description: 'Every section of the page.', schema: professionalPageSchema, defaults: DEFAULT_PROFESSIONALS_GP_REFERRALS, path: '/for-professionals/gp-referrals' },
   stories: { label: 'Resources › Stories & Impact', description: 'The hero, outcomes card, stories and the closing call to action.', schema: storiesSchema, defaults: DEFAULT_STORIES, path: '/resources/stories' },
   policies: { label: 'Resources › Policies & Procedures', description: 'The categories, every policy and its document, and the closing call to action.', schema: policiesSchema, defaults: DEFAULT_POLICIES, path: '/resources/policies-and-procedures' },
+  contact: { label: 'Contact', description: 'The two cards, the Chat to Us form and the closing call to action.', schema: contactSchema, defaults: DEFAULT_CONTACT, path: '/contact' },
+  careers: { label: 'Contact › Careers', description: 'The hero, why join us and the vacancies.', schema: careersSchema, defaults: DEFAULT_CAREERS, path: '/careers' },
+  feedback: { label: 'Contact › Feedback & complaints', description: 'The heading, text and form labels.', schema: feedbackSchema, defaults: DEFAULT_FEEDBACK, path: '/feedback-and-complaints' },
 };
 
 /** Whether `key` names an editable document. Own-property check, so names like "constructor" aren't mistaken for content. */

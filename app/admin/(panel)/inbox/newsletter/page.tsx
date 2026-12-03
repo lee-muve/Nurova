@@ -27,6 +27,7 @@ export default async function NewsletterInbox() {
           </p>
         </div>
         {/* A file download (API route), so a plain link rather than <Link>. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a
           href="/api/admin/inbox/newsletter/export"
           className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-white px-4 py-1.5 text-xs font-bold hover:border-brand-ink"

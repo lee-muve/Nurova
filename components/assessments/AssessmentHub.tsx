@@ -12,6 +12,7 @@ import { container } from '@/components/home/homeStyles';
 import { ROUTES } from '@/constants';
 import type { AssessmentHubContent } from '@/lib/content/assessments';
 import { cn } from '@/lib/utils';
+import { RichText } from '@/components/common/RichText';
 
 const CARD_TONES = {
   pink: { card: 'bg-brand-pink text-brand-purple hover:shadow-[0_18px_40px_rgba(254,188,224,0.6)]', tagline: 'text-brand-purple' },
@@ -51,7 +52,7 @@ export function AssessmentHub({ content, headingId }: { content: AssessmentHubCo
             <h2 className="text-[1.85rem] font-bold leading-[1.05] xl:u-text-50 xl:u-leading-50">
               <MultiLine text={card.title} always />
             </h2>
-            <p className="mt-4 text-base leading-relaxed xl:u-mt-26 xl:u-text-25 xl:u-leading-35">{card.body}</p>
+            <RichText value={card.body} breaks="none" className="mt-4 text-base leading-relaxed xl:u-mt-26 xl:u-text-25 xl:u-leading-35" />
             <Link
               href={card.href}
               className="mt-auto inline-flex items-center gap-4 self-end pt-8 text-sm font-semibold after:absolute after:inset-0 after:rounded-[inherit] focus-visible:outline-none focus-visible:after:ring-4 focus-visible:after:ring-brand-violet xl:u-gap-18 xl:u-pt-30 xl:u-text-20"

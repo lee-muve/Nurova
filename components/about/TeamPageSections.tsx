@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils';
 import { pageHeading, pageText } from './aboutStyles';
 import { PageLabel } from './PageLabel';
 import { SwipeRow, swipeCardSize, swipeCardVariants } from './SwipeRow';
+import { RichText } from '@/components/common/RichText';
 
 /** "Clinical Director, Nurova" → "Clinical Director": the cards name the role without the organisation. */
 const shortRole = (role: string) => role.replace(/,\s*Nurova(\s+Minds)?\s*$/i, '');
@@ -46,7 +47,7 @@ function TeamHero({ content }: { content: TeamPageContent['hero'] }) {
               </h1>
             </StaggerItem>
             <StaggerItem>
-              <p className={cn(pageText, 'mt-5 max-w-xl xl:u-mt-20 xl:u-max-w-640')}>{content.body}</p>
+              <RichText value={content.body} breaks="none" className={cn(pageText, 'mt-5 max-w-xl xl:u-mt-20 xl:u-max-w-640')} />
             </StaggerItem>
             <StaggerItem className="mt-8 xl:u-mt-63">
               <ButtonLink href={ROUTES.contact} variant="whitePurple">
@@ -130,7 +131,7 @@ function OpenMember({ member, onBack }: { member: TeamMember; onBack: () => void
         <h2 id="open-member-heading" ref={heading} tabIndex={-1} className="text-2xl font-bold leading-tight focus:outline-none xl:u-text-34 xl:u-leading-40">
           {title}
         </h2>
-        <p className="mt-5 whitespace-pre-line text-sm leading-relaxed xl:u-mt-26 xl:u-text-18 xl:u-leading-30">{member.bio}</p>
+        <RichText value={member.bio} className="mt-5 text-sm leading-relaxed xl:u-mt-26 xl:u-text-18 xl:u-leading-30" />
         <button
           type="button"
           onClick={onBack}

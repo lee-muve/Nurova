@@ -12,6 +12,7 @@ import { container, sectionHeading } from '@/components/home/homeStyles';
 import type { StoriesContent, Story } from '@/lib/content/stories';
 import { cn } from '@/lib/utils';
 import { Stories } from './StoriesPage';
+import { RichText } from '@/components/common/RichText';
 
 /** "2026-12-01" → "01 December 2026"; anything else is shown as typed. */
 function formatDate(value: string) {
@@ -57,18 +58,11 @@ function Header({ label, story }: { label: string; story: Story }) {
  * scrollbar, as on the FAQs page; on smaller screens it runs down the page.
  */
 function Article({ text }: { text: string }) {
-  const paragraphs = text
-    .split(/\n\s*\n/)
-    .map((p) => p.trim())
-    .filter(Boolean);
   return (
     <Reveal from="up" className={cn(container, 'mt-8 xl:u-mt-41')}>
       <div className="faq-scrollbar text-brand-purple lg:max-h-[26rem] lg:overflow-y-auto lg:pr-8 xl:max-h-none xl:u-ml-100 xl:u-h-410 xl:u-w-1576 xl:u-pr-80">
-        {paragraphs.map((p, i) => (
-          <p key={i} className={cn(pageText, 'whitespace-pre-line', i > 0 && 'mt-6 xl:u-mt-45')}>
-            {p}
-          </p>
-        ))}
+        {/* Paragraphs are spaced as in the design (a full line between them). */}
+        <RichText value={text} className={cn(pageText, '[&>*+*]:mt-6 xl:[&>*+*]:mt-[calc(var(--u)*45)]')} />
       </div>
     </Reveal>
   );

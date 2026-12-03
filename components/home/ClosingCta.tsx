@@ -7,6 +7,7 @@ import { ROUTES } from '@/constants';
 import { cn } from '@/lib/utils';
 import { Spiral, Squiggle, WaveLeft, WaveRight } from './Decorations';
 import { bodyText, sectionHeading } from './homeStyles';
+import { RichText } from '@/components/common/RichText';
 
 const CORAL = 'var(--color-brand-coral)';
 const PINK = 'var(--color-brand-pink)';
@@ -50,7 +51,7 @@ const STROKES = {
 };
 
 /** Each design's colourway. */
-const VARIANTS = {
+export const CLOSING_VARIANTS = {
   home: { heading: 'text-brand-coral', primary: 'coral', strokes: 'spiralAndSquiggle', colors: [CORAL, CORAL], bodyWidth: 'max-w-2xl xl:u-max-w-800' },
   about: { heading: 'text-brand-purple', primary: 'violet', strokes: 'spiralAndSquiggle', colors: [PINK, PINK], bodyWidth: 'max-w-md xl:u-max-w-430' },
   quality: { heading: 'text-brand-purple', primary: 'violet', strokes: 'squiggleAndSpiral', colors: [VIOLET, VIOLET], bodyWidth: 'max-w-md xl:u-max-w-430' },
@@ -78,18 +79,21 @@ export function ClosingCta({
   variant = 'home',
   colors,
   primaryHref = ROUTES.book,
+  secondaryHref = ROUTES.contact,
   paddingTop = 'xl:u-pt-101',
 }: {
   content: { title: string; body: string; primaryCta: string; secondaryCta: string };
-  variant?: keyof typeof VARIANTS;
+  variant?: keyof typeof CLOSING_VARIANTS;
   /** Left and right stroke colours, overriding the variant's. */
   colors?: [string, string];
   /** Where the main button goes; "Book an Assessment" by default. */
   primaryHref?: string;
+  /** Where the second button goes; “Contact Us” by default. */
+  secondaryHref?: string;
   /** Space above the heading from `xl` up, where a design differs from the usual 101. */
   paddingTop?: string;
 }) {
-  const v = VARIANTS[variant];
+  const v = CLOSING_VARIANTS[variant];
   const [left, right] = colors ?? v.colors;
   return (
     <section aria-labelledby="closing-heading" className={cn('relative z-10 w-full px-5 pb-6 pt-28 text-center sm:px-8 sm:pt-36 xl:u-pb-100', paddingTop)}>
@@ -102,15 +106,13 @@ export function ClosingCta({
           </h2>
         </StaggerItem>
         <StaggerItem>
-          <p className={cn(bodyText, 'mx-auto mt-5 text-brand-purple xl:u-mt-22', v.bodyWidth)}>
-            <MultiLine text={content.body} />
-          </p>
+          <RichText value={content.body} breaks="desktop" className={cn(bodyText, 'mx-auto mt-5 text-brand-purple xl:u-mt-22', v.bodyWidth)} />
         </StaggerItem>
         <StaggerItem className="mt-8 flex flex-wrap justify-center gap-3 xl:u-mt-28 xl:u-gap-24">
           <ButtonLink href={primaryHref} variant={v.primary}>
             {content.primaryCta}
           </ButtonLink>
-          <ButtonLink href={ROUTES.contact} variant="outlinePurple" className="xl:u-min-w-228">
+          <ButtonLink href={secondaryHref} variant="outlinePurple" className="xl:u-min-w-228">
             {content.secondaryCta}
           </ButtonLink>
         </StaggerItem>

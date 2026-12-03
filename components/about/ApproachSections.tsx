@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { pageHeading, pageText } from './aboutStyles';
 import { PageLabel } from './PageLabel';
 import { SwipeRow, swipeCardSize, swipeCardVariants } from './SwipeRow';
+import { RichText } from '@/components/common/RichText';
 
 /** Step cards get deeper from lilac to violet, as in the design; a fourth step takes the brand violet. */
 const STEP_COLOURS = ['bg-[#dbb0f3]', 'bg-[#c889ee]', 'bg-[#b661e8]', 'bg-brand-violet'];
@@ -37,7 +38,7 @@ function ApproachHero({ content }: { content: ApproachContent['hero'] }) {
             </h1>
           </StaggerItem>
           <StaggerItem>
-            <p className={cn(pageText, 'mt-5 whitespace-pre-line text-brand-purple xl:u-mt-20 xl:u-max-w-760')}>{content.body}</p>
+            <RichText value={content.body} className={cn(pageText, 'mt-5 text-brand-purple xl:u-mt-20 xl:u-max-w-760')} />
           </StaggerItem>
           <StaggerItem from="pop" className="mt-8 xl:u-mt-53">
             <ButtonLink href={ROUTES.contact} variant="violet">
@@ -83,9 +84,7 @@ function Steps({ steps }: { steps: ApproachContent['steps'] }) {
           <h2 className="mt-auto pt-10 text-4xl font-bold leading-[1.05] xl:pt-0 xl:u-text-60 xl:u-leading-65">
             <MultiLine text={step.title} always />
           </h2>
-          <p className="mt-3 text-base leading-snug xl:u-mt-11 xl:u-text-25 xl:u-leading-35">
-            <MultiLine text={step.body} />
-          </p>
+          <RichText value={step.body} breaks="desktop" className="mt-3 text-base leading-snug xl:u-mt-11 xl:u-text-25 xl:u-leading-35" />
         </motion.article>
       ))}
     </SwipeRow>

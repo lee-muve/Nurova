@@ -3,7 +3,9 @@ import type { FormKind, SubmissionStatus } from '@/lib/db/schema';
 
 /** Each form's inbox in the dashboard. `prefix` starts its reference numbers. */
 export const INBOXES: Record<FormKind, { label: string; description: string; prefix: string; path: string }> = {
-  enquiry: { label: 'Enquiries', description: 'Messages from the “Get in touch” form.', prefix: 'NV-E', path: '/coming-soon' },
+  enquiry: { label: 'Enquiries', description: 'Messages from the “Get in touch” form on the coming-soon page.', prefix: 'NV-E', path: '/coming-soon' },
+  contact: { label: 'Contact', description: 'Messages from the “Chat to Us” form on the Contact page.', prefix: 'NV-C', path: '/contact' },
+  feedback: { label: 'Feedback', description: 'Feedback, compliments and complaints.', prefix: 'NV-F', path: '/feedback-and-complaints' },
 };
 
 export const FORM_KINDS = Object.keys(INBOXES) as FormKind[];
@@ -44,6 +46,33 @@ export interface EnquiryInput {
   enquirer: EnquirerType | '';
   topics: HelpTopic[];
   somethingElse: string;
+  message: string;
+}
+
+// ── Contact and feedback forms ─────────────────────────────────────────────
+
+export interface ContactInput {
+  name: string;
+  email: string;
+  phone: string;
+  subject: string;
+  message: string;
+}
+
+/** “I am a”: pick one. */
+export const FEEDBACK_ROLES = { client: 'Client', family: 'Family', professional: 'Professional', other: 'Other' } as const;
+export type FeedbackRole = keyof typeof FEEDBACK_ROLES;
+
+/** “I want to give my”: pick one. */
+export const FEEDBACK_TYPES = { feedback: 'Feedback', compliments: 'Compliments', complaints: 'Complaints' } as const;
+export type FeedbackType = keyof typeof FEEDBACK_TYPES;
+
+export interface FeedbackInput {
+  name: string;
+  email: string;
+  phone: string;
+  role: FeedbackRole | '';
+  type: FeedbackType | '';
   message: string;
 }
 

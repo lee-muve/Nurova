@@ -12,6 +12,7 @@ import { bodyText, container, sectionHeading } from '@/components/home/homeStyle
 import { ROUTES } from '@/constants';
 import type { AssessmentsOverviewContent } from '@/lib/content/assessments';
 import { cn } from '@/lib/utils';
+import { RichText } from '@/components/common/RichText';
 
 /** "What happens during an assessment?" cards deepen from salmon to coral, as in the design. */
 const DURING_COLOURS = ['bg-[#fa9a9b]', 'bg-[#f97879]', 'bg-brand-coral'];
@@ -26,9 +27,7 @@ function Centred({ id, title, body, children, className }: { id: string; title: 
         </h2>
       </StaggerItem>
       <StaggerItem>
-        <p className={cn(bodyText, 'mx-auto mt-4 max-w-3xl xl:u-mt-18 xl:u-max-w-1300')}>
-          <MultiLine text={body} />
-        </p>
+        <RichText value={body} breaks="desktop" className={cn(bodyText, 'mx-auto mt-4 max-w-3xl xl:u-mt-18 xl:u-max-w-1300')} />
       </StaggerItem>
       <StaggerItem className="mt-7 flex flex-wrap justify-center gap-3 xl:u-mt-29 xl:u-gap-24">{children}</StaggerItem>
     </Stagger>
@@ -87,7 +86,7 @@ export function AssessmentsOverview({
               <h3 className="text-[clamp(1.75rem,9vw,2.25rem)] font-bold leading-[1.05] break-words xl:u-text-60 xl:u-leading-65">
                 <MultiLine text={step.title} always />
               </h3>
-              <p className="mt-3 text-base leading-snug xl:u-mt-15 xl:u-text-25 xl:u-leading-35">{step.body}</p>
+              <RichText value={step.body} breaks="none" className="mt-3 text-base leading-snug xl:u-mt-15 xl:u-text-25 xl:u-leading-35" />
             </motion.article>
           ))}
         </SwipeRow>
@@ -112,7 +111,7 @@ export function AssessmentsOverview({
             <h2 className="text-2xl font-bold leading-tight sm:text-4xl xl:u-text-50 xl:u-leading-60">{professionals.title}</h2>
           </StaggerItem>
           <StaggerItem>
-            <p className={cn(bodyText, 'mx-auto mt-4 xl:u-mt-22')}>{professionals.body}</p>
+            <RichText value={professionals.body} breaks="none" className={cn(bodyText, 'mx-auto mt-4 xl:u-mt-22')} />
           </StaggerItem>
           <StaggerItem from="pop" className="mt-7 xl:u-mt-25">
             <ButtonLink href={ROUTES.professionals}>{professionals.cta}</ButtonLink>

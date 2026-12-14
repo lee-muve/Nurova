@@ -11,10 +11,13 @@ import { cn } from '@/lib/utils';
  * inside each file's viewBox, so a box sized in design units reproduces the design.
  */
 
-type StrokeName = 'swirl' | 'brush' | 'spiral' | 'squiggle' | 'wave-left' | 'wave-right';
+type StrokeName = 'swirl' | 'booking-loop' | 'resources-hero' | 'resources-categories' | 'brush' | 'spiral' | 'squiggle' | 'wave-left' | 'wave-right';
 
 const VIEW_BOXES: Record<StrokeName, string> = {
   swirl: '0 0 940 660',
+  'booking-loop': '0 0 1720 549',
+  'resources-hero': '0 0 1720 762',
+  'resources-categories': '0 0 1720 645',
   brush: '0 0 490 80',
   spiral: '0 0 400 370',
   squiggle: '0 0 460 420',
@@ -47,19 +50,31 @@ function DrawnStroke({
         href={`/graphics/strokes/${name}.svg#stroke`}
         // The file's line has pathLength="1", so a dash of 1 is the whole line.
         style={{ color, strokeOpacity: opacity, strokeWidth, strokeDasharray: '1 1' }}
-        // Reduced motion: shown fully drawn.
-        initial={{ strokeDashoffset: reduced ? 0 : 1 }}
+        // The same starting point on the server and in the browser (the
+        // reduced-motion setting is only known in the browser); with reduced
+        // motion the line then appears at once instead of being drawn.
+        initial={{ strokeDashoffset: 1 }}
         whileInView={{ strokeDashoffset: 0 }}
         viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration, ease: 'easeInOut', delay }}
+        transition={reduced ? { duration: 0 } : { duration, ease: 'easeInOut', delay }}
       />
     </svg>
   );
 }
 
 /** The translucent white swirl behind the photos. Size the box with `className` (its aspect ratio is fixed). */
-export function Swirl({ className, strokeWidth = 28, delay = 0.5, opacity = 0.32, color = '#fff' }: StrokeProps & { opacity?: number; color?: string }) {
-  return <DrawnStroke name="swirl" color={color} opacity={opacity} strokeWidth={strokeWidth} delay={delay} duration={2.4} className={className} />;
+/** The swirl's shapes: the usual one, and lines traced for particular cards. */
+export type SwirlShape = 'swirl' | 'booking-loop' | 'resources-hero' | 'resources-categories';
+
+export function Swirl({
+  className,
+  strokeWidth = 28,
+  delay = 0.5,
+  opacity = 0.32,
+  color = '#fff',
+  shape = 'swirl',
+}: StrokeProps & { opacity?: number; color?: string; /** Other lines drawn for one card (Book an Assessment, Resources), each sized to its card. */ shape?: SwirlShape }) {
+  return <DrawnStroke name={shape} color={color} opacity={opacity} strokeWidth={strokeWidth} delay={delay} duration={2.4} className={className} />;
 }
 
 /** The pink brush stroke under the home page quote. */

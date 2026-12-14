@@ -2,7 +2,7 @@
 import { CALLOUT_TONES, FAQ_TONES, STEP_TONES, STROKE_TONES } from './assessments';
 import { CONDITION_CARD_TONES, CONDITION_HERO_TONES } from './conditions';
 import { PROFESSIONAL_CARD_TONES, PROFESSIONAL_HERO_TONES } from './professionals';
-import { file, list, object, optional, photo, richtext, select, text, textarea, type Field } from './fields';
+import { embed, file, list, object, optional, photo, richtext, select, text, textarea, type Field } from './fields';
 
 const heading = (label = 'Heading') => textarea(label, { rows: 2, help: 'A line break starts a new line on larger screens.' });
 const body = (label = 'Text') => richtext(label);
@@ -414,6 +414,114 @@ export const policiesSchema: Field = object({
       title: heading(),
       body: lines(),
       ...twoButtons('“Book an Assessment”', '“Contact Us”'),
+      strokeLeft: select('Left stroke colour', STROKE_TONES),
+      strokeRight: select('Right stroke colour', STROKE_TONES),
+    },
+    'Closing call to action'
+  ),
+});
+
+// ── Resources ──────────────────────────────────────────────────────────────
+
+export const resourcesSchema: Field = object({
+  label: text('Label', { help: 'The coral label above the hero.' }),
+  hero: object(
+    {
+      title: heading(),
+      body: lines(),
+      image: optional('Photo', photo('Photo', 'A PNG or WebP with a transparent background, framed like the current one.'), 'A cut-out on the right; the head can rise above the card.'),
+      primaryCta: text('“Browse Resources” button label', { help: 'Scrolls down to the categories.' }),
+      secondaryCta: text('Second button label'),
+      secondaryHref: text('Second button link', { placeholder: '/contact' }),
+    },
+    'Hero'
+  ),
+  categories: object(
+    {
+      title: text('Heading'),
+      body: lines(),
+      items: list('Category buttons', object({ label: text('Button label'), href: text('Link', { placeholder: '/resources/faqs', help: 'The page the button opens.' }) }, 'Category'), {
+        itemTitle: 'label',
+        help: 'Shown in rows, centred, in this order.',
+      }),
+    },
+    'Resource categories (coral card)'
+  ),
+  closing: object(
+    {
+      title: heading(),
+      body: lines(),
+      primaryCta: text('Main button label'),
+      primaryHref: text('Main button link', { placeholder: '/book-an-assessment' }),
+      secondaryCta: text('Second button label'),
+      secondaryHref: text('Second button link', { placeholder: '/contact' }),
+      strokeLeft: select('Left stroke colour', STROKE_TONES),
+      strokeRight: select('Right stroke colour', STROKE_TONES),
+    },
+    'Closing call to action'
+  ),
+});
+
+// ── Book an Assessment ─────────────────────────────────────────────────────
+
+export const bookingSchema: Field = object({
+  label: text('Label', { help: 'The coral label above the hero.' }),
+  hero: object({ title: heading(), body: lines() }, 'Hero'),
+  options: list(
+    'Booking cards',
+    object({
+      title: heading('Title'),
+      body: body(),
+      cta: text('Link label', { placeholder: 'Book an initial consultation' }),
+      bookingUrl: embed(
+        'Booking form (Semble iframe code)',
+        'In Semble, copy this booking’s embed code (it starts with “<iframe”) and paste all of it here. When someone presses the card and accepts the terms and conditions, the form opens in a new tab.'
+      ),
+    }, 'Booking card'),
+    { itemTitle: 'title', min: 1, help: 'The coral cards over the bottom of the hero, three to a row.' }
+  ),
+  terms: object(
+    {
+      title: text('Heading'),
+      body: richtext('Terms and conditions', { long: true, help: 'Shown every time someone presses a booking card. They must tick the box below before the booking form opens.' }),
+      checkboxLabel: text('Tick box label'),
+      continueCta: text('“Continue to booking” button label'),
+      cancelCta: text('“Cancel” button label'),
+      openedTitle: text('Heading once the booking has opened'),
+      openedBody: richtext('Text once the booking has opened'),
+      reopenCta: text('“Open the booking page” button label', { help: 'For when the new tab didn’t open.' }),
+      closeCta: text('“Close” button label'),
+    },
+    'Terms and conditions pop-up',
+    'Appears when a booking card is pressed. The booking form only opens, in a new tab, after the terms are accepted.'
+  ),
+  help: object(
+    {
+      title: text('Heading'),
+      body: lines(),
+      primaryCta: text('Main button label'),
+      primaryHref: text('Main button link', { placeholder: '/assessments' }),
+      secondaryCta: text('Second button label'),
+      secondaryHref: text('Second button link', { placeholder: '/contact' }),
+    },
+    'Need help choosing?'
+  ),
+  assessments: object(
+    {
+      cta: text('“Learn More” link label'),
+      items: list('Cards', cardSchema, { itemTitle: 'title', min: 1, help: 'Three show at a time; the rest are reached with the dots or by swiping.' }),
+    },
+    'Assessment cards (violet)'
+  ),
+  tagline: textarea('Line under the cards', { rows: 2 }),
+  closing: object(
+    {
+      title: heading(),
+      body: lines(),
+      primaryCta: text('Main button label'),
+      primaryHref: text('Main button link', { placeholder: '/conditions' }),
+      secondaryCta: text('Second button label'),
+      secondaryHref: text('Second button link', { placeholder: '/contact' }),
       strokeLeft: select('Left stroke colour', STROKE_TONES),
       strokeRight: select('Right stroke colour', STROKE_TONES),
     },

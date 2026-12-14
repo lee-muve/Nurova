@@ -6,7 +6,7 @@ import { MultiLine } from '@/components/common/MultiLine';
 import { PageLabel } from '@/components/about/PageLabel';
 import { pageHeading, pageText } from '@/components/about/aboutStyles';
 import { ButtonLink } from '@/components/ui/button';
-import { Swirl } from '@/components/home/Decorations';
+import { Swirl, type SwirlShape } from '@/components/home/Decorations';
 import { container, gradient } from '@/components/home/homeStyles';
 import type { Photo } from '@/lib/content/fields';
 import { cn } from '@/lib/utils';
@@ -48,8 +48,10 @@ export function GradientHero({
   titleClassName,
   bodyGap = 'xl:u-mt-21',
   height = 762,
+  paddingTop = 88,
   paddingBottom = 91,
   swirlClassName = 'xl:u-left-860 xl:u-top-0 xl:u-w-940',
+  swirlShape = 'swirl',
 }: {
   /** The heading's id. */
   id: string;
@@ -72,11 +74,14 @@ export function GradientHero({
   titleClassName?: string;
   /** Space between the heading and the text from `xl` up. */
   bodyGap?: string;
-  /** The card's height and the space below the buttons from `xl` up, in design px. */
+  /** The card's height, the space above the heading and the space below the buttons from `xl` up, in design px. */
   height?: number;
+  paddingTop?: number;
   paddingBottom?: number;
   /** The swirl's box from `xl` up, measured from each design. */
   swirlClassName?: string;
+  /** A line traced for this page's card instead of the usual swirl (size it to the card). */
+  swirlShape?: SwirlShape;
 }) {
   return (
     <section aria-labelledby={id} className={cn(container, 'mt-4 xl:u-mt-124')}>
@@ -92,15 +97,15 @@ export function GradientHero({
         >
           <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
             <div className={cn('absolute inset-0', TONES[tone])} />
-            <Swirl delay={0.9} className={cn('left-[30%] top-[-3%] w-[100%] sm:left-[42%] sm:w-[70%]', swirlClassName)} />
+            <Swirl shape={swirlShape} opacity={swirlShape === 'swirl' ? undefined : 0.3} strokeWidth={swirlShape === 'swirl' ? undefined : 30} delay={0.9} className={cn('left-[30%] top-[-3%] w-[100%] sm:left-[42%] sm:w-[70%]', swirlClassName)} />
           </div>
 
           <Stagger
             onLoad
             delay={0.4}
             stagger={0.15}
-            className="relative z-10 flex flex-col px-7 pb-10 pt-12 sm:px-12 sm:pb-14 sm:pt-16 xl:u-pl-100 xl:u-pr-0 xl:u-pt-88 xl:pb-[calc(var(--u)*var(--card-pb))]"
-            style={{ '--card-pb': paddingBottom } as React.CSSProperties}
+            className="relative z-10 flex flex-col px-7 pb-10 pt-12 sm:px-12 sm:pb-14 sm:pt-16 xl:u-pl-100 xl:u-pr-0 xl:pt-[calc(var(--u)*var(--card-pt))] xl:pb-[calc(var(--u)*var(--card-pb))]"
+            style={{ '--card-pt': paddingTop, '--card-pb': paddingBottom } as React.CSSProperties}
           >
             <StaggerItem>
               <h1 id={id} className={titleClassName ? cn(pageHeading.replace('xl:u-text-90', '').replace('xl:u-leading-115', ''), titleClassName) : pageHeading}>

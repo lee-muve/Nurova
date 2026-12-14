@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useId, useState } from 'react';
-import { ArrowDown, ArrowUp, Check, ChevronRight, Copy, GripVertical, Plus, Trash2 } from 'lucide-react';
+import { AlertTriangle, ArrowDown, ArrowUp, CalendarCheck, Check, ChevronRight, Copy, ExternalLink, GripVertical, Plus, Trash2 } from 'lucide-react';
+import { embedSource, embedStatus } from '@/lib/content/embed';
 import { emptyValue, type Field, type Photo } from '@/lib/content/fields';
 import { toPlainText } from '@/lib/content/rich-text';
 import { FileInput, ImageUrlInput, PhotoInput, inputClass } from '../MediaInputs';
@@ -57,6 +58,75 @@ function itemSummary(field: Extract<Field, { type: 'list' }>, item: Value, index
     if (field.item.type === 'photo' && typeof o.alt === 'string' && o.alt) return o.alt.slice(0, 80);
   }
   return `Item ${index + 1}`;
+}
+
+/** The first embed field in a list item, for the badge on its collapsed row. */
+function itemEmbed(field: Extract<Field, { type: 'list' }>, item: Value): { value: unknown } | null {
+  if (field.item.type !== 'object' || !item || typeof item !== 'object') return null;
+  const entry = Object.entries(field.item.fields).find(([, f]) => f.type === 'embed');
+  return entry ? { value: (item as Obj)[entry[0]] } : null;
+}
+
+/** "Booking form added" / "No booking form yet" on a list row, so missing ones stand out without opening each item. */
+function EmbedBadge({ value }: { value: unknown }) {
+  const status = embedStatus(value);
+  const styles = {
+    ok: ['bg-emerald-50 text-emerald-700', 'Form added'],
+    empty: ['bg-amber-50 text-amber-700', 'No form yet'],
+    invalid: ['bg-red-50 text-red-700', 'Form code needs fixing'],
+  } as const;
+  const [cls, text] = styles[status];
+  return <span className={cn('hidden shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold sm:inline', cls)}>{text}</span>;
+}
+
+/**
+ * Where an editor pastes the embed code for a form from another site (a
+ * Semble booking form). It says straight away whether the code is usable,
+ * shows which site the form comes from and offers a link to try it.
+ */
+function EmbedField({ field, value, onChange, id }: { field: Extract<Field, { type: 'embed' }>; value: string; onChange: (v: string) => void; id: string }) {
+  const status = embedStatus(value);
+  const src = embedSource(value);
+  return (
+    <div className="rounded-xl border-2 border-brand-violet/30 bg-brand-violet/[0.04] p-4">
+      <label htmlFor={id} className={cn(labelClass, 'flex items-center gap-2')}>
+        <CalendarCheck className="h-4 w-4 text-brand-violet" aria-hidden="true" />
+        {field.label}
+      </label>
+      {field.help && <p className={helpClass}>{field.help}</p>}
+      <textarea
+        id={id}
+        rows={4}
+        spellCheck={false}
+        placeholder={'<iframe src="https://online-booking.semble.io/?token=…" width="100%" height="800" …></iframe>'}
+        className={cn(inputClass, 'mt-2 resize-y bg-white font-mono text-xs leading-relaxed')}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-describedby={`${id}-status`}
+      />
+      <div id={`${id}-status`} aria-live="polite" className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+        {status === 'ok' && src && (
+          <>
+            <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
+              <Check className="h-3.5 w-3.5" aria-hidden="true" /> Form found ({new URL(src).hostname})
+            </span>
+            <a href={src} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-brand-violet hover:underline">
+              Try it in a new tab <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+            <button type="button" onClick={() => onChange('')} className="cursor-pointer font-semibold text-neutral-500 hover:text-red-600 hover:underline">
+              Remove
+            </button>
+          </>
+        )}
+        {status === 'empty' && <span className="text-neutral-500">No form yet. Until one is added, this card goes to the Contact page.</span>}
+        {status === 'invalid' && (
+          <span className="inline-flex items-center gap-1 font-semibold text-red-700">
+            <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" /> No web address starting “https://” found. Paste the whole code you were given.
+          </span>
+        )}
+      </div>
+    </div>
+  );
 }
 
 /** A switch, for yes/no choices and things that can be turned off. */
@@ -169,6 +239,8 @@ export function FieldEditor({ field, value, onChange, depth = 0 }: { field: Fiel
           <textarea id={id} className={cn(inputClass, 'resize-y leading-relaxed')} rows={field.rows ?? 3} value={String(value ?? '')} onChange={(e) => onChange(e.target.value)} />
         </Labelled>
       );
+    case 'embed':
+      return <EmbedField field={field} value={String(value ?? '')} onChange={onChange} id={id} />;
     case 'richtext':
       return (
         <div>
@@ -408,6 +480,10 @@ export function ListEditor({ field, value, onChange, depth }: { field: Extract<F
                     <ChevronRight className={cn('h-4 w-4 shrink-0 text-neutral-400 transition', open === i && 'rotate-90')} />
                     <span className="truncate text-sm font-semibold text-brand-ink">{itemSummary(field, item, i)}</span>
                   </button>
+                  {(() => {
+                    const embedded = itemEmbed(field, item);
+                    return embedded && <EmbedBadge value={embedded.value} />;
+                  })()}
                   {controls(i)}
                 </div>
                 {open === i && (

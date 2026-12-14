@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { Logo } from '@/components/common/Logo';
@@ -18,6 +19,7 @@ import { cn } from '@/lib/utils';
  */
 export function Navbar({ currentPage, siteName }: { currentPage: PageId | null; siteName: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const onBookingPage = usePathname()?.startsWith(BOOK_LINK.href) ?? false;
   // True once the full-size header has scrolled out of view.
   const [stuck, setStuck] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
@@ -66,7 +68,14 @@ export function Navbar({ currentPage, siteName }: { currentPage: PageId | null; 
         </div>
 
         <div className="flex items-center gap-2 xl:hidden">
-          <ButtonLink href={BOOK_LINK.href} size="compact" onClick={close} className="max-[359px]:hidden">
+          <ButtonLink
+            href={BOOK_LINK.href}
+            size="compact"
+            variant={onBookingPage ? 'violet' : 'coral'}
+            aria-current={onBookingPage ? 'page' : undefined}
+            onClick={close}
+            className="max-[359px]:hidden"
+          >
             {BOOK_LINK.label}
           </ButtonLink>
           <button

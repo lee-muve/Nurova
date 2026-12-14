@@ -38,8 +38,10 @@ import {
   type AssessmentPageContent,
   type AssessmentsOverviewContent,
 } from './assessments';
-import { assessmentHubSchema, assessmentPageSchema, assessmentsOverviewSchema, conditionPageSchema, faqPageSchema, rightToChooseSchema, supportSchema, supportServicePageSchema, professionalPageSchema, professionalsOverviewSchema, storiesSchema, policiesSchema, contactSchema, careersSchema, feedbackSchema } from './assessment-schemas';
+import { assessmentHubSchema, assessmentPageSchema, assessmentsOverviewSchema, conditionPageSchema, faqPageSchema, rightToChooseSchema, supportSchema, supportServicePageSchema, professionalPageSchema, professionalsOverviewSchema, storiesSchema, policiesSchema, contactSchema, careersSchema, feedbackSchema, bookingSchema, resourcesSchema } from './assessment-schemas';
 import { DEFAULT_CAREERS, DEFAULT_CONTACT, DEFAULT_FEEDBACK, type CareersContent, type ContactContent, type FeedbackContent } from './contact';
+import { DEFAULT_BOOKING, type BookingContent } from './booking';
+import { DEFAULT_RESOURCES, type ResourcesContent } from './resources';
 import { DEFAULT_POLICIES, type PoliciesContent } from './policies';
 import { DEFAULT_STORIES, type StoriesContent } from './stories';
 import {
@@ -122,6 +124,8 @@ export interface SingleTypes {
   contact: ContactContent;
   careers: CareersContent;
   feedback: FeedbackContent;
+  booking: BookingContent;
+  resources: ResourcesContent;
 }
 
 /** The five pages that share the assessment template. */
@@ -188,6 +192,7 @@ export const SINGLES: { [K in SingleKey]: SingleDef<SingleTypes[K]> } = {
     defaults: DEFAULT_RIGHT_TO_CHOOSE,
     path: '/right-to-choose',
   },
+  resources: { label: 'Resources', description: 'The hero, the category buttons and where each one goes, and the closing call to action.', schema: resourcesSchema, defaults: DEFAULT_RESOURCES, path: '/resources' },
   faqs: { label: 'Resources › FAQs', description: 'The categories, every question and answer, and the closing call to action.', schema: faqPageSchema, defaults: DEFAULT_FAQS, path: '/resources/faqs' },
   support: { label: 'Support', description: 'The hero, the support services carousel and the closing call to action.', schema: supportSchema, defaults: DEFAULT_SUPPORT, path: '/support' },
   'support-post-diagnostic': { label: 'Support › Post-Diagnostic Support', description: 'Hero and closing call to action. The services carousel is edited on the Support page.', schema: supportServicePageSchema, defaults: DEFAULT_SUPPORT_POST_DIAGNOSTIC, path: '/support/post-diagnostic-support' },
@@ -205,6 +210,7 @@ export const SINGLES: { [K in SingleKey]: SingleDef<SingleTypes[K]> } = {
   contact: { label: 'Contact', description: 'The two cards, the Chat to Us form and the closing call to action.', schema: contactSchema, defaults: DEFAULT_CONTACT, path: '/contact' },
   careers: { label: 'Contact › Careers', description: 'The hero, why join us and the vacancies.', schema: careersSchema, defaults: DEFAULT_CAREERS, path: '/careers' },
   feedback: { label: 'Contact › Feedback & complaints', description: 'The heading, text and form labels.', schema: feedbackSchema, defaults: DEFAULT_FEEDBACK, path: '/feedback-and-complaints' },
+  booking: { label: 'Book an Assessment', description: 'The booking cards and their Semble forms, the assessment cards and the closing call to action.', schema: bookingSchema, defaults: DEFAULT_BOOKING, path: '/book-an-assessment' },
 };
 
 /** Whether `key` names an editable document. Own-property check, so names like "constructor" aren't mistaken for content. */

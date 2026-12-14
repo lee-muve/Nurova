@@ -241,6 +241,7 @@ export const RESERVED_SEGMENTS = [
   'admin',
   'api',
   'assessments',
+  'book-an-assessment',
   'careers',
   'coming-soon',
   'conditions',

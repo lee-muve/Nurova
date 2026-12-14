@@ -21,6 +21,13 @@ const STROKES = {
       <Squiggle color={right} className="hidden md:block md:-bottom-24 md:right-4 md:w-56 xl:bottom-auto xl:right-auto xl:u-left-1340 xl:u-top-204 xl:u-w-460" />
     </>
   ),
+  /** As spiralAndSquiggle, the spiral level with the heading and the squiggle a little higher (Book an Assessment). */
+  lowSpiralAndSquiggle: (left: string, right: string) => (
+    <>
+      <Spiral color={left} className="-left-8 top-6 w-36 sm:left-0 sm:w-48 xl:u-left-112 xl:u-top-64 xl:u-w-400" />
+      <Squiggle color={right} className="hidden md:block md:-bottom-24 md:right-4 md:w-56 xl:bottom-auto xl:right-auto xl:u-left-1340 xl:u-top-179 xl:u-w-460" />
+    </>
+  ),
   /** As spiralAndSquiggle, with the spiral turned so its tail starts at the top (Right to Choose). */
   turnedSpiralAndSquiggle: (left: string, right: string) => (
     <>
@@ -33,6 +40,13 @@ const STROKES = {
     <>
       <Squiggle color={left} className="-left-6 -top-4 w-36 sm:left-0 sm:w-48 xl:u-left-180 xl:u-top-26 xl:u-w-460" />
       <Spiral color={right} className="hidden -rotate-90 md:block md:-bottom-20 md:right-4 md:w-52 xl:bottom-auto xl:right-auto xl:u-left-1374 xl:u-top-227 xl:u-w-360" />
+    </>
+  ),
+  /** As squiggleAndSpiral, the squiggle lower and tipped slightly (Resources). */
+  lowSquiggleAndSpiral: (left: string, right: string) => (
+    <>
+      <Squiggle color={left} className="-left-6 top-2 w-36 sm:left-0 sm:w-48 xl:u-left-165 xl:u-top-72 xl:u-w-440 xl:-rotate-4" />
+      <Spiral color={right} className="hidden -rotate-90 md:block md:-bottom-20 md:right-4 md:w-52 xl:bottom-auto xl:right-auto xl:u-left-1380 xl:u-top-222 xl:u-w-370" />
     </>
   ),
   /** As squiggleAndSpiral, with the squiggle turned upside down (most condition pages). */
@@ -62,6 +76,10 @@ export const CLOSING_VARIANTS = {
   rightToChoose: { heading: 'text-brand-purple', primary: 'violet', strokes: 'turnedSpiralAndSquiggle', colors: [PINK, PINK], bodyWidth: 'max-w-md xl:u-max-w-500' },
   /** Support: as About, with a wider line of text. */
   support: { heading: 'text-brand-purple', primary: 'violet', strokes: 'spiralAndSquiggle', colors: [PINK, PINK], bodyWidth: 'max-w-2xl xl:u-max-w-900' },
+  /** Book an Assessment: as Support, with the strokes placed as in its design. */
+  booking: { heading: 'text-brand-purple', primary: 'violet', strokes: 'lowSpiralAndSquiggle', colors: [PINK, PINK], bodyWidth: 'max-w-2xl xl:u-max-w-900' },
+  /** Resources: as the hub pages, with the strokes placed as in its design. */
+  resources: { heading: 'text-brand-purple', primary: 'violet', strokes: 'lowSquiggleAndSpiral', colors: [VIOLET, CORAL], bodyWidth: 'max-w-2xl xl:u-max-w-800' },
   /** The condition pages. */
   condition: { heading: 'text-brand-purple', primary: 'violet', strokes: 'flippedSquiggleAndSpiral', colors: [CORAL, CORAL], bodyWidth: 'max-w-2xl xl:u-max-w-800' },
   /** The adult and children assessment pages (and Executive Function). */

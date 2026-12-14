@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { Stagger, StaggerItem } from '@/components/motion/Reveal';
 import { ButtonLink } from '@/components/ui/button';
@@ -59,6 +60,7 @@ function Dropdown({ link, align, onNavigate }: { link: NavLinkConfig; align: 'le
 export function DesktopNav({ currentPage, compact = false }: { currentPage: PageId | null; compact?: boolean }) {
   const size = compact ? 'xl:u-h-44 xl:u-px-17 xl:u-text-17' : 'xl:u-h-50 xl:u-px-22 xl:u-text-20';
   const [open, setOpen] = useState<PageId | null>(null);
+  const onBookingPage = usePathname()?.startsWith(BOOK_LINK.href) ?? false;
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   // Escape hands focus back to the menu item; that focus shouldn't reopen the dropdown.
   const closedByEscape = useRef(false);
@@ -164,7 +166,13 @@ export function DesktopNav({ currentPage, compact = false }: { currentPage: Page
       link: null,
       className: 'xl:u-ml-13',
       node: (
-        <ButtonLink href={BOOK_LINK.href} size={compact ? 'compact' : 'default'}>
+        // Violet while on the booking page, as the other items turn violet on theirs.
+        <ButtonLink
+          href={BOOK_LINK.href}
+          size={compact ? 'compact' : 'default'}
+          variant={onBookingPage ? 'violet' : 'coral'}
+          aria-current={onBookingPage ? 'page' : undefined}
+        >
           {BOOK_LINK.label}
         </ButtonLink>
       ),

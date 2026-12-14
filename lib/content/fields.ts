@@ -5,6 +5,8 @@
  * render. Definitions are plain objects so they can be passed to the client.
  */
 
+import { embedStatus } from './embed';
+
 export type Field =
   | { type: 'text'; label: string; help?: string; placeholder?: string }
   /** Multi-line text. A line break in headings becomes a line break on large screens. */
@@ -21,6 +23,11 @@ export type Field =
   | { type: 'imageUrl'; label: string; help?: string }
   /** An uploaded document (e.g. a PDF); the value is its URL. Empty when there is none. */
   | { type: 'file'; label: string; help?: string }
+  /**
+   * Embed code for a form from another site (e.g. a Semble booking form): the
+   * `<iframe …>` code as pasted, or just its https link. See lib/content/embed.ts.
+   */
+  | { type: 'embed'; label: string; help?: string }
   | { type: 'select'; label: string; options: { value: string; label: string }[]; help?: string }
   | { type: 'boolean'; label: string; help?: string }
   | { type: 'number'; label: string; help?: string }
@@ -61,6 +68,7 @@ export const richtext = (label: string, extra: Partial<Extract<Field, { type: 'r
 export const photo = (label: string, help?: string): Field => ({ type: 'photo', label, help });
 export const imageUrl = (label: string, help?: string): Field => ({ type: 'imageUrl', label, help });
 export const file = (label: string, help?: string): Field => ({ type: 'file', label, help });
+export const embed = (label: string, help?: string): Field => ({ type: 'embed', label, help });
 export const bool = (label: string, help?: string): Field => ({ type: 'boolean', label, help });
 export const num = (label: string, help?: string): Field => ({ type: 'number', label, help });
 export const select = (label: string, options: Record<string, string>, help?: string): Field => ({
@@ -93,6 +101,7 @@ export function emptyValue(field: Field): unknown {
     case 'richtext':
     case 'imageUrl':
     case 'file':
+    case 'embed':
       return '';
     case 'photo':
       return { src: '', alt: '', width: 0, height: 0 };
@@ -146,6 +155,15 @@ function check(field: Field, value: unknown, path: string, issues: string[], opt
       }
       if (value.length > 20000) issues.push(`${at} is too long.`);
       return value;
+
+    case 'embed':
+      if (typeof value !== 'string') {
+        issues.push(`${at} must be text.`);
+        return '';
+      }
+      if (value.length > 5000) issues.push(`${at} is too long.`);
+      else if (embedStatus(value) === 'invalid') issues.push(`${at}: no web address starting “https://” was found. Paste the whole embed code you were given, or leave it empty.`);
+      return value.trim();
 
     case 'richtext':
       if (typeof value !== 'string') {

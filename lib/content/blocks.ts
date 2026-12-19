@@ -249,6 +249,7 @@ export const RESERVED_SEGMENTS = [
   'feedback-and-complaints',
   'for-professionals',
   'home',
+  'nhs',
   'resources',
   'right-to-choose',
   'support',

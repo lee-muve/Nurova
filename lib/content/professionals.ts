@@ -148,7 +148,7 @@ export const DEFAULT_PROFESSIONALS_OVERVIEW: ProfessionalsOverviewContent = {
   hero: {
     title: 'Assessment\npathways for NHS\ntrusts and ICBs',
     body: 'If you work for an NHS trust or integrated care board, talk\nto us about ADHD, autism and combined assessment\npathways for children and adults.',
-    image: photo('/images/professionals/overview/hero.webp', 'A smiling woman with curly hair holding a clipboard', 760, 901),
+    image: photo('/images/professionals/overview/hero-clinician.webp', 'A smiling woman with curly hair holding a clipboard', 773, 890),
     primaryCta: 'Explore Our Support',
     secondaryCta: 'Contact Us',
   },

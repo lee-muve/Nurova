@@ -10,6 +10,7 @@
  */
 import { slugify } from '@/lib/slug';
 import type { StrokeTone } from './assessments';
+import { PATIENT_PRIVACY_NOTICE, TERMS_AND_CONDITIONS } from './policy-texts';
 
 export interface Policy {
   /** The policy's address: /resources/policies-and-procedures/<slug>. */
@@ -74,32 +75,16 @@ export const DEFAULT_POLICIES: PoliciesContent = {
   updatedLabel: 'Last updated',
   emptyText: 'There are no policies in this category yet. Please get in touch if you need a copy of a policy.',
   items: [
-    policy(
-      'patient-privacy-notice',
-      [PRIVACY],
-      'Patient Privacy Notice',
-      'Find out how we use and protect the information you share with us when you enquire, are referred or receive an ADHD or autism assessment.',
-      `## Who we are
-Nurova Minds provides ADHD and autism assessments and support. [Registered company name] is responsible for how we use your personal information. You can contact us at [privacy email] or [postal address].
-
-## What information we collect
-When you contact us, book an assessment, make a referral or share feedback, we may collect your name, contact details and the information you choose to provide. If you come to us for an assessment, we may also collect questionnaires, relevant health and developmental information, clinical notes and assessment outcomes.
-Where relevant to your assessment, we may receive information from your parent or carer, GP, school or referring professional.
-
-## How we use your information
-We use your information to respond to enquiries, manage referrals and appointments, carry out assessments, prepare reports, process payments and improve our services.
-
-## Who we share it with
-We only share your information when it’s needed to provide your care, when you’ve agreed or when the law requires it. This may include your GP, the professional who referred you, or the NHS service funding your assessment. We use trusted suppliers, such as secure IT and payment providers, who may only use your information on our instructions.
-
-## How long we keep it
-We keep clinical records for as long as the law and professional guidance require: [retention periods]. We keep other information only for as long as we need it.
-
-## Your rights
-You can ask for a copy of your information, ask us to correct it, and in some cases ask us to delete it or limit how we use it. Where we rely on your consent, you can withdraw it at any time. You also have the right to complain to the Information Commissioner’s Office (ico.org.uk).
-
-${CONTACT_SECTION}`
-    ),
+    {
+      ...policy(
+        'patient-privacy-notice',
+        [PRIVACY],
+        'Patient Privacy Notice',
+        'How we collect, use, share and protect your personal information when you have an adult ADHD or autism assessment with us, including if you are an informant.',
+        PATIENT_PRIVACY_NOTICE
+      ),
+      updated: '2026-12-21',
+    },
     policy(
       'website-privacy-notice',
       [PRIVACY, WEBSITE],
@@ -135,25 +120,16 @@ You can block or delete cookies in your browser settings. Some parts of the webs
 
 ${CONTACT_SECTION}`
     ),
-    policy(
-      'private-assessment-terms-and-conditions',
-      [PRIVACY, BOOKINGS],
-      'Private Assessment Terms and Conditions',
-      'The terms that apply when you book and pay for a private assessment with Nurova Minds.',
-      `## About these terms
-These terms apply when you book a private assessment with [Registered company name].
-
-## Booking your assessment
-[How bookings are made and confirmed, and what information is needed.]
-
-## Fees and payment
-[The fees, what they include and when payment is due.]
-
-## Cancellations
-Our Cancellation, Rescheduling and Refund Policy explains what happens if you need to change or cancel your appointment.
-
-${CONTACT_SECTION}`
-    ),
+    {
+      ...policy(
+        'private-assessment-terms-and-conditions',
+        [PRIVACY, BOOKINGS],
+        'Terms and Conditions',
+        'The terms for adults having an ADHD or autism assessment with us, whether you pay privately or are referred by the NHS: fees, cancellations, outcomes and your rights.',
+        TERMS_AND_CONDITIONS
+      ),
+      updated: '2026-12-21',
+    },
     policy(
       'cancellation-rescheduling-and-refund-policy',
       [PRIVACY, BOOKINGS],

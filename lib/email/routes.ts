@@ -3,6 +3,9 @@ export const EMAIL_ROUTES = [
   { id: 'enquiry', label: 'Get in touch enquiries', defaultOn: true },
   { id: 'contact', label: 'Contact page messages', defaultOn: true },
   { id: 'feedback', label: 'Feedback, compliments and complaints', defaultOn: true },
+  { id: 'nhs-pathways', label: 'NHS referral pathway enquiries', defaultOn: true },
+  { id: 'nhs-booking', label: 'NHS appointment booking help', defaultOn: true },
+  { id: 'nhs-referral', label: 'NHS referral support enquiries', defaultOn: true },
   { id: 'newsletter', label: 'Newsletter sign-ups', defaultOn: false },
 ] as const;
 

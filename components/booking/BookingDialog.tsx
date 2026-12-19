@@ -63,6 +63,7 @@ function TermsStep({ title, src, terms }: { title: string; src: string; terms: B
   const [accepted, setAccepted] = useState(false);
   const [opened, setOpened] = useState(false);
   const checkboxId = useId();
+  const checkboxLabelId = useId();
 
   const continueToBooking = () => {
     if (!accepted) return;
@@ -98,19 +99,28 @@ function TermsStep({ title, src, terms }: { title: string; src: string; terms: B
             <RichText value={terms.body} breaks="none" className="text-base leading-relaxed [&_a]:font-semibold [&_a]:underline [&_h2]:mt-5 [&_h2]:text-lg [&_h2]:font-bold [&_h3]:mt-4 [&_h3]:font-bold [&_li]:ml-5 [&_li]:list-disc [&_p+p]:mt-3" />
           </div>
           <div className="border-t border-neutral-100 px-6 py-5 sm:px-8">
-            <label htmlFor={checkboxId} className="flex cursor-pointer items-start gap-3 text-base font-semibold text-brand-purple">
+            {/* Not a <label>: the wording is rich text with links, so pressing the words ticks the box unless a link was pressed. */}
+            <div className="flex items-start gap-3 text-base font-semibold text-brand-purple">
               <span className="relative mt-0.5 inline-flex size-6 shrink-0">
                 <input
                   id={checkboxId}
                   type="checkbox"
+                  aria-labelledby={checkboxLabelId}
                   checked={accepted}
                   onChange={(e) => setAccepted(e.target.checked)}
                   className="peer size-6 cursor-pointer appearance-none rounded-md border-2 border-brand-purple bg-white transition checked:border-brand-coral checked:bg-brand-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet focus-visible:ring-offset-2"
                 />
                 <Check aria-hidden="true" className="pointer-events-none absolute inset-0 m-auto size-4 text-white opacity-0 peer-checked:opacity-100" strokeWidth={3} />
               </span>
-              {terms.checkboxLabel}
-            </label>
+              <div
+                className="cursor-pointer leading-snug [&_a]:text-brand-coral"
+                onClick={(e) => {
+                  if (!(e.target as HTMLElement).closest('a')) setAccepted((v) => !v);
+                }}
+              >
+                <RichText id={checkboxLabelId} value={terms.checkboxLabel} breaks="none" />
+              </div>
+            </div>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <button
                 type="button"

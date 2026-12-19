@@ -5,6 +5,7 @@
  */
 import { ROUTES } from '@/constants';
 import type { StrokeTone } from './assessments';
+import { TERMS_AGREEMENT, TERMS_AT_A_GLANCE } from './policy-texts';
 
 /** The Semble embed code the site was given; replace it per card in the dashboard. */
 const SEMBLE_FORM =
@@ -62,23 +63,23 @@ export const DEFAULT_BOOKING: BookingContent = {
       bookingUrl: SEMBLE_FORM,
     },
     {
-      title: 'Private\neligibility call',
+      title: 'Private initial\nscreening call',
       body: 'Considering a private ADHD or autism assessment? Book a call to discuss which pathway may be right for you and ask any questions before getting started.',
-      cta: 'Book a private eligibility call',
+      cta: 'Book a private initial screening call',
       bookingUrl: SEMBLE_FORM,
     },
     {
-      title: 'NHS ADHD\neligibility call',
+      title: 'NHS ADHD initial\nscreening call',
       body: 'Book this call if you’ve been referred for an NHS ADHD assessment through your GP by secure email (Route 1) or through your Integrated Care Board’s Single Point of Access (Route 3).',
-      cta: 'Book an NHS ADHD eligibility call',
+      cta: 'Book an NHS ADHD initial screening call',
       bookingUrl: SEMBLE_FORM,
     },
   ],
   terms: {
     title: 'Terms and conditions',
-    // Placeholder until the final terms are supplied; edited in the dashboard.
-    body: `<p>Please read these terms and conditions before you book. By continuing, you agree to them for this booking.</p><p>The full terms will appear here soon. In the meantime, you can read our <a href="${ROUTES.terms}">private assessment terms and conditions</a>, or <a href="${ROUTES.contact}">contact us</a> if you have any questions before booking.</p>`,
-    checkboxLabel: 'I have read and accept the terms and conditions',
+    // A summary of the full terms (lib/content/policy-texts.ts); edited in the dashboard.
+    body: `<p>Please read our terms before you book. Here they are at a glance:</p>${TERMS_AT_A_GLANCE}<p>Please also read our full <a href="${ROUTES.terms}" target="_blank" rel="noopener noreferrer">Terms and Conditions</a> (opens in a new tab). If anything is unclear, please <a href="${ROUTES.contact}" target="_blank" rel="noopener noreferrer">ask us</a> before you book.</p><h3>By continuing, you confirm that:</h3>${TERMS_AGREEMENT}`,
+    checkboxLabel: `<p>I have read and agree to the <a href="${ROUTES.terms}" target="_blank" rel="noopener noreferrer">Terms and Conditions</a> and the <a href="${ROUTES.privacy}" target="_blank" rel="noopener noreferrer">Patient Privacy Notice</a>. I ask Nurova Minds to start my service within the 14-day cancellation period. I understand that if I cancel within 14 days, I will pay for any appointments that have already taken place (£100 for the initial screening call and £350 for each assessment appointment), and that I lose my right to cancel once my assessment is complete.</p>`,
     continueCta: 'Continue to booking',
     cancelCta: 'Cancel',
     openedTitle: 'Your booking has opened in a new tab',

@@ -38,7 +38,8 @@ import {
   type AssessmentPageContent,
   type AssessmentsOverviewContent,
 } from './assessments';
-import { assessmentHubSchema, assessmentPageSchema, assessmentsOverviewSchema, conditionPageSchema, faqPageSchema, rightToChooseSchema, supportSchema, supportServicePageSchema, professionalPageSchema, professionalsOverviewSchema, storiesSchema, policiesSchema, contactSchema, careersSchema, feedbackSchema, bookingSchema, resourcesSchema } from './assessment-schemas';
+import { assessmentHubSchema, assessmentPageSchema, assessmentsOverviewSchema, conditionPageSchema, faqPageSchema, rightToChooseSchema, supportSchema, supportServicePageSchema, professionalPageSchema, professionalsOverviewSchema, storiesSchema, policiesSchema, contactSchema, careersSchema, feedbackSchema, bookingSchema, resourcesSchema, nhsFormSchema } from './assessment-schemas';
+import { DEFAULT_NHS_BOOKING, DEFAULT_NHS_PATHWAYS, DEFAULT_NHS_REFERRAL, type NhsFormContent } from './nhs';
 import { DEFAULT_CAREERS, DEFAULT_CONTACT, DEFAULT_FEEDBACK, type CareersContent, type ContactContent, type FeedbackContent } from './contact';
 import { DEFAULT_BOOKING, type BookingContent } from './booking';
 import { DEFAULT_RESOURCES, type ResourcesContent } from './resources';
@@ -124,6 +125,9 @@ export interface SingleTypes {
   contact: ContactContent;
   careers: CareersContent;
   feedback: FeedbackContent;
+  'nhs-pathways': NhsFormContent;
+  'nhs-booking': NhsFormContent;
+  'nhs-referral': NhsFormContent;
   booking: BookingContent;
   resources: ResourcesContent;
 }
@@ -210,6 +214,9 @@ export const SINGLES: { [K in SingleKey]: SingleDef<SingleTypes[K]> } = {
   contact: { label: 'Contact', description: 'The two cards, the Chat to Us form and the closing call to action.', schema: contactSchema, defaults: DEFAULT_CONTACT, path: '/contact' },
   careers: { label: 'Contact › Careers', description: 'The hero, why join us and the vacancies.', schema: careersSchema, defaults: DEFAULT_CAREERS, path: '/careers' },
   feedback: { label: 'Contact › Feedback & complaints', description: 'The heading, text and form labels.', schema: feedbackSchema, defaults: DEFAULT_FEEDBACK, path: '/feedback-and-complaints' },
+  'nhs-pathways': { label: 'NHS › Local NHS referral pathways', description: 'The heading, text, form questions and thank-you message.', schema: nhsFormSchema(DEFAULT_NHS_PATHWAYS, 'NHS pathways'), defaults: DEFAULT_NHS_PATHWAYS, path: '/nhs/local-referral-pathways' },
+  'nhs-booking': { label: 'NHS › NHS appointment booking', description: 'The heading, text, form questions and thank-you message.', schema: nhsFormSchema(DEFAULT_NHS_BOOKING, 'NHS booking help'), defaults: DEFAULT_NHS_BOOKING, path: '/nhs/appointment-booking' },
+  'nhs-referral': { label: 'NHS › NHS referral support', description: 'The heading, text, form questions and thank-you message.', schema: nhsFormSchema(DEFAULT_NHS_REFERRAL, 'NHS referral support'), defaults: DEFAULT_NHS_REFERRAL, path: '/nhs/referral-support' },
   booking: { label: 'Book an Assessment', description: 'The booking cards and their Semble forms, the assessment cards and the closing call to action.', schema: bookingSchema, defaults: DEFAULT_BOOKING, path: '/book-an-assessment' },
 };
 

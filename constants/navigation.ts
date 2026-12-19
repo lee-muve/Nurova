@@ -26,7 +26,7 @@ export const ROUTES = {
   conditionExecutiveFunction: '/conditions/executive-function',
   support: '/support',
   rightToChoose: '/right-to-choose',
-  /** Where the Right to Choose "Check eligibility" buttons go until there's an eligibility form. */
+  /** Where the Right to Choose "Check eligibility" buttons go until there's an initial screening form. */
   checkEligibility: '/contact',
   professionals: '/for-professionals',
   professionalsSchools: '/for-professionals/schools',
@@ -47,6 +47,10 @@ export const ROUTES = {
   privacy: '/resources/policies-and-procedures/patient-privacy-notice',
   feedback: '/feedback-and-complaints',
   careers: '/careers',
+  /** The NHS help forms. */
+  nhsPathways: '/nhs/local-referral-pathways',
+  nhsBooking: '/nhs/appointment-booking',
+  nhsReferral: '/nhs/referral-support',
 } as const;
 
 export type PageId = 'home' | 'about' | 'assessments' | 'conditions' | 'support' | 'right-to-choose' | 'for-professionals' | 'resources' | 'contact';

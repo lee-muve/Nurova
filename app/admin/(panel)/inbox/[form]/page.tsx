@@ -36,6 +36,7 @@ export default async function FormInbox({ params, searchParams }: PageProps<'/ad
         id: schema.formSubmissions.id,
         name: schema.formSubmissions.name,
         email: schema.formSubmissions.email,
+        phone: schema.formSubmissions.phone,
         subject: schema.formSubmissions.subject,
         status: schema.formSubmissions.status,
         readAt: schema.formSubmissions.readAt,
@@ -99,7 +100,7 @@ export default async function FormInbox({ params, searchParams }: PageProps<'/ad
                   <span className="min-w-0 flex-1">
                     <span className={cn('block truncate', isUnread ? 'font-bold' : 'font-medium')}>{m.subject}</span>
                     <span className="block truncate text-xs text-neutral-500">
-                      {m.name} · {m.email}
+                      {m.name} · {m.email || m.phone}
                     </span>
                   </span>
                   {m.status !== 'open' && (

@@ -53,12 +53,14 @@ export default async function MessagePage({ params }: PageProps<'/admin/inbox/[f
           From {message.name} · {message.createdAt.toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short' })} · ref {message.reference}
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <a
-            href={`mailto:${message.email}?subject=${replySubject}`}
-            className="inline-flex items-center gap-1.5 rounded-full bg-brand-ink px-4 py-1.5 text-xs font-bold text-white hover:bg-brand-ink/90"
-          >
-            <Mail className="h-3.5 w-3.5" aria-hidden="true" /> Reply to {message.email}
-          </a>
+          {message.email && (
+            <a
+              href={`mailto:${message.email}?subject=${replySubject}`}
+              className="inline-flex items-center gap-1.5 rounded-full bg-brand-ink px-4 py-1.5 text-xs font-bold text-white hover:bg-brand-ink/90"
+            >
+              <Mail className="h-3.5 w-3.5" aria-hidden="true" /> Reply to {message.email}
+            </a>
+          )}
           {message.phone && (
             <a href={`tel:${message.phone.replace(/\s/g, '')}`} className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 px-4 py-1.5 text-xs font-bold hover:border-brand-ink">
               <Phone className="h-3.5 w-3.5" aria-hidden="true" /> {message.phone}

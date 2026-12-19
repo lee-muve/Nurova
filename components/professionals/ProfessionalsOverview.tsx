@@ -89,7 +89,7 @@ export function ProfessionalsOverview({ content }: { content: ProfessionalsOverv
         photoRises
         titleClassName="xl:u-text-90 xl:u-leading-95"
         bodyGap="xl:u-mt-33"
-        imageClassName="ml-auto h-80 sm:h-[26rem] xl:bottom-0 xl:right-0 xl:u-h-901"
+        imageClassName="ml-auto h-80 sm:h-[26rem] xl:bottom-0 xl:right-0 xl:u-h-890"
         swirlClassName="xl:u-left-701 xl:-u-top-32 xl:u-w-912"
       />
       <Services services={content.services} />

@@ -27,6 +27,7 @@ const GROUPS: { label: string; match: (path: string) => boolean }[] = [
   { label: 'Resources', match: (p) => p.startsWith('/resources') },
   { label: 'Contact', match: (p) => ['/contact', '/careers', '/feedback-and-complaints'].some((x) => p.startsWith(x)) },
   { label: 'Book an Assessment', match: (p) => p.startsWith('/book-an-assessment') },
+  { label: 'NHS referrals', match: (p) => p.startsWith('/nhs/') },
 ];
 
 /** “About › Meet the team” → “Meet the team”: the section is already the group's heading. */

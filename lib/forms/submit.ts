@@ -7,7 +7,8 @@ import { notifyNewsletter, notifySubmission } from '@/lib/email/notify';
 import { db, hasDatabase, schema } from '@/lib/db';
 import { getSingle } from '@/lib/content/queries';
 import type { FormKind, SubmissionSection } from '@/lib/db/schema';
-import { ENQUIRER_TYPES, FEEDBACK_ROLES, FEEDBACK_TYPES, HELP_TOPICS, INBOXES, isNewsletterSource, type BotMeta, type HelpTopic, type SubmitResult } from './shared';
+import { nhsFieldKeys } from '@/lib/content/nhs';
+import { ENQUIRER_TYPES, FEEDBACK_ROLES, FEEDBACK_TYPES, HELP_TOPICS, INBOXES, NHS_FIELDS, NHS_FORMS, isNewsletterSource, nhsFieldRequired, type BotMeta, type HelpTopic, type NhsForm, type SubmitResult } from './shared';
 
 /*
  * Server side of every website form. Input comes from the browser, so it's
@@ -196,6 +197,65 @@ export async function submitFeedback(data: unknown, meta: unknown): Promise<Subm
       answers: sections(
         { title: 'Contact details', fields: [['Full name', name], ['Email', email], ['Phone', phone], ['I am a', role]] },
         { title: type || 'Feedback', fields: [['Message', message]] }
+      ),
+    }
+  );
+}
+
+/** The first email address and phone number in free text such as “email me at a@b.com or call 07700 900123”. */
+function contactDetails(text: string) {
+  const email = text.match(/[^\s@,;:<>()]+@[^\s@,;:<>()]+\.[^\s@,;:<>().]+/)?.[0].toLowerCase() ?? '';
+  const phone = text.match(/\+?\d[\d\s().-]{7,}\d/)?.[0].trim() ?? '';
+  return { email: EMAIL.test(email) ? email : '', phone };
+}
+
+/**
+ * The three NHS help forms. Each asks the questions listed for it in
+ * lib/content/nhs.ts; which are required can depend on who the form is for.
+ * Labels come from the dashboard so the Inbox shows the questions as asked.
+ */
+export async function submitNhs(formInput: unknown, data: unknown, meta: unknown): Promise<SubmitResult> {
+  const form = NHS_FORMS.find((f) => f === formInput);
+  if (!form) return { ok: false, error: 'Sorry, something went wrong. Please refresh the page and try again.' };
+  const d = obj(data);
+  const keys = nhsFieldKeys(form);
+  const { fields: labels } = await getSingle(form as NhsForm);
+
+  // Each answer as readable text: choices become their label, anything unknown is dropped.
+  const answers = Object.fromEntries(
+    keys.map((key) => {
+      const def = NHS_FIELDS[key];
+      const value = str(d[key], def.max);
+      if (def.kind !== 'choice') return [key, value];
+      const options: Record<string, string> = def.options;
+      return [key, Object.hasOwn(options, value) ? options[value] : ''];
+    })
+  ) as Record<(typeof keys)[number], string>;
+  const forWhom = keys.includes('forWhom') ? str(d.forWhom, 40) : '';
+  const label = (key: (typeof keys)[number]) => labels[key]?.label.replace(/\?$/, '') || key;
+  const { email, phone } = contactDetails(answers.contact ?? '');
+
+  const missing = keys.find((key) => nhsFieldRequired(key, forWhom) && !answers[key]);
+  const problem =
+    (missing ? `Please answer “${label(missing)}”.` : null) ??
+    (keys.includes('contact') && !email && !phone ? 'Please give an email address or phone number we can safely contact you on.' : null);
+
+  const name = answers.name ?? '';
+  const helpWith = answers.helpWith ?? '';
+  return save(
+    form,
+    meta,
+    problem ?? {
+      name,
+      email,
+      phone,
+      subject: `${helpWith || INBOXES[form].label}${answers.forWhom ? ` · ${answers.forWhom}` : ''}`.slice(0, 200),
+      answers: sections(
+        { title: 'Contact details', fields: (['name', 'contact', 'relationship', 'organisation', 'communication'] as const).filter((k) => keys.includes(k)).map((k) => [label(k), answers[k]]) },
+        {
+          title: 'Enquiry',
+          fields: keys.filter((k) => !['name', 'contact', 'relationship', 'organisation', 'communication'].includes(k)).map((k) => [label(k), answers[k]]),
+        }
       ),
     }
   );

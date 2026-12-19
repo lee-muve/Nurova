@@ -2,7 +2,8 @@
 import { CALLOUT_TONES, FAQ_TONES, STEP_TONES, STROKE_TONES } from './assessments';
 import { CONDITION_CARD_TONES, CONDITION_HERO_TONES } from './conditions';
 import { PROFESSIONAL_CARD_TONES, PROFESSIONAL_HERO_TONES } from './professionals';
-import { embed, file, list, object, optional, photo, richtext, select, text, textarea, type Field } from './fields';
+import { bool, embed, file, list, object, optional, photo, richtext, select, text, textarea, type Field } from './fields';
+import type { NhsFormContent } from './nhs';
 
 const heading = (label = 'Heading') => textarea(label, { rows: 2, help: 'A line break starts a new line on larger screens.' });
 const body = (label = 'Text') => richtext(label);
@@ -484,7 +485,7 @@ export const bookingSchema: Field = object({
     {
       title: text('Heading'),
       body: richtext('Terms and conditions', { long: true, help: 'Shown every time someone presses a booking card. They must tick the box below before the booking form opens.' }),
-      checkboxLabel: text('Tick box label'),
+      checkboxLabel: richtext('Tick box wording', { help: 'Shown next to the tick box. Pressing the words ticks the box; links in it open in a new tab. “Continue to booking” stays locked until it’s ticked.' }),
       continueCta: text('“Continue to booking” button label'),
       cancelCta: text('“Cancel” button label'),
       openedTitle: text('Heading once the booking has opened'),
@@ -635,3 +636,40 @@ export const feedbackSchema: Field = object({
     'Messages arrive in Inbox → Feedback.'
   ),
 });
+
+// ── NHS forms ──────────────────────────────────────────────────────────────
+
+/** One NHS help form; the questions listed are the ones `defaults` asks. */
+export const nhsFormSchema = (defaults: NhsFormContent, inbox: string): Field =>
+  object({
+    label: text('Label', { help: 'The small label above the card.' }),
+    title: text('Heading'),
+    body: body(),
+    manageCta: text('“Manage your NHS referral” button label', { help: 'Leave empty to hide the button.' }),
+    manageHref: text('“Manage your NHS referral” link', { placeholder: 'https://…', help: 'Opens in a new tab.' }),
+    fields: object(
+      Object.fromEntries(
+        Object.entries(defaults.fields).map(([key, f]) => [
+          key,
+          object({ label: text('Question'), placeholder: text('Placeholder', { help: 'The grey hint inside the empty box, e.g. “*Required” or “Optional”.' }) }, f.label),
+        ])
+      ),
+      'Questions',
+      'The questions are fixed, so answers always arrive in the same order. You can change how each one is worded.'
+    ),
+    notNeededPlaceholder: text('Placeholder when a question doesn’t apply', {
+      help: 'Shown instead, e.g. in “Your organisation and role” when someone is filling in the form for themselves.',
+    }),
+    submit: text('Button label'),
+    sent: object(
+      {
+        title: text('Heading'),
+        body: textarea('Text', { rows: 3, help: '{reference} is replaced with the enquiry’s reference number.' }),
+        homeCta: text('Button label'),
+        homeHref: text('Button link'),
+        showManage: bool('Also show the “Manage your NHS referral” button'),
+      },
+      'Thank-you message',
+      `Shown in place of the form once it’s sent. Enquiries arrive in Inbox → ${inbox}.`
+    ),
+  });

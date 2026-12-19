@@ -16,8 +16,10 @@ export interface BookingOption {
   body: string;
   /** The link at the bottom of the card, e.g. “Book an initial consultation”. */
   cta: string;
-  /** The booking form shown in the pop-up: Semble’s embed code, or just its link (see lib/content/embed.ts). */
+  /** The booking form, opened in a new tab after the terms pop-up: Semble’s embed code, or just its link (see lib/content/embed.ts). */
   bookingUrl: string;
+  /** Where the card goes when it has no booking form, e.g. one of the NHS help forms. */
+  href: string;
 }
 
 export interface BookingContent {
@@ -44,7 +46,8 @@ export interface BookingContent {
   };
   help: { title: string; body: string; primaryCta: string; primaryHref: string; secondaryCta: string; secondaryHref: string };
   /** The violet cards. */
-  assessments: { cta: string; items: { title: string; body: string; href: string }[] };
+  /** `soonLabel` replaces the link on cards whose link is empty. */
+  assessments: { cta: string; soonLabel: string; items: { title: string; body: string; href: string }[] };
   tagline: string;
   closing: { title: string; body: string; primaryCta: string; primaryHref: string; secondaryCta: string; secondaryHref: string; strokeLeft: StrokeTone; strokeRight: StrokeTone };
 }
@@ -57,22 +60,39 @@ export const DEFAULT_BOOKING: BookingContent = {
   },
   options: [
     {
-      title: 'Initial\nconsultation',
-      body: 'Ready to get started? Book your first appointment with Nurova Minds. We’ll talk through what brought you to us and explain the next steps in the assessment process.',
-      cta: 'Book an initial consultation',
-      bookingUrl: SEMBLE_FORM,
-    },
-    {
       title: 'Private initial\nscreening call',
       body: 'Considering a private ADHD or autism assessment? Book a call to discuss which pathway may be right for you and ask any questions before getting started.',
       cta: 'Book a private initial screening call',
       bookingUrl: SEMBLE_FORM,
+      href: '',
+    },
+    {
+      title: 'NHS referral\nsupport',
+      body: 'Already referred to Nurova Minds by your GP or healthcare professional? Get help checking the progress of your referral, understanding the next steps or responding to a request from our team.',
+      cta: 'Get help with your NHS referral',
+      bookingUrl: '',
+      href: ROUTES.nhsReferral,
+    },
+    {
+      title: 'NHS\nappointment\nbooking',
+      body: 'Need help booking or managing your NHS appointment? Our team can help you understand your booking options, access an existing appointment or request accessibility adjustments.',
+      cta: 'Get NHS booking support',
+      bookingUrl: '',
+      href: ROUTES.nhsBooking,
     },
     {
       title: 'NHS ADHD initial\nscreening call',
       body: 'Book this call if you’ve been referred for an NHS ADHD assessment through your GP by secure email (Route 1) or through your Integrated Care Board’s Single Point of Access (Route 3).',
       cta: 'Book an NHS ADHD initial screening call',
       bookingUrl: SEMBLE_FORM,
+      href: '',
+    },
+    {
+      title: 'Initial\nconsultation',
+      body: 'Ready to get started? Book your first appointment with Nurova Minds. We’ll talk through what brought you to us and explain the next steps in the assessment process.',
+      cta: 'Book an initial consultation',
+      bookingUrl: SEMBLE_FORM,
+      href: '',
     },
   ],
   terms: {
@@ -97,6 +117,7 @@ export const DEFAULT_BOOKING: BookingContent = {
   },
   assessments: {
     cta: 'Learn More',
+    soonLabel: 'Service Coming Soon',
     items: [
       {
         title: 'Adult ADHD\nAssessments',
@@ -111,7 +132,7 @@ export const DEFAULT_BOOKING: BookingContent = {
       {
         title: 'Hybrid ADHD\nand Autism\nAssessment',
         body: 'Explore ADHD and autism together in one assessment, with an integrated report and practical recommendations. Available for adults and children.',
-        href: ROUTES.combinedAssessment,
+        href: '',
       },
     ],
   },

@@ -25,15 +25,18 @@ const oneLine = (text: string) => text.replace(/\s*\n\s*/g, ' ');
 const card = cn(
   swipeCardSize,
   'group relative flex min-h-[24rem] flex-col rounded-[1.75rem] p-7 text-white transition duration-300 ease-out hover:-translate-y-1.5',
-  'xl:u-w-472 xl:u-rounded-30 xl:u-px-46 xl:u-pb-35'
+  'xl:u-w-472 xl:u-rounded-30 xl:u-px-46 xl:u-pb-39'
 );
 const cardTitle = 'text-[clamp(1.6rem,8vw,2rem)] font-bold leading-[1.05] break-words xl:u-text-50 xl:u-leading-50';
 const cardBody = 'mt-3 text-base leading-snug xl:u-mt-19 xl:u-text-25 xl:u-leading-35';
 /** The link at the bottom right; its `after` covers the card, so the whole card is pressable. */
-const cardLink = cn(
-  'mt-auto inline-flex items-center gap-4 self-end pt-8 text-sm font-semibold xl:u-gap-18 xl:u-pt-30 xl:u-text-20',
+const cardLinkBase = cn(
+  'mt-auto inline-flex items-center gap-4 self-end pt-8 text-sm font-semibold xl:u-pt-30 xl:u-text-20',
   'after:absolute after:inset-0 after:rounded-[inherit] focus-visible:outline-none focus-visible:after:ring-4 focus-visible:after:ring-brand-purple'
 );
+const cardLink = cn(cardLinkBase, 'xl:u-gap-18');
+/** The booking cards’ links sit closer to their arrow, so the longer labels fit on one line as in the design. */
+const bookingLink = cn(cardLinkBase, 'text-right xl:u-gap-14');
 const arrow = 'w-12 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1.5 xl:u-w-54';
 
 /**
@@ -69,20 +72,20 @@ function Hero({ label, hero }: Pick<BookingContent, 'label' | 'hero'>) {
 /** The coral cards; each opens the terms, then its Semble booking form in a new tab. */
 function Options({ options, terms }: Pick<BookingContent, 'options' | 'terms'>) {
   return (
-    <section aria-label="Booking options" className="relative z-10 -mt-20 sm:-mt-28 xl:-u-mt-188">
-      <SwipeRow label="Booking options" labels={options.map((o) => oneLine(o.title))}>
+    <section aria-label="Booking options" className="relative z-10 -mt-20 sm:-mt-28 xl:-u-mt-183">
+      <SwipeRow label="Booking options" labels={options.map((o) => oneLine(o.title))} desktopCarousel xlWidth="xl:u-w-1518" xlGap="xl:u-gap-51" dotsGap="xl:u-mt-37">
         {options.map((option, i) => (
           <motion.article
             key={i}
             custom={i}
             variants={swipeCardVariants}
-            className={cn(card, 'bg-brand-coral hover:shadow-[0_18px_40px_rgba(247,86,88,0.35)] xl:u-h-586 xl:u-pt-58')}
+            className={cn(card, 'bg-brand-coral hover:shadow-[0_18px_40px_rgba(247,86,88,0.35)] xl:u-h-581 xl:u-pt-53')}
           >
             <h2 className={cardTitle}>
               <MultiLine text={option.title} always />
             </h2>
             <RichText value={option.body} breaks="none" className={cardBody} />
-            <BookingDialog title={oneLine(option.title)} source={option.bookingUrl} terms={terms} fallbackHref={ROUTES.contact} className={cn(cardLink, 'text-right')}>
+            <BookingDialog title={oneLine(option.title)} source={option.bookingUrl} terms={terms} fallbackHref={option.href || ROUTES.contact} className={bookingLink}>
               {option.cta}
               <LongArrow className={arrow} />
             </BookingDialog>
@@ -95,7 +98,7 @@ function Options({ options, terms }: Pick<BookingContent, 'options' | 'terms'>) 
 
 function Help({ help }: { help: BookingContent['help'] }) {
   return (
-    <section aria-labelledby="booking-help-heading" className="mt-16 px-5 text-center text-brand-purple sm:mt-20 sm:px-8 xl:u-mt-95">
+    <section aria-labelledby="booking-help-heading" className="mt-16 px-5 text-center text-brand-purple sm:mt-20 sm:px-8 xl:u-mt-103">
       <Stagger stagger={0.14}>
         <StaggerItem>
           <h2 id="booking-help-heading" className={sectionHeading}>
@@ -138,11 +141,15 @@ function Assessments({ assessments, tagline }: Pick<BookingContent, 'assessments
               <MultiLine text={item.title} always />
             </h2>
             <RichText value={item.body} breaks="none" className={cardBody} />
-            <Link href={item.href} className={cardLink}>
-              {assessments.cta}
-              <span className="sr-only"> about {oneLine(item.title)}</span>
-              <LongArrow className={arrow} />
-            </Link>
+            {item.href ? (
+              <Link href={item.href} className={cardLink}>
+                {assessments.cta}
+                <span className="sr-only"> about {oneLine(item.title)}</span>
+                <LongArrow className={arrow} />
+              </Link>
+            ) : (
+              <p className="mt-auto self-end pt-8 text-sm font-semibold xl:u-pt-30 xl:u-text-20">{assessments.soonLabel}</p>
+            )}
           </motion.article>
         ))}
       </SwipeRow>

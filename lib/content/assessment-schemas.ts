@@ -476,10 +476,11 @@ export const bookingSchema: Field = object({
       cta: text('Link label', { placeholder: 'Book an initial consultation' }),
       bookingUrl: embed(
         'Booking form (Semble iframe code)',
-        'In Semble, copy this booking’s embed code (it starts with “<iframe”) and paste all of it here. When someone presses the card and accepts the terms and conditions, the form opens in a new tab.'
+        'In Semble, copy this booking’s embed code (it starts with “<iframe”) and paste all of it here. When someone presses the card and accepts the terms and conditions, the form opens in a new tab. Leave it empty to use the link below instead.'
       ),
+      href: text('Or link to a page', { placeholder: '/nhs/referral-support', help: 'Used only when there’s no booking form, e.g. for the NHS help forms. Leave both empty to send people to the Contact page.' }),
     }, 'Booking card'),
-    { itemTitle: 'title', min: 1, help: 'The coral cards over the bottom of the hero, three to a row.' }
+    { itemTitle: 'title', min: 1, help: 'The coral cards over the bottom of the hero. Three show at a time; the rest are reached with the dots or by swiping.' }
   ),
   terms: object(
     {
@@ -510,7 +511,12 @@ export const bookingSchema: Field = object({
   assessments: object(
     {
       cta: text('“Learn More” link label'),
-      items: list('Cards', cardSchema, { itemTitle: 'title', min: 1, help: 'Three show at a time; the rest are reached with the dots or by swiping.' }),
+      soonLabel: text('Label for cards without a link', { help: 'Shown instead of “Learn More” on a card whose link is empty, e.g. “Service Coming Soon”.' }),
+      items: list(
+        'Cards',
+        object({ title: heading('Title'), body: body(), href: text('“Learn More” link', { placeholder: '/assessments/adults/adhd', help: 'Leave empty for a service that isn’t available yet.' }) }),
+        { itemTitle: 'title', min: 1, help: 'Three show at a time; the rest are reached with the dots or by swiping.' }
+      ),
     },
     'Assessment cards (violet)'
   ),

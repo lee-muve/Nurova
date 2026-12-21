@@ -87,6 +87,8 @@ export interface AssessmentCard {
   body: string;
   /** Where "Learn More" goes. */
   href: string;
+  /** The link's words; empty shows "Learn More". */
+  linkLabel?: string;
 }
 
 export interface HomeContent {

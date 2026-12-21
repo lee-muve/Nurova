@@ -49,7 +49,7 @@ function Card({ card, isClone, tone }: { card: AssessmentCard; isClone: boolean;
           'after:absolute after:inset-0 after:rounded-[inherit] focus-visible:outline-none focus-visible:after:ring-4 focus-visible:after:ring-brand-violet'
         )}
       >
-        Learn More<span className="sr-only"> about {title}</span>
+        {card.linkLabel || 'Learn More'}<span className="sr-only"> about {title}</span>
         <LongArrow className="w-12 transition-transform duration-300 ease-out group-hover:translate-x-1.5 xl:u-w-54" />
       </Link>
     </article>

@@ -60,7 +60,7 @@ function Services({ services }: { services: ProfessionalsOverviewContent['servic
                 'after:absolute after:inset-0 after:rounded-[inherit] focus-visible:outline-none focus-visible:after:ring-4 focus-visible:after:ring-brand-violet'
               )}
             >
-              {services.cta}
+              {item.linkLabel || services.cta}
               <span className="sr-only"> about {item.title.replace(/\s*\n\s*/g, ' ')}</span>
               <LongArrow className="w-12 transition-transform duration-300 ease-out group-hover:translate-x-1.5 xl:u-w-54" />
             </Link>

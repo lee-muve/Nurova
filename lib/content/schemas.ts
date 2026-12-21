@@ -3,7 +3,7 @@
  * type (lib/content/pages.ts) and is used both to build the dashboard form and
  * to validate saves.
  */
-import { list, object, optional, photo, richtext, text, textarea, type Field } from './fields';
+import { bool, list, object, optional, photo, richtext, text, textarea, type Field } from './fields';
 
 const heading = (label = 'Heading') => textarea(label, { rows: 2, help: 'A line break starts a new line on larger screens.' });
 const body = (label = 'Text') => richtext(label);
@@ -31,13 +31,18 @@ export const settingsSchema: Field = object({
   footerCredit: text('Footer credit line', { help: 'Shown after “© year site name”.' }),
   comingSoon: object(
     {
+      enabled: bool(
+        'Show the coming-soon page instead of the website',
+        'While this is ticked, visitors to the home page see only the coming-soon page. Untick it and save to launch the full website; tick it again to go back.'
+      ),
       title: text('Heading'),
       intro: richtext('Introduction'),
       ctaLabel: text('Button label', { help: 'The button that scrolls down to the form.' }),
       formHeading: text('Form heading'),
       submitLabel: text('Send button label'),
     },
-    'Coming-soon page'
+    'Coming-soon page',
+    'The holding page shown before the website launches.'
   ),
   enquirySent: object(
     {

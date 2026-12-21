@@ -1,7 +1,8 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { Suspense, useEffect, useId, useState } from 'react';
 import Link from 'next/link';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Check, ExternalLink } from 'lucide-react';
 import { RichText } from '@/components/common/RichText';
 import { buttonClass } from '@/components/ui/button';
@@ -17,12 +18,17 @@ import { cn } from '@/lib/utils';
  * booking) in a new tab. The terms have to be accepted for every booking: the
  * tick is cleared each time the pop-up opens. Without a usable form address
  * the card is a plain link instead.
+ *
+ * `/book-an-assessment?book=<slug>` (used by the menu's dropdown) opens the
+ * card with that `slug` straight away; closing it clears the address again,
+ * so the same menu link works a second time.
  */
 export function BookingDialog({
   title,
   source,
   terms,
   fallbackHref,
+  slug,
   className,
   children,
 }: {
@@ -33,9 +39,12 @@ export function BookingDialog({
   terms: BookingContent['terms'];
   /** Where the link goes when there's no booking form. */
   fallbackHref: string;
+  /** Opens this card when the address has `?book=` set to it, e.g. “initial-consultation”. */
+  slug?: string;
   className?: string;
   children: React.ReactNode;
 }) {
+  const [open, setOpen] = useState(false);
   const src = embedSource(source);
   if (!src) {
     return (
@@ -46,7 +55,13 @@ export function BookingDialog({
   }
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
+      {slug && (
+        // Reading the address needs a Suspense boundary so the page can still be prerendered.
+        <Suspense fallback={null}>
+          <OpenFromAddress slug={slug} open={open} onOpen={() => setOpen(true)} />
+        </Suspense>
+      )}
       <DialogTrigger className={cn(className, 'cursor-pointer')}>{children}</DialogTrigger>
       <DialogContent
         className="flex max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-2xl flex-col gap-0 overflow-hidden border-0 p-0 xl:u-max-w-900 xl:u-rounded-30 [&>button:last-child]:text-white [&>button:last-child]:hover:bg-white/15 [&>button:last-child]:hover:text-white"
@@ -57,6 +72,27 @@ export function BookingDialog({
       </DialogContent>
     </Dialog>
   );
+}
+
+/** Opens the pop-up when `?book=` names this card, and clears it from the address once closed. */
+function OpenFromAddress({ slug, open, onOpen }: { slug: string; open: boolean; onOpen: () => void }) {
+  const params = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const requested = params.get('book') === slug;
+
+  useEffect(() => {
+    if (requested && !open) onOpen();
+    // Only react to the address changing, not to the pop-up being closed.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [requested]);
+
+  useEffect(() => {
+    if (!open && requested) router.replace(pathname, { scroll: false });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  return null;
 }
 
 function TermsStep({ title, src, terms }: { title: string; src: string; terms: BookingContent['terms'] }) {

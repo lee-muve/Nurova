@@ -16,6 +16,7 @@ import { container, gradient, sectionHeading } from '@/components/home/homeStyle
 import { ButtonLink } from '@/components/ui/button';
 import { ROUTES } from '@/constants';
 import type { BookingContent } from '@/lib/content/booking';
+import { slugify } from '@/lib/slug';
 import { cn } from '@/lib/utils';
 import { BookingDialog } from './BookingDialog';
 
@@ -85,7 +86,7 @@ function Options({ options, terms }: Pick<BookingContent, 'options' | 'terms'>) 
               <MultiLine text={option.title} always />
             </h2>
             <RichText value={option.body} breaks="none" className={cardBody} />
-            <BookingDialog title={oneLine(option.title)} source={option.bookingUrl} terms={terms} fallbackHref={option.href || ROUTES.contact} className={bookingLink}>
+            <BookingDialog title={oneLine(option.title)} source={option.bookingUrl} terms={terms} fallbackHref={option.href || ROUTES.contact} slug={slugify(oneLine(option.title))} className={bookingLink}>
               {option.cta}
               <LongArrow className={arrow} />
             </BookingDialog>

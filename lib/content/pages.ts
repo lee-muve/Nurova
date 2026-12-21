@@ -31,6 +31,8 @@ export interface SettingsContent {
   /** After "© <year> <site name>" in the footer. */
   footerCredit: string;
   comingSoon: {
+    /** While on, the home page sends visitors to the coming-soon page. Switch off to launch the full site. */
+    enabled: boolean;
     title: string;
     intro: string;
     /** The button that scrolls down to the form. */
@@ -61,6 +63,7 @@ export const DEFAULT_SETTINGS: SettingsContent = {
   socials: { linkedin: '', instagram: '', facebook: '' },
   footerCredit: 'All Rights Reserved. Site by Marva Group.',
   comingSoon: {
+    enabled: true,
     title: 'We’re Launching Very Soon.',
     intro:
       'If you’re exploring an ADHD or autism assessment for yourself or someone you support, or you’d like to discuss professional referral pathways, we’d love to hear from you.',

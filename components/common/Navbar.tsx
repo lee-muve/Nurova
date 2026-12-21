@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { Logo } from '@/components/common/Logo';
@@ -19,7 +18,7 @@ import { cn } from '@/lib/utils';
  */
 export function Navbar({ currentPage, siteName }: { currentPage: PageId | null; siteName: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const onBookingPage = usePathname()?.startsWith(BOOK_LINK.href) ?? false;
+  const onBookingPage = currentPage === 'book';
   // True once the full-size header has scrolled out of view.
   const [stuck, setStuck] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);

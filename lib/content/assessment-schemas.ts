@@ -12,7 +12,22 @@ const twoButtons = (first: string, second: string) => ({ primaryCta: text(`${fir
 
 const cardSchema = object({ title: heading('Title'), body: body(), href: text('“Learn More” link', { placeholder: '/assessments/adults/adhd' }) });
 
+/** “Service Coming Soon”, at the top of each service page’s editor. */
+const comingSoonSchema: Field = object(
+  {
+    enabled: bool('Show “Service Coming Soon” instead of this page', 'While this is ticked, visitors see only the card below, not the rest of the page. Untick it when the service is available.'),
+    label: text('Label', { help: 'The coral label above the card, usually the service’s name.' }),
+    title: text('Heading'),
+    body: body(),
+    cta: text('Button label', { help: 'Leave empty to hide the button.' }),
+    href: text('Button link', { placeholder: '/contact' }),
+  },
+  'Service Coming Soon',
+  'Switch this on while the service isn’t available yet. The page’s other sections stay saved for when you switch it off.'
+);
+
 export const assessmentPageSchema: Field = object({
+  comingSoon: comingSoonSchema,
   label: text('Label', { help: 'The coral label above the hero.' }),
   hero: object(
     {
@@ -250,6 +265,7 @@ export const supportSchema: Field = object({
 // ── Support service pages ──────────────────────────────────────────────────
 
 export const supportServicePageSchema: Field = object({
+  comingSoon: comingSoonSchema,
   label: text('Label', { help: 'The coral label above the hero.' }),
   hero: object(
     {
@@ -547,7 +563,7 @@ export const contactSchema: Field = object({
       primaryCta: text('Main button label'),
       primaryHref: text('Main button link', { placeholder: '/for-professionals' }),
       secondaryCta: text('Second button label'),
-      secondaryHref: text('Second button link', { placeholder: '/referrer-portal' }),
+      secondaryHref: text('Second button link', { placeholder: '/book-an-assessment' }),
     },
     'White card'
   ),

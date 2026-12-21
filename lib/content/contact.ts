@@ -3,6 +3,7 @@
  * (/feedback-and-complaints). Defaults are the copy from the designs. The
  * phone number, office and social links come from Site settings.
  */
+import { ROUTES } from '@/constants';
 import type { StrokeTone } from './assessments';
 
 // ── Contact ────────────────────────────────────────────────────────────────
@@ -37,7 +38,7 @@ export const DEFAULT_CONTACT: ContactContent = {
     primaryCta: 'For Professionals',
     primaryHref: '/for-professionals',
     secondaryCta: 'Referral Portal',
-    secondaryHref: '/referrer-portal',
+    secondaryHref: ROUTES.referrerPortal,
   },
   details: { title: 'Get in Touch', phoneLabel: 'Phone', emailLabel: 'Email', email: 'hello@nurova.co.uk', officeLabel: 'Head Office' },
   form: {

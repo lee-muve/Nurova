@@ -17,6 +17,8 @@ export interface SupportService {
   points: string[];
   /** The “Learn More” link. */
   href: string;
+  /** The link's words on this card; empty uses `services.cta`. */
+  linkLabel?: string;
   /** Fills the right of the card. */
   image: Photo | null;
 }

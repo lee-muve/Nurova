@@ -72,7 +72,7 @@ export const homeSchema: Field = object({
   quote: object({ text: heading('Quote'), body: body(), cta: text('Button label') }, 'Quote'),
   assessments: list(
     'Assessment cards',
-    object({ title: heading('Title'), body: body(), href: text('“Learn More” link', { placeholder: '/assessments/adhd' }) }),
+    object({ title: heading('Title'), body: body(), href: text('Link', { placeholder: '/assessments/adhd' }), linkLabel: text('Link text', { placeholder: 'Learn More', help: 'The words on this card’s link. Leave empty for “Learn More”.' }) }),
     { itemTitle: 'title', min: 1, help: 'The carousel under the quote.' }
   ),
   whyChoose: object({ title: heading(), body: body(), cta: text('Button label') }, 'Why families and individuals choose us'),

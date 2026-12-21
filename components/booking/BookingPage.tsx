@@ -144,7 +144,7 @@ function Assessments({ assessments, tagline }: Pick<BookingContent, 'assessments
             <RichText value={item.body} breaks="none" className={cardBody} />
             {item.href ? (
               <Link href={item.href} className={cardLink}>
-                {assessments.cta}
+                {item.linkLabel || assessments.cta}
                 <span className="sr-only"> about {oneLine(item.title)}</span>
                 <LongArrow className={arrow} />
               </Link>

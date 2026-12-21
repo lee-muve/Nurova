@@ -149,6 +149,8 @@ function check(field: Field, value: unknown, path: string, issues: string[], opt
     case 'textarea':
     case 'imageUrl':
     case 'file':
+      // Missing: a field added after this content was saved (the editor shows it empty).
+      if (value === undefined) return '';
       if (typeof value !== 'string') {
         issues.push(`${at} must be text.`);
         return '';

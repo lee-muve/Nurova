@@ -10,7 +10,7 @@ const body = (label = 'Text') => richtext(label);
 const lines = (label = 'Text') => richtext(label, { help: 'Press Shift + Enter for a new line; it applies on larger screens.' });
 const twoButtons = (first: string, second: string) => ({ primaryCta: text(`${first} button label`), secondaryCta: text(`${second} button label`) });
 
-const cardSchema = object({ title: heading('Title'), body: body(), href: text('“Learn More” link', { placeholder: '/assessments/adults/adhd' }) });
+const cardSchema = object({ title: heading('Title'), body: body(), href: text('Link', { placeholder: '/assessments/adults/adhd' }), linkLabel: text('Link text', { placeholder: 'Learn More', help: 'The words on this card’s link. Leave empty for “Learn More”.' }) });
 
 /** “Service Coming Soon”, at the top of each service page’s editor. */
 const comingSoonSchema: Field = object(
@@ -233,7 +233,7 @@ export const supportSchema: Field = object({
   intro: object({ title: heading(), body: lines(), cta: text('“Our Approach” button label') }, 'Different minds. Different needs.'),
   services: object(
     {
-      cta: text('“Learn More” link label'),
+      cta: text('Link label', { help: 'The words on every card’s link (e.g. “Learn More”), unless a card has its own link text.' }),
       items: list(
         'Services',
         object({
@@ -242,7 +242,8 @@ export const supportSchema: Field = object({
           subtitle: text('Line under the title'),
           body: body(),
           points: list('Points', text('Point'), { help: 'Shown as bullet points.' }),
-          href: text('“Learn More” link', { placeholder: '/support/adhd-coaching' }),
+          href: text('Link', { placeholder: '/support/adhd-coaching' }),
+          linkLabel: text('Link text', { help: 'The words on this card’s link. Leave empty to use the link label above.' }),
           image: optional('Photo', photo('Photo'), 'Fills the right of the card.'),
         }),
         { itemTitle: 'tab', min: 1, help: 'One card at a time; the buttons and dots switch between them.' }
@@ -345,8 +346,8 @@ export const professionalsOverviewSchema: Field = object({
     {
       title: text('Heading'),
       body: lines(),
-      cta: text('“Learn More” link label'),
-      items: list('Cards', object({ title: heading('Title'), body: body(), href: text('“Learn More” link', { placeholder: '/for-professionals/schools' }) }), {
+      cta: text('Link label', { help: 'The words on every card’s link (e.g. “Learn More”), unless a card has its own link text.' }),
+      items: list('Cards', object({ title: heading('Title'), body: body(), href: text('Link', { placeholder: '/for-professionals/schools' }), linkLabel: text('Link text', { help: 'The words on this card’s link. Leave empty to use the link label above.' }) }), {
         itemTitle: 'title',
         min: 1,
         help: 'Three show at a time; the rest are reached with the dots or by swiping.',
@@ -526,11 +527,11 @@ export const bookingSchema: Field = object({
   ),
   assessments: object(
     {
-      cta: text('“Learn More” link label'),
-      soonLabel: text('Label for cards without a link', { help: 'Shown instead of “Learn More” on a card whose link is empty, e.g. “Service Coming Soon”.' }),
+      cta: text('Link label', { help: 'The words on every card’s link (e.g. “Learn More”), unless a card has its own link text.' }),
+      soonLabel: text('Label for cards without a link', { help: 'Shown instead of the link on a card whose link is empty, e.g. “Service Coming Soon”.' }),
       items: list(
         'Cards',
-        object({ title: heading('Title'), body: body(), href: text('“Learn More” link', { placeholder: '/assessments/adults/adhd', help: 'Leave empty for a service that isn’t available yet.' }) }),
+        object({ title: heading('Title'), body: body(), href: text('Link', { placeholder: '/assessments/adults/adhd', help: 'Leave empty for a service that isn’t available yet.' }), linkLabel: text('Link text', { help: 'The words on this card’s link. Leave empty to use the link label above.' }) }),
         { itemTitle: 'title', min: 1, help: 'Three show at a time; the rest are reached with the dots or by swiping.' }
       ),
     },

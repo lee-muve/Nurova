@@ -176,7 +176,7 @@ export function ServicesCarousel({
         */}
         <div id={`${id}-track`} ref={trackRef} className="no-scrollbar relative flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain xl:u-gap-40">
           {items.map((service, i) => (
-            <ServiceCard key={i} service={service} cta={services.cta} active={i === current} showCta={service.href !== currentHref} />
+            <ServiceCard key={i} service={service} cta={service.linkLabel || services.cta} active={i === current} showCta={service.href !== currentHref} />
           ))}
         </div>
       </Reveal>

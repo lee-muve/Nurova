@@ -57,7 +57,7 @@ export function AssessmentHub({ content, headingId }: { content: AssessmentHubCo
               href={card.href}
               className="mt-auto inline-flex items-center gap-4 self-end pt-8 text-sm font-semibold after:absolute after:inset-0 after:rounded-[inherit] focus-visible:outline-none focus-visible:after:ring-4 focus-visible:after:ring-brand-violet xl:u-gap-18 xl:u-pt-30 xl:u-text-20"
             >
-              Learn More<span className="sr-only"> about {card.title.replace(/\s*\n\s*/g, ' ')}</span>
+              {card.linkLabel || 'Learn More'}<span className="sr-only"> about {card.title.replace(/\s*\n\s*/g, ' ')}</span>
               <LongArrow className="w-12 transition-transform duration-300 ease-out group-hover:translate-x-1.5 xl:u-w-54" />
             </Link>
           </motion.article>

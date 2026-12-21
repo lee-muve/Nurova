@@ -139,7 +139,7 @@ export interface ProfessionalsOverviewContent {
   label: string;
   hero: { title: string; body: string; image: Photo | null; primaryCta: string; secondaryCta: string };
   /** "Our professional services": heading, text and a row of cards, three at a time. */
-  services: { title: string; body: string; cta: string; items: { title: string; body: string; href: string }[] };
+  services: { title: string; body: string; cta: string; items: { title: string; body: string; href: string; /** Empty uses `cta`. */ linkLabel?: string }[] };
   closing: Closing;
 }
 

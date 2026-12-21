@@ -47,7 +47,7 @@ export interface BookingContent {
   help: { title: string; body: string; primaryCta: string; primaryHref: string; secondaryCta: string; secondaryHref: string };
   /** The violet cards. */
   /** `soonLabel` replaces the link on cards whose link is empty. */
-  assessments: { cta: string; soonLabel: string; items: { title: string; body: string; href: string }[] };
+  assessments: { cta: string; soonLabel: string; items: { title: string; body: string; href: string; /** Empty uses `cta`. */ linkLabel?: string }[] };
   tagline: string;
   closing: { title: string; body: string; primaryCta: string; primaryHref: string; secondaryCta: string; secondaryHref: string; strokeLeft: StrokeTone; strokeRight: StrokeTone };
 }

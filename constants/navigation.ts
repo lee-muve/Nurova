@@ -182,14 +182,12 @@ export const BOOK_LINK: NavLinkConfig = {
   id: 'book',
   label: 'Book an Assessment',
   href: ROUTES.book,
+  // The button itself goes to the booking page; these open its cards (the same order as on the page).
   dropdown: [
-    { label: 'Book an Assessment', href: ROUTES.book, bold: true },
-    { label: 'Initial Consultation', href: bookingCard('initial-consultation') },
-    { label: 'Initial Screening Call', href: bookingCard('private-initial-screening-call') },
-    { label: 'NHS ADHD Initial Screening Call', href: bookingCard('nhs-adhd-initial-screening-call') },
-    { label: 'Referral Assessment Service', href: ROUTES.nhsReferral },
-    { label: 'NHS Direct Booking', href: ROUTES.nhsBooking },
-    { label: 'Single Point of Access', href: ROUTES.nhsPathways },
+    { label: 'Private initial screening call', href: bookingCard('private-initial-screening-call') },
+    { label: 'NHS referral support', href: ROUTES.nhsReferral },
+    { label: 'NHS appointment booking', href: ROUTES.nhsBooking },
+    { label: 'NHS ADHD initial screening call', href: bookingCard('nhs-adhd-initial-screening-call') },
   ],
 };
 
@@ -221,6 +219,8 @@ export function activePage(pathname: string): PageId | null {
   const match = [...NAV_LINKS, BOOK_LINK, CONTACT_LINK].find(
     (link) => link.href === `/${segment}` || link.dropdown?.some((item) => [item, ...(item.children ?? [])].some((i) => i.href.split('#')[0] === path))
   );
+  // The NHS forms (/nhs/...) belong to Book, including any not in its dropdown.
+  if (!match && segment === 'nhs') return 'book';
   // /home is the pre-launch preview of the home page.
   return match?.id ?? (path === '/home' ? 'home' : null);
 }

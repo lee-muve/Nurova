@@ -83,7 +83,7 @@ export default async function AdminHome({ searchParams }: PageProps<'/admin'>) {
       {can('content') && (
         <div className="flex flex-wrap gap-3">
           <Link href="/admin/content/settings" className="inline-flex items-center gap-2 rounded-full bg-brand-coral px-5 py-2 text-sm font-bold text-white hover:brightness-95">
-            Edit the coming-soon page
+            Coming-soon page: switch on or off
           </Link>
         </div>
       )}

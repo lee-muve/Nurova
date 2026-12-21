@@ -4,7 +4,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
-import { ButtonLink } from '@/components/ui/button';
 import { BOOK_LINK, CONTACT_LINK, NAV_LINKS, type NavLinkConfig, type PageId } from '@/constants';
 import { cn } from '@/lib/utils';
 
@@ -100,7 +99,7 @@ export function MobileNavMenu({ currentPage, onNavigate }: { currentPage: PageId
         variants={{ hidden: {}, shown: { transition: { staggerChildren: 0.04, delayChildren: 0.08 } } }}
         className="mx-auto max-h-[calc(100svh-5rem)] w-[calc(100%-2.5rem)] space-y-1 overflow-y-auto py-4 sm:w-[calc(100%-4rem)]"
       >
-        {[...NAV_LINKS, CONTACT_LINK].map((link) => (
+        {[...NAV_LINKS, CONTACT_LINK, BOOK_LINK].map((link) => (
           <MenuItem
             key={link.id}
             link={link}
@@ -110,11 +109,6 @@ export function MobileNavMenu({ currentPage, onNavigate }: { currentPage: PageId
             onNavigate={onNavigate}
           />
         ))}
-        <motion.li variants={{ hidden: { opacity: 0, y: 8 }, shown: { opacity: 1, y: 0 } }} className="px-1 pt-4">
-          <ButtonLink href={BOOK_LINK.href} onClick={onNavigate}>
-            {BOOK_LINK.label}
-          </ButtonLink>
-        </motion.li>
       </motion.ul>
     </motion.nav>
   );

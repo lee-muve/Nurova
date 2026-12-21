@@ -1,6 +1,7 @@
 'use client';
 
 import { GradientHero } from '@/components/common/GradientHero';
+import { ServiceComingSoonPage } from '@/components/common/ServiceComingSoonPage';
 import { STROKE_COLOURS } from '@/components/assessments/AssessmentPage';
 import { ClosingCta } from '@/components/home/ClosingCta';
 import { ROUTES } from '@/constants';
@@ -30,6 +31,8 @@ export function SupportServicePage({
   /** The hero text's max width from `xl` up, measured from each design. */
   bodyWidth: string;
 }) {
+  // Switched on in the dashboard while the service isn't available yet.
+  if (content.comingSoon.enabled) return <ServiceComingSoonPage content={content.comingSoon} />;
   const { hero, closing } = content;
   return (
     <div className="flex w-full flex-col overflow-x-clip">

@@ -45,15 +45,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Pre-launch: the home page shows the coming-soon page. At launch, add the
-      // home page (app/(site)/page.tsx) and replace this with
-      // { source: '/coming-soon', destination: '/', permanent: false }.
-      { source: '/', destination: '/coming-soon', permanent: false },
       // Early home-page links, before the assessment pages were split into adults and children.
       { source: '/assessments/adhd', destination: '/assessments', permanent: true },
       { source: '/assessments/autism', destination: '/assessments', permanent: true },
       // "Case Studies & Impact" was renamed "Stories & Impact".
       { source: '/resources/case-studies', destination: '/resources/stories', permanent: true },
+      // The Referrer Portal is the Book an Assessment page for now. Not permanent, so a portal can be built here later.
+      { source: '/referrer-portal', destination: '/book-an-assessment', permanent: false },
     ];
   },
 };

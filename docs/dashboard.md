@@ -80,7 +80,7 @@ Designers’ Figma exports (SVGs with a photo inside, often 5–15MB) don’t go
 
 ## Launching the full site (developers)
 
-`/` redirects to `/coming-soon` (see `next.config.ts`) and the finished home page can be previewed at **`/home`** (hidden from search engines). At launch, swap the redirect as the comment in `next.config.ts` explains, and delete `app/(site)/home`. Public pages that share the header and footer go in `app/(site)/`, as on Muve Futures; the menu and footer already link to the planned addresses (`constants/navigation.ts`).
+The launch is a switch in the dashboard: **Website content → Site settings & coming-soon page → Coming-soon page → “Show the coming-soon page instead of the website”**. While it's ticked, `/` sends visitors to `/coming-soon` and the finished home page can be previewed at **`/home`** (hidden from search engines). Untick it and save to launch: `/` shows the home page, and `/coming-soon` and `/home` send visitors to `/`. Tick it again to go back. Public pages that share the header and footer go in `app/(site)/`, as on Muve Futures; the menu and footer already link to the planned addresses (`constants/navigation.ts`).
 
 From `xl` (1280px) up, the pages follow the 1920px-wide designs exactly using design units (`u-w-354` is 354 design pixels; see `app/globals.css`). Smaller screens use normal responsive classes.
 

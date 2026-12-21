@@ -1,0 +1,4 @@
+<!-- A hand-drawn brand stroke (the "Service Coming Soon" card). Colour and width are set where it is used (components/home/Decorations.tsx), which draws it in via the #stroke path. The viewBox is the card at 1920px wide; both lines run off the card's edges (the lower one well past the bottom, for the taller card on phones). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1720 663" fill="none">
+  <path id="stroke" fill="none" d="M -30 84 C 100 84, 250 140, 400 214 C 470 248, 530 260, 565 225 C 600 190, 590 120, 600 70 C 605 40, 612 15, 625 -20 M -30 370 C 40 440, 170 560, 330 690 C 490 820, 640 960, 790 1100 C 940 1240, 1090 1380, 1240 1520" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

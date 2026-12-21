@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { Stagger, StaggerItem } from '@/components/motion/Reveal';
 import { ButtonLink } from '@/components/ui/button';
@@ -60,7 +59,7 @@ function Dropdown({ link, align, onNavigate }: { link: NavLinkConfig; align: 'le
 export function DesktopNav({ currentPage, compact = false }: { currentPage: PageId | null; compact?: boolean }) {
   const size = compact ? 'xl:u-h-44 xl:u-px-17 xl:u-text-17' : 'xl:u-h-50 xl:u-px-22 xl:u-text-20';
   const [open, setOpen] = useState<PageId | null>(null);
-  const onBookingPage = usePathname()?.startsWith(BOOK_LINK.href) ?? false;
+  const onBookingPage = currentPage === 'book';
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   // Escape hands focus back to the menu item; that focus shouldn't reopen the dropdown.
   const closedByEscape = useRef(false);
@@ -163,18 +162,23 @@ export function DesktopNav({ currentPage, compact = false }: { currentPage: Page
       ),
     },
     {
-      link: null,
-      className: 'xl:u-ml-13',
+      link: BOOK_LINK,
+      className: 'relative xl:u-ml-13',
       node: (
-        // Violet while on the booking page, as the other items turn violet on theirs.
-        <ButtonLink
-          href={BOOK_LINK.href}
-          size={compact ? 'compact' : 'default'}
-          variant={onBookingPage ? 'violet' : 'coral'}
-          aria-current={onBookingPage ? 'page' : undefined}
-        >
-          {BOOK_LINK.label}
-        </ButtonLink>
+        <>
+          {/* Violet on the booking pages (and while its dropdown is open), as the other items turn violet on theirs. */}
+          <ButtonLink
+            href={BOOK_LINK.href}
+            onClick={hide}
+            size={compact ? 'compact' : 'default'}
+            variant={onBookingPage || open === BOOK_LINK.id ? 'violet' : 'coral'}
+            aria-current={onBookingPage ? 'page' : undefined}
+            {...triggerProps(BOOK_LINK)}
+          >
+            {BOOK_LINK.label}
+          </ButtonLink>
+          {dropdownFor(BOOK_LINK, 'right')}
+        </>
       ),
     },
   ];
@@ -184,7 +188,7 @@ export function DesktopNav({ currentPage, compact = false }: { currentPage: Page
       {compact ? (
         <ul className="flex items-center">
           {items.map((item) => (
-            <li key={item.link?.id ?? 'book'} className={item.className} {...(item.link ? dropdownProps(item.link) : {})}>
+            <li key={item.link.id} className={item.className} {...dropdownProps(item.link)}>
               {item.node}
             </li>
           ))}
@@ -192,9 +196,9 @@ export function DesktopNav({ currentPage, compact = false }: { currentPage: Page
       ) : (
         <Stagger as="ul" onLoad delay={0.15} stagger={0.05} className="flex items-center">
           {items.map((item) => (
-            <StaggerItem as="li" key={item.link?.id ?? 'book'} from="fade" className={item.className}>
+            <StaggerItem as="li" key={item.link.id} from="fade" className={item.className}>
               {/* StaggerItem doesn't pass event handlers through, so they go on this wrapper. */}
-              <div className="relative" {...(item.link ? dropdownProps(item.link) : {})}>
+              <div className="relative" {...dropdownProps(item.link)}>
                 {item.node}
               </div>
             </StaggerItem>

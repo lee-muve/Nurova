@@ -6,6 +6,7 @@
 import { ROUTES } from '@/constants';
 import type { Photo } from './fields';
 import type { AssessmentCard } from './pages';
+import { comingSoon, type ServiceComingSoon } from './service-coming-soon';
 
 const photo = (src: string, alt: string, width: number, height: number): Photo => ({ src, alt, width, height });
 
@@ -42,6 +43,8 @@ export interface Faq {
 export interface AssessmentPageContent {
   /** The coral label above the hero. */
   label: string;
+  /** Switched on, the page shows only a “Service Coming Soon” card. */
+  comingSoon: ServiceComingSoon;
   hero: {
     /** `photo`: a tinted photo fills the card. `cutout`: a cut-out photo stands on the right of a white hero. */
     style: 'photo' | 'cutout';
@@ -79,6 +82,7 @@ const hero = (style: 'photo' | 'cutout', title: string, body: string, image: Pho
 
 export const DEFAULT_COMBINED: AssessmentPageContent = {
   label: 'Combined ADHD & Autism Assessment',
+  comingSoon: comingSoon('Combined ADHD & Autism Assessment', 'ADHD and Autism can share characteristics, and many people experience traits associated with both. Our combined pathway considers the whole person and helps identify the most appropriate diagnosis and support.', true),
   hero: hero(
     'photo',
     'One assessment.\nA clearer understanding.',
@@ -126,6 +130,7 @@ export const DEFAULT_COMBINED: AssessmentPageContent = {
 
 export const DEFAULT_CHILD_AUTISM: AssessmentPageContent = {
   label: 'Child Autism Assessments',
+  comingSoon: comingSoon('Child Autism Assessments', 'If your child finds communication, social interaction, sensory experiences or changes in routine particularly challenging, an Autism assessment may help provide the understanding needed to support their development.'),
   hero: hero(
     'cutout',
     'Helping children be\nunderstood.',
@@ -181,6 +186,7 @@ export const DEFAULT_CHILD_AUTISM: AssessmentPageContent = {
 
 export const DEFAULT_ADULT_AUTISM: AssessmentPageContent = {
   label: 'Adult Autism Assessments',
+  comingSoon: comingSoon('Adult Autism Assessments', 'For many adults, seeking an Autism assessment follows years of feeling different, misunderstood or exhausted from trying to fit into environments not designed with them in mind. Our team helps you find answers with compassion, respect and clinical expertise.'),
   hero: hero(
     'cutout',
     'Understanding yourself\nstarts with understanding\nyour experiences.',
@@ -226,6 +232,7 @@ export const DEFAULT_ADULT_AUTISM: AssessmentPageContent = {
 
 export const DEFAULT_CHILD_ADHD: AssessmentPageContent = {
   label: 'Child ADHD Assessments',
+  comingSoon: comingSoon('Child ADHD Assessments', 'If your child is struggling with attention, concentration, impulsivity or emotional regulation, it is natural to have questions.\n\nOur Child ADHD assessments help families understand their child’s needs and access practical support.'),
   hero: hero(
     'cutout',
     'Helping children thrive\nthrough understanding.',
@@ -283,6 +290,7 @@ export const DEFAULT_CHILD_ADHD: AssessmentPageContent = {
 
 export const DEFAULT_ADULT_ADHD: AssessmentPageContent = {
   label: 'Adult ADHD Assessments',
+  comingSoon: comingSoon('Adult ADHD Assessments', 'If you’ve spent years wondering why everyday tasks feel harder than they should, you’re not alone. Many adults seek an ADHD assessment after recognising lifelong patterns with attention, organisation, impulsivity or emotional regulation.\n\nOur assessments provide clarity through a compassionate, evidence-based approach.'),
   hero: hero(
     'cutout',
     'Understand yourself\nwith confidence.',

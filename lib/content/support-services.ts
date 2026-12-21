@@ -7,10 +7,13 @@
  */
 import type { StrokeTone } from './assessments';
 import type { Photo } from './fields';
+import { comingSoon, type ServiceComingSoon } from './service-coming-soon';
 
 export interface SupportServicePageContent {
   /** The coral label above the hero. */
   label: string;
+  /** Switched on, the page shows only a “Service Coming Soon” card. */
+  comingSoon: ServiceComingSoon;
   hero: {
     title: string;
     body: string;
@@ -32,6 +35,7 @@ const cutout = (folder: string, alt: string): Photo => ({ src: `/images/support/
 
 const page = (label: string, folder: string, alt: string, title: string, body: string, closingTitle: string): SupportServicePageContent => ({
   label,
+  comingSoon: comingSoon(label, body),
   hero: { title, body, image: cutout(folder, alt), primaryCta: 'Explore Our Support', secondaryCta: 'Contact Us' },
   servicesTitle: 'Our support services',
   closing: {

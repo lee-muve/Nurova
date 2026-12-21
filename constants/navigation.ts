@@ -39,7 +39,8 @@ export const ROUTES = {
   policies: '/resources/policies-and-procedures',
   contact: '/contact',
   book: '/book-an-assessment',
-  referrerPortal: '/referrer-portal',
+  /** “Referrer Portal” is the Book an Assessment page (/referrer-portal redirects there too, see next.config.ts). */
+  referrerPortal: '/book-an-assessment',
   accessibility: '/resources/policies-and-procedures/accessibility-statement',
   /** The policy pages the footer links to (Resources › Policies & Procedures › …). */
   terms: '/resources/policies-and-procedures/private-assessment-terms-and-conditions',
@@ -53,7 +54,7 @@ export const ROUTES = {
   nhsReferral: '/nhs/referral-support',
 } as const;
 
-export type PageId = 'home' | 'about' | 'assessments' | 'conditions' | 'support' | 'right-to-choose' | 'for-professionals' | 'resources' | 'contact';
+export type PageId = 'home' | 'about' | 'assessments' | 'conditions' | 'support' | 'right-to-choose' | 'for-professionals' | 'resources' | 'contact' | 'book';
 
 export interface NavItem {
   label: string;
@@ -173,7 +174,24 @@ export const CONTACT_LINK: NavLinkConfig = {
   ],
 };
 
-export const BOOK_LINK = { label: 'Book an Assessment', href: ROUTES.book };
+/** A booking card on the Book an Assessment page, opened straight to its terms pop-up (see BookingDialog). */
+export const bookingCard = (slug: string) => `${ROUTES.book}?book=${slug}`;
+
+/** The "Book an Assessment" button and its dropdown. */
+export const BOOK_LINK: NavLinkConfig = {
+  id: 'book',
+  label: 'Book an Assessment',
+  href: ROUTES.book,
+  dropdown: [
+    { label: 'Book an Assessment', href: ROUTES.book, bold: true },
+    { label: 'Initial Consultation', href: bookingCard('initial-consultation') },
+    { label: 'Initial Screening Call', href: bookingCard('private-initial-screening-call') },
+    { label: 'NHS ADHD Initial Screening Call', href: bookingCard('nhs-adhd-initial-screening-call') },
+    { label: 'Referral Assessment Service', href: ROUTES.nhsReferral },
+    { label: 'NHS Direct Booking', href: ROUTES.nhsBooking },
+    { label: 'Single Point of Access', href: ROUTES.nhsPathways },
+  ],
+};
 
 /** Footer "Quick Links", in three columns. */
 export const FOOTER_LINKS: { label: string; href: string }[][] = [
@@ -199,7 +217,8 @@ export const FOOTER_LINKS: { label: string; href: string }[][] = [
 export function activePage(pathname: string): PageId | null {
   const path = pathname.replace(/\/+$/, '') || '/';
   const [segment] = path.replace(/^\//, '').split('/');
-  const match = [...NAV_LINKS, CONTACT_LINK].find(
+  // Book comes before Contact: Contact's “Referrer Portal” is the booking page too, which belongs to Book.
+  const match = [...NAV_LINKS, BOOK_LINK, CONTACT_LINK].find(
     (link) => link.href === `/${segment}` || link.dropdown?.some((item) => [item, ...(item.children ?? [])].some((i) => i.href.split('#')[0] === path))
   );
   // /home is the pre-launch preview of the home page.

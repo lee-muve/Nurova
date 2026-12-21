@@ -11,11 +11,12 @@ import { cn } from '@/lib/utils';
  * inside each file's viewBox, so a box sized in design units reproduces the design.
  */
 
-type StrokeName = 'swirl' | 'booking-loop' | 'resources-hero' | 'resources-categories' | 'brush' | 'spiral' | 'squiggle' | 'wave-left' | 'wave-right';
+type StrokeName = 'swirl' | 'booking-loop' | 'coming-soon' | 'resources-hero' | 'resources-categories' | 'brush' | 'spiral' | 'squiggle' | 'wave-left' | 'wave-right';
 
 const VIEW_BOXES: Record<StrokeName, string> = {
   swirl: '0 0 940 660',
   'booking-loop': '0 0 1720 549',
+  'coming-soon': '0 0 1720 663',
   'resources-hero': '0 0 1720 762',
   'resources-categories': '0 0 1720 645',
   brush: '0 0 490 80',
@@ -64,7 +65,7 @@ function DrawnStroke({
 
 /** The translucent white swirl behind the photos. Size the box with `className` (its aspect ratio is fixed). */
 /** The swirl's shapes: the usual one, and lines traced for particular cards. */
-export type SwirlShape = 'swirl' | 'booking-loop' | 'resources-hero' | 'resources-categories';
+export type SwirlShape = 'swirl' | 'booking-loop' | 'coming-soon' | 'resources-hero' | 'resources-categories';
 
 export function Swirl({
   className,
@@ -73,7 +74,7 @@ export function Swirl({
   opacity = 0.32,
   color = '#fff',
   shape = 'swirl',
-}: StrokeProps & { opacity?: number; color?: string; /** Other lines drawn for one card (Book an Assessment, Resources), each sized to its card. */ shape?: SwirlShape }) {
+}: StrokeProps & { opacity?: number; color?: string; /** Other lines drawn for one card (Book an Assessment, Service Coming Soon, Resources), each sized to its card. */ shape?: SwirlShape }) {
   return <DrawnStroke name={shape} color={color} opacity={opacity} strokeWidth={strokeWidth} delay={delay} duration={2.4} className={className} />;
 }
 

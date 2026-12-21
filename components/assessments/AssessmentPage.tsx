@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { ServiceComingSoonPage } from '@/components/common/ServiceComingSoonPage';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
 import { FaqAccordion } from '@/components/common/FaqAccordion';
 import { MultiLine } from '@/components/common/MultiLine';
@@ -290,6 +291,8 @@ export function Faqs({ faq }: { faq: AssessmentPageContent['faq'] }) {
 
 /** The assessment page template; `content` is edited in the dashboard (Website content → Assessments › …). */
 export function AssessmentPage({ content, photoBox }: { content: AssessmentPageContent; photoBox?: PhotoBox }) {
+  // Switched on in the dashboard while the service isn't available yet.
+  if (content.comingSoon.enabled) return <ServiceComingSoonPage content={content.comingSoon} />;
   const { closing } = content;
   return (
     <div className="flex w-full flex-col overflow-x-clip">
